@@ -102,7 +102,7 @@ export const SOCIALS = [
   {
     name: "Twitter",
     icon: RxTwitterLogo,
-    link: "https://x.com/shauryatiwari",
+    link: "https://x.com/harshu53206",
   },
 ] as const;
 
@@ -313,7 +313,7 @@ export const FOOTER_DATA = [
       {
         name: "Twitter",
         icon: RxTwitterLogo,
-        link: "https://x.com/shauryatiwari",
+        link: "https://x.com/harshu53206",
       },
       {
         name: "Linkedin",
