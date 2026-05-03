@@ -39,7 +39,11 @@ export const SkillDataProvider = ({
       custom={index}
       transition={{ delay: index * animationDelay }}
     >
-      <Image src={`/skills/${src}`} width={width} height={height} alt={name} />
+      {src.startsWith("http") ? (
+        <img src={src} width={width} height={height} alt={name} />
+      ) : (
+        <Image src={`/skills/${src}`} width={width} height={height} alt={name} />
+      )}
     </motion.div>
   );
 };
