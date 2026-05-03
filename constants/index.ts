@@ -326,9 +326,9 @@ export const FOOTER_DATA = [
     title: "About",
     data: [
       {
-        name: "Become Sponsor",
+        name: "Buy me a coffee",
         icon: null,
-        link: "https://youtube.com",
+        link: "https://buymeacoffee.com/tiwarishau9",
       },
       {
         name: "Learning about me",
