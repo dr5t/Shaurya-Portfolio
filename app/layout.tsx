@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 
 import "./globals.css";
 
+import { Cursor } from "@/components/main/cursor";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const viewport: Viewport = {
@@ -27,6 +29,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
           inter.className
         )}
       >
+        <Cursor />
         <StarsCanvas />
         <Navbar />
         {children}
