@@ -36,16 +36,19 @@ export const SkillDataProvider = ({
       initial="hidden"
       variants={imageVariants}
       animate={inView ? "visible" : "hidden"}
-      whileHover={{ scale: 1.2 }}
+      whileHover={{ scale: 1.2, filter: "drop-shadow(0 0 8px #7042f8)" }}
       custom={index}
       transition={{ delay: index * animationDelay }}
-      className="cursor-pointer"
+      className="flex flex-col items-center gap-2 cursor-pointer group"
     >
       {src.startsWith("http") ? (
-        <img src={src} width={width} height={height} alt={name} />
+        <img src={src} width={width} height={height} alt={name} className="transition-all duration-300" />
       ) : (
-        <Image src={`/skills/${src}`} width={width} height={height} alt={name} />
+        <Image src={`/skills/${src}`} width={width} height={height} alt={name} className="transition-all duration-300" />
       )}
+      <span className="text-gray-300 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute -bottom-6 whitespace-nowrap bg-[#030014] px-2 py-1 rounded border border-[#7042f88b] z-[50]">
+        {name}
+      </span>
     </motion.div>
   );
 };
