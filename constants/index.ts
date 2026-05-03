@@ -333,7 +333,7 @@ export const FOOTER_DATA = [
       {
         name: "Learning about me",
         icon: null,
-        link: "https://example.com",
+        link: "https://github.com/dr5t",
       },
       {
         name: "Contact Me",
