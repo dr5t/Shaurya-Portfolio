@@ -11,7 +11,7 @@ import {
   SKILL_DATA,
 } from "@/constants";
 
-export const Skills = () => {
+export default function Skills() {
   return (
     <section
       id="skills"
@@ -45,6 +45,7 @@ export const Skills = () => {
           />
         ))}
       </div>
+
       <div className="flex flex-row justify-center flex-wrap mt-4 gap-5 items-center">
         {BACKEND_SKILL.map((skill, i) => (
           <SkillDataProvider
@@ -57,6 +58,7 @@ export const Skills = () => {
           />
         ))}
       </div>
+
       <div className="flex flex-row justify-center flex-wrap mt-4 gap-5 items-center">
         {FULLSTACK_SKILL.map((skill, i) => (
           <SkillDataProvider
@@ -69,6 +71,7 @@ export const Skills = () => {
           />
         ))}
       </div>
+
       <div className="flex flex-row justify-center flex-wrap mt-4 gap-5 items-center">
         {OTHER_SKILL.map((skill, i) => (
           <SkillDataProvider
@@ -98,4 +101,4 @@ export const Skills = () => {
       </div>
     </section>
   );
-};
+}
