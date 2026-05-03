@@ -5,12 +5,12 @@
 ![Modern Space Theme Portfolio using Next.js 14 and Three.js](/.github/images/img_main.png "Modern Space Theme Portfolio using Next.js 14 and Three.js")
 
 [![Ask Me Anything!](https://flat.badgen.net/static/Ask%20me/anything?icon=github&color=black&scale=1.01)](https://github.com/dr5t "Ask Me Anything!")
-[![GitHub license](https://flat.badgen.net/github/license/dr5t/space-portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/space-portfolio/blob/main/LICENSE "GitHub license")
-[![Maintenance](https://flat.badgen.net/static/Maintained/yes?icon=github&color=black&scale=1.01)](https://github.com/dr5t/space-portfolio/commits/main "Maintenance")
-[![GitHub branches](https://flat.badgen.net/github/branches/dr5t/space-portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/space-portfolio/branches "GitHub branches")
-[![Github commits](https://flat.badgen.net/github/commits/dr5t/space-portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/space-portfolio/commits "Github commits")
-[![GitHub issues](https://flat.badgen.net/github/issues/dr5t/space-portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/space-portfolio/issues "GitHub issues")
-[![GitHub pull requests](https://flat.badgen.net/github/prs/dr5t/space-portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/space-portfolio/pulls "GitHub pull requests")
+[![GitHub license](https://flat.badgen.net/github/license/dr5t/portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/portfolio/blob/main/LICENSE "GitHub license")
+[![Maintenance](https://flat.badgen.net/static/Maintained/yes?icon=github&color=black&scale=1.01)](https://github.com/dr5t/portfolio/commits/main "Maintenance")
+[![GitHub branches](https://flat.badgen.net/github/branches/dr5t/portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/portfolio/branches "GitHub branches")
+[![Github commits](https://flat.badgen.net/github/commits/dr5t/portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/portfolio/commits "Github commits")
+[![GitHub issues](https://flat.badgen.net/github/issues/dr5t/portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/portfolio/issues "GitHub issues")
+[![GitHub pull requests](https://flat.badgen.net/github/prs/dr5t/portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/portfolio/pulls "GitHub pull requests")
 [![Netlify Status](https://api.netlify.com/api/v1/badges/451ed0e0-3541-474e-896a-4987e30a7722/deploy-status)](https://spaceportfolio.netlify.app/ "Netlify Status")
 
 <!-- Table of Contents -->
@@ -45,7 +45,7 @@ Here is the folder structure of this app.
 
 <!--- FOLDER_STRUCTURE_START --->
 ```bash
-space-portfolio/
+portfolio/
   |- app/
     |-- apple-icon.png
     |-- favicon.ico
@@ -106,7 +106,7 @@ space-portfolio/
 
 ## :wrench: Stats
 
-[![Stats for Space Portfolio](/.github/images/stats.svg "Stats for Space Portfolio")](https://pagespeed.web.dev/analysis/https-spaceportfolio-netlify-app/2efbmg117d "Stats for Space Portfolio")
+[![Stats for Portfolio](/.github/images/stats.svg "Stats for Portfolio")](https://pagespeed.web.dev/analysis/https-spaceportfolio-netlify-app/2efbmg117d "Stats for Portfolio")
 
 ## :raised_hands: Contribute
 
@@ -114,7 +114,7 @@ You might encounter some bugs while using this app. You are more than welcome to
 
 ## :gem: Acknowledgements
 
-Useful resources and dependencies that are used in Space Portfolio.
+Useful resources and dependencies that are used in Portfolio.
 
 <!--- DEPENDENCIES_START --->
 - [@heroicons/react](https://www.npmjs.com/package/@heroicons/react): ^2.2.0
@@ -148,7 +148,7 @@ Useful resources and dependencies that are used in Space Portfolio.
 ## :rocket: Follow Me
 
 [![GitHub followers](https://img.shields.io/github/followers/dr5t?style=social&label=Follow&maxAge=2592000)](https://github.com/dr5t "Follow Me")
-[![Twitter](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Fx.com%2F_dr5t)](https://x.com/intent/tweet?text=Check+out+this+amazing+app:&url=https%3A%2F%2Fgithub.com%2Fdr5t%2Fspace-portfolio "Tweet")
+[![Twitter](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Fx.com%2F_dr5t)](https://x.com/intent/tweet?text=Check+out+this+amazing+app:&url=https%3A%2F%2Fgithub.com%2Fdr5t%2Fportfolio "Tweet")
 
 ## :books: Learn More
 
@@ -171,11 +171,11 @@ You can also give this repository a star to show more people and they can use th
 
 ## :star2: Star History
 
-<a href="https://star-history.com/#dr5t/space-portfolio&Timeline">
+<a href="https://star-history.com/#dr5t/portfolio&Timeline">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=dr5t/space-portfolio&type=Timeline&theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=dr5t/space-portfolio&type=Timeline" />
-  <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=dr5t/space-portfolio&type=Timeline" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=dr5t/portfolio&type=Timeline&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=dr5t/portfolio&type=Timeline" />
+  <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=dr5t/portfolio&type=Timeline" />
 </picture>
 </a>
 

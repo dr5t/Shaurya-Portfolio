@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const siteConfig: Metadata = {
-  title: "Shaurya Tiwari | Space Portfolio",
-  description: "Welcome to my full stack Next.js 14 space portfolio.",
+  title: "Shaurya Tiwari | Portfolio",
+  description: "Welcome to my full stack Next.js 14 portfolio.",
   keywords: [
     "reactjs",
     "nextjs",
     "vercel",
     "react",
-    "space-portfolio",
+    "portfolio",
     "portfolio",
     "react-icons",
     "cn",
