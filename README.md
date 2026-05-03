@@ -124,7 +124,7 @@ Useful resources and dependencies that are used in Portfolio.
 - [@types/react-dom](https://www.npmjs.com/package/@types/react-dom): 19.2.3
 - [autoprefixer](https://www.npmjs.com/package/autoprefixer): ^10.5.0
 - [clsx](https://www.npmjs.com/package/clsx): ^2.1.1
-- [eslint](https://www.npmjs.com/package/eslint): ^10.2.1
+- [eslint](https://www.npmjs.com/package/eslint): ^8.57.0
 - [eslint-config-next](https://www.npmjs.com/package/eslint-config-next): 16.2.4
 - [framer-motion](https://www.npmjs.com/package/framer-motion): ^12.38.0
 - [next](https://www.npmjs.com/package/next): 16.2.4
@@ -136,7 +136,7 @@ Useful resources and dependencies that are used in Portfolio.
 - [tailwind-merge](https://www.npmjs.com/package/tailwind-merge): ^3.5.0
 - [tailwindcss](https://www.npmjs.com/package/tailwindcss): ^3.3.0
 - [three](https://www.npmjs.com/package/three): ^0.184.0
-- [typescript](https://www.npmjs.com/package/typescript): ^6
+- [typescript](https://www.npmjs.com/package/typescript): ^5.6.3
 
 <!--- DEPENDENCIES_END --->
 
