@@ -36,8 +36,10 @@ export const SkillDataProvider = ({
       initial="hidden"
       variants={imageVariants}
       animate={inView ? "visible" : "hidden"}
+      whileHover={{ scale: 1.2 }}
       custom={index}
       transition={{ delay: index * animationDelay }}
+      className="cursor-pointer"
     >
       {src.startsWith("http") ? (
         <img src={src} width={width} height={height} alt={name} />
