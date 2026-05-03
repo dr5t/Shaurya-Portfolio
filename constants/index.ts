@@ -8,84 +8,21 @@ import {
 } from "react-icons/rx";
 
 export const SKILL_DATA = [
-  {
-    skill_name: "HTML",
-    image: "html.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "CSS",
-    image: "css.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "JavaScript",
-    image: "js.png",
-    width: 65,
-    height: 65,
-  },
-  {
-    skill_name: "Tailwind CSS",
-    image: "tailwind.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "React",
-    image: "react.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "Redux",
-    image: "redux.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "React Query",
-    image: "reactquery.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "TypeScript",
-    image: "ts.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "Next.js 14",
-    image: "next.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "Framer Motion",
-    image: "framer.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "Stripe",
-    image: "stripe.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "Node.js",
-    image: "node.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "MongoDB",
-    image: "mongodb.png",
-    width: 40,
-    height: 40,
-  },
+  { skill_name: "C", image: "https://skillicons.dev/icons?i=c", width: 80, height: 80 },
+  { skill_name: "C++", image: "https://skillicons.dev/icons?i=cpp", width: 80, height: 80 },
+  { skill_name: "C#", image: "https://skillicons.dev/icons?i=cs", width: 80, height: 80 },
+  { skill_name: "Dart", image: "https://skillicons.dev/icons?i=dart", width: 80, height: 80 },
+  { skill_name: "Go", image: "https://skillicons.dev/icons?i=go", width: 80, height: 80 },
+  { skill_name: "Java", image: "https://skillicons.dev/icons?i=java", width: 80, height: 80 },
+  { skill_name: "Kotlin", image: "https://skillicons.dev/icons?i=kotlin", width: 80, height: 80 },
+  { skill_name: "Python", image: "https://skillicons.dev/icons?i=py", width: 80, height: 80 },
+  { skill_name: "PHP", image: "https://skillicons.dev/icons?i=php", width: 80, height: 80 },
+  { skill_name: "Rust", image: "https://skillicons.dev/icons?i=rust", width: 80, height: 80 },
+  { skill_name: "JavaScript", image: "https://skillicons.dev/icons?i=js", width: 80, height: 80 },
+  { skill_name: "TypeScript", image: "https://skillicons.dev/icons?i=ts", width: 80, height: 80 },
+  { skill_name: "HTML5", image: "https://skillicons.dev/icons?i=html", width: 80, height: 80 },
+  { skill_name: "CSS3", image: "https://skillicons.dev/icons?i=css", width: 80, height: 80 },
+  { skill_name: "PowerShell", image: "https://skillicons.dev/icons?i=powershell", width: 80, height: 80 }
 ] as const;
 
 export const SOCIALS = [
@@ -106,155 +43,70 @@ export const SOCIALS = [
   },
 ] as const;
 
-export const FRONTEND_SKILL = [
-  {
-    skill_name: "HTML",
-    image: "html.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "CSS",
-    image: "css.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "JavaScript",
-    image: "js.png",
-    width: 65,
-    height: 65,
-  },
-  {
-    skill_name: "Tailwind CSS",
-    image: "tailwind.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "Material UI",
-    image: "mui.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "React",
-    image: "react.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "Redux",
-    image: "redux.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "React Query",
-    image: "reactquery.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "TypeScript",
-    image: "ts.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "Next.js 14",
-    image: "next.png",
-    width: 80,
-    height: 80,
-  },
+export const FRONTEND_SKILL= [
+  { skill_name: "React", image: "https://skillicons.dev/icons?i=react", width: 80, height: 80 },
+  { skill_name: "React Native", image: "https://skillicons.dev/icons?i=react", width: 80, height: 80 },
+  { skill_name: "React Query", image: "https://skillicons.dev/icons?i=reactquery", width: 80, height: 80 },
+  { skill_name: "Angular", image: "https://skillicons.dev/icons?i=angular", width: 80, height: 80 },
+  { skill_name: "Alpine.js", image: "https://skillicons.dev/icons?i=alpinejs", width: 80, height: 80 },
+  { skill_name: "Blazor", image: "https://skillicons.dev/icons?i=blazor", width: 80, height: 80 },
+  { skill_name: "Flutter", image: "https://skillicons.dev/icons?i=flutter", width: 80, height: 80 },
+  { skill_name: "Qt", image: "https://skillicons.dev/icons?i=qt", width: 80, height: 80 },
+  { skill_name: "Tailwind CSS", image: "https://skillicons.dev/icons?i=tailwind", width: 80, height: 80 },
+  { skill_name: "Chart.js", image: "https://ui-avatars.com/api/?name=Chart.js&background=random&color=fff&rounded=true", width: 80, height: 80 },
+  { skill_name: "Aurelia", image: "https://ui-avatars.com/api/?name=Aurelia&background=random&color=fff&rounded=true", width: 80, height: 80 }
 ] as const;
 
-export const BACKEND_SKILL = [
-  {
-    skill_name: "Node.js",
-    image: "node.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "Express.js",
-    image: "express.png",
-    width: 80,
-    height: 80,
-  },
-  {
-    skill_name: "MongoDB",
-    image: "mongodb.png",
-    width: 40,
-    height: 40,
-  },
-  {
-    skill_name: "Firebase",
-    image: "firebase.png",
-    width: 55,
-    height: 55,
-  },
-  {
-    skill_name: "PostgreSQL",
-    image: "postgresql.png",
-    width: 70,
-    height: 70,
-  },
-  {
-    skill_name: "MySQL",
-    image: "mysql.png",
-    width: 70,
-    height: 70,
-  },
-  {
-    skill_name: "Prisma",
-    image: "prisma.png",
-    width: 70,
-    height: 70,
-  },
-  {
-    skill_name: "Graphql",
-    image: "graphql.png",
-    width: 80,
-    height: 80,
-  },
+export const BACKEND_SKILL= [
+  { skill_name: "Node.js", image: "https://skillicons.dev/icons?i=nodejs", width: 80, height: 80 },
+  { skill_name: "Express.js", image: "https://skillicons.dev/icons?i=express", width: 80, height: 80 },
+  { skill_name: "Flask", image: "https://skillicons.dev/icons?i=flask", width: 80, height: 80 },
+  { skill_name: "MariaDB", image: "https://skillicons.dev/icons?i=mariadb", width: 80, height: 80 },
+  { skill_name: "SQLite", image: "https://skillicons.dev/icons?i=sqlite", width: 80, height: 80 },
+  { skill_name: "Supabase", image: "https://skillicons.dev/icons?i=supabase", width: 80, height: 80 },
+  { skill_name: "Cassandra", image: "https://skillicons.dev/icons?i=cassandra", width: 80, height: 80 },
+  { skill_name: "Sequelize", image: "https://skillicons.dev/icons?i=sequelize", width: 80, height: 80 },
+  { skill_name: "Hibernate", image: "https://skillicons.dev/icons?i=hibernate", width: 80, height: 80 },
+  { skill_name: "NumPy", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg", width: 80, height: 80 },
+  { skill_name: "Pandas", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg", width: 80, height: 80 },
+  { skill_name: "PyTorch", image: "https://skillicons.dev/icons?i=pytorch", width: 80, height: 80 },
+  { skill_name: "TensorFlow", image: "https://skillicons.dev/icons?i=tensorflow", width: 80, height: 80 },
+  { skill_name: "Arango DB", image: "https://ui-avatars.com/api/?name=Arango&background=random&color=fff&rounded=true", width: 80, height: 80 },
+  { skill_name: "PocketBase", image: "https://ui-avatars.com/api/?name=PocketBase&background=random&color=fff&rounded=true", width: 80, height: 80 }
 ] as const;
 
-export const FULLSTACK_SKILL = [
-  {
-    skill_name: "React Native",
-    image: "reactnative.png",
-    width: 70,
-    height: 70,
-  },
-  {
-    skill_name: "Tauri",
-    image: "tauri.png",
-    width: 70,
-    height: 70,
-  },
-  {
-    skill_name: "Docker",
-    image: "docker.png",
-    width: 70,
-    height: 70,
-  },
-
-  {
-    skill_name: "Figma",
-    image: "figma.png",
-    width: 50,
-    height: 50,
-  },
+export const FULLSTACK_SKILL= [
+  { skill_name: "AWS", image: "https://skillicons.dev/icons?i=aws", width: 80, height: 80 },
+  { skill_name: "Azure", image: "https://skillicons.dev/icons?i=azure", width: 80, height: 80 },
+  { skill_name: "Google Cloud", image: "https://skillicons.dev/icons?i=gcp", width: 80, height: 80 },
+  { skill_name: "Cloudflare", image: "https://skillicons.dev/icons?i=cloudflare", width: 80, height: 80 },
+  { skill_name: "Vercel", image: "https://skillicons.dev/icons?i=vercel", width: 80, height: 80 },
+  { skill_name: "Netlify", image: "https://skillicons.dev/icons?i=netlify", width: 80, height: 80 },
+  { skill_name: ".Net", image: "https://skillicons.dev/icons?i=dotnet", width: 80, height: 80 },
+  { skill_name: "Anaconda", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/anaconda/anaconda-original.svg", width: 80, height: 80 },
+  { skill_name: "Electron.js", image: "https://skillicons.dev/icons?i=electron", width: 80, height: 80 },
+  { skill_name: "OpenCV", image: "https://skillicons.dev/icons?i=opencv", width: 80, height: 80 },
+  { skill_name: "Oracle", image: "https://ui-avatars.com/api/?name=Oracle&background=random&color=fff&rounded=true", width: 80, height: 80 },
+  { skill_name: "JavaFX", image: "https://ui-avatars.com/api/?name=JavaFX&background=random&color=fff&rounded=true", width: 80, height: 80 },
+  { skill_name: "Apache Flink", image: "https://ui-avatars.com/api/?name=Flink&background=random&color=fff&rounded=true", width: 80, height: 80 }
 ] as const;
 
-export const OTHER_SKILL = [
-  {
-    skill_name: "Go",
-    image: "go.png",
-    width: 60,
-    height: 60,
-  },
+export const OTHER_SKILL= [
+  { skill_name: "Git", image: "https://skillicons.dev/icons?i=git", width: 80, height: 80 },
+  { skill_name: "GitHub", image: "https://skillicons.dev/icons?i=github", width: 80, height: 80 },
+  { skill_name: "GitLab", image: "https://skillicons.dev/icons?i=gitlab", width: 80, height: 80 },
+  { skill_name: "Playwright", image: "https://skillicons.dev/icons?i=playwright", width: 80, height: 80 },
+  { skill_name: "Cypress", image: "https://skillicons.dev/icons?i=cypress", width: 80, height: 80 },
+  { skill_name: "Blender", image: "https://skillicons.dev/icons?i=blender", width: 80, height: 80 },
+  { skill_name: "Canva", image: "https://skillicons.dev/icons?i=canva", width: 80, height: 80 },
+  { skill_name: "Sketch", image: "https://skillicons.dev/icons?i=sketch", width: 80, height: 80 },
+  { skill_name: "Framer", image: "https://skillicons.dev/icons?i=framer", width: 80, height: 80 },
+  { skill_name: "Jira", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg", width: 80, height: 80 },
+  { skill_name: "TravisCI", image: "https://ui-avatars.com/api/?name=TravisCI&background=random&color=fff&rounded=true", width: 80, height: 80 },
+  { skill_name: "Octopus Deploy", image: "https://ui-avatars.com/api/?name=Octopus&background=random&color=fff&rounded=true", width: 80, height: 80 },
+  { skill_name: "Testing-Library", image: "https://ui-avatars.com/api/?name=Testing&background=random&color=fff&rounded=true", width: 80, height: 80 },
+  { skill_name: "Adobe CC", image: "https://ui-avatars.com/api/?name=Adobe&background=random&color=fff&rounded=true", width: 80, height: 80 },
+  { skill_name: "Proto.io", image: "https://ui-avatars.com/api/?name=Proto.io&background=random&color=fff&rounded=true", width: 80, height: 80 }
 ] as const;
 
 export const PROJECTS = [
