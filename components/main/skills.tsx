@@ -1,3 +1,5 @@
+"use client";
+import React from "react";
 import { SkillDataProvider } from "@/components/sub/skill-data-provider";
 import { SkillText } from "@/components/sub/skill-text";
 
@@ -14,6 +16,7 @@ export const Skills = () => {
     <section
       id="skills"
       className="flex flex-col items-center justify-center gap-3 h-auto relative overflow-hidden py-20"
+      style={{ transform: "scale(0.9)" }}
     >
       <SkillText />
 
