@@ -67,6 +67,7 @@ portfolio/
   |- public/
   |- .eslintrc.json
   |- .gitignore
+  |- .markdownlint.json
   |- netlify.toml
   |- next.config.js
   |- package-lock.json
