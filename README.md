@@ -11,7 +11,7 @@
 [![Github commits](https://flat.badgen.net/github/commits/dr5t/portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/portfolio/commits "Github commits")
 [![GitHub issues](https://flat.badgen.net/github/issues/dr5t/portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/portfolio/issues "GitHub issues")
 [![GitHub pull requests](https://flat.badgen.net/github/prs/dr5t/portfolio?icon=github&color=black&scale=1.01)](https://github.com/dr5t/portfolio/pulls "GitHub pull requests")
-[![Netlify Status](https://api.netlify.com/api/v1/badges/451ed0e0-3541-474e-896a-4987e30a7722/deploy-status)](https://spaceportfolio.netlify.app/ "Netlify Status")
+[![Netlify Status](https://api.netlify.com/api/v1/badges/451ed0e0-3541-474e-896a-4987e30a7722/deploy-status)](https://dr5t-portfolio.netlify.app/ "Netlify Status")
 
 <!-- Table of Contents -->
 <details>
@@ -106,7 +106,7 @@ portfolio/
 
 ## :wrench: Stats
 
-[![Stats for Portfolio](/.github/images/stats.svg "Stats for Portfolio")](https://pagespeed.web.dev/analysis/https-spaceportfolio-netlify-app/2efbmg117d "Stats for Portfolio")
+[![Stats for Portfolio](/.github/images/stats.svg "Stats for Portfolio")](https://pagespeed.web.dev/analysis/https-dr5t-portfolio-netlify-app/2efbmg117d "Stats for Portfolio")
 
 ## :raised_hands: Contribute
 
@@ -143,12 +143,12 @@ Useful resources and dependencies that are used in Portfolio.
 
 ## :coffee: Buy Me a Coffee
 
-[<img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" width="200" />](https://www.buymeacoffee.com/sanidhy "Buy me a Coffee")
+[<img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" width="200" />](https://buymeacoffee.com/tiwarishau9 "Buy me a Coffee")
 
 ## :rocket: Follow Me
 
 [![GitHub followers](https://img.shields.io/github/followers/dr5t?style=social&label=Follow&maxAge=2592000)](https://github.com/dr5t "Follow Me")
-[![Twitter](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Fx.com%2F_dr5t)](https://x.com/intent/tweet?text=Check+out+this+amazing+app:&url=https%3A%2F%2Fgithub.com%2Fdr5t%2Fportfolio "Tweet")
+[![Twitter](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Fx.com%2Fharshu53206)](https://x.com/intent/tweet?text=Check+out+this+amazing+app:&url=https%3A%2F%2Fgithub.com%2Fdr5t%2Fportfolio "Tweet")
 
 ## :books: Learn More
 
