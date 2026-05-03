@@ -73,6 +73,7 @@ portfolio/
   |- package-lock.json
   |- package.json
   |- postcss.config.js
+  |- replace_skills.py
   |- tailwind.config.ts
   |- tsconfig.json
 ```
