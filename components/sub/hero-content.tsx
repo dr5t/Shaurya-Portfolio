@@ -1,4 +1,5 @@
 "use client";
+import React from "react";
 
 import { SparklesIcon } from "@heroicons/react/24/solid";
 import { motion } from "framer-motion";
@@ -11,7 +12,6 @@ import {
 } from "@/lib/motion";
 
 export const HeroContent = () => {
-  return (
   const [isOpen, setIsOpen] = React.useState(false);
 
   return (
