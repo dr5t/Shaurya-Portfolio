@@ -80,20 +80,41 @@ const HeroContent = () => {
         variants={slideInFromRight(0.8)}
         className="w-full h-full flex justify-center items-center relative"
       >
+        {/* Rotating Chakravyuh Wheel (Background Only) */}
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-          className="w-full h-full flex justify-center items-center"
+          className="absolute w-[700px] h-[700px] opacity-25 flex items-center justify-center pointer-events-none"
         >
-          <Image
-            src="/hero-bg.svg"
-            alt="work icons"
-            height={650}
-            width={650}
-            draggable={false}
-            className="select-none"
-          />
+          <svg viewBox="0 0 200 200" className="w-full h-full text-[#7042f8]">
+            <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" strokeWidth="0.1" strokeDasharray="1 3" />
+            <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" strokeWidth="0.2" strokeDasharray="5 5" />
+            <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" strokeWidth="0.1" />
+            <circle cx="100" cy="100" r="55" fill="none" stroke="currentColor" strokeWidth="0.3" strokeDasharray="2 2" />
+            {[...Array(24)].map((_, i) => (
+              <line
+                key={i}
+                x1="100"
+                y1="100"
+                x2={100 + 98 * Math.cos((i * 15 * Math.PI) / 180)}
+                y2={100 + 98 * Math.sin((i * 15 * Math.PI) / 180)}
+                stroke="currentColor"
+                strokeWidth="0.05"
+                opacity="0.5"
+              />
+            ))}
+          </svg>
         </motion.div>
+
+        {/* Stable Icons Image */}
+        <Image
+          src="/hero-bg.svg"
+          alt="work icons"
+          height={650}
+          width={650}
+          draggable={false}
+          className="select-none relative z-10"
+        />
       </motion.div>
 
       {/* Genie Effect Overlay */}
