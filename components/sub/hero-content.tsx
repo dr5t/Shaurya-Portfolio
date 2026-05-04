@@ -77,78 +77,69 @@ export const HeroContent = () => {
         </motion.div>
       </motion.div>
 
-      {/* Slide Up Overlay */}
-      <motion.div
-        initial={{ y: "100%" }}
-        animate={{ y: isOpen ? 0 : "100%" }}
-        transition={{ type: "spring", damping: 25, stiffness: 200 }}
-        className="fixed inset-0 z-[100] flex items-end justify-center pointer-events-none"
-      >
-        <div 
-          className={`w-full h-[85vh] bg-[#030014]/90 backdrop-blur-2xl border-t border-[#7042f840] rounded-t-[40px] pointer-events-auto p-10 overflow-y-auto scrollbar-hidden shadow-[0_-20px_50px_rgba(112,66,248,0.2)]`}
+      {/* Genie Effect Overlay */}
+      <div className={`fixed inset-0 z-[100] flex items-center justify-center pointer-events-none`}>
+        <motion.div
+          initial={{ scale: 0, opacity: 0, y: 200, x: -200 }}
+          animate={{ 
+            scale: isOpen ? 1 : 0, 
+            opacity: isOpen ? 1 : 0,
+            y: isOpen ? 0 : 200,
+            x: isOpen ? 0 : -200,
+          }}
+          transition={{ 
+            type: "spring", 
+            damping: 20, 
+            stiffness: 150,
+            duration: 0.6
+          }}
+          className="w-[90%] max-w-[600px] h-auto bg-[#030014]/95 backdrop-blur-3xl border border-[#7042f860] rounded-[30px] pointer-events-auto p-8 shadow-[0_0_50px_rgba(112,66,248,0.4)] relative"
         >
-          <div className="max-w-[1000px] mx-auto flex flex-col gap-10">
+          {/* Close Button */}
+          <button 
+            onClick={() => setIsOpen(false)}
+            className="absolute top-6 right-6 p-2 rounded-full bg-[#7042f820] text-white hover:bg-[#7042f840] transition-colors z-[101]"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <div className="flex flex-col gap-6">
             {/* Header */}
-            <div className="flex justify-between items-center border-b border-[#7042f830] pb-6">
-              <div>
-                <h2 className="text-4xl font-bold text-white mb-2">About Shaurya Tiwari</h2>
-                <p className="text-purple-400 font-medium">Software Engineer & Creative Problem Solver</p>
-              </div>
-              <button 
-                onClick={() => setIsOpen(false)}
-                className="p-3 rounded-full bg-[#7042f820] text-white hover:bg-[#7042f840] transition-colors"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+            <div className="border-b border-[#7042f830] pb-4">
+              <h2 className="text-3xl font-bold text-white mb-1">About Me</h2>
+              <p className="text-purple-400 text-sm font-medium">Shaurya Tiwari • Software Engineer</p>
             </div>
 
-            {/* Content Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-white">
-              <div className="flex flex-col gap-6">
-                <h3 className="text-2xl font-semibold bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-transparent">Professional Journey</h3>
-                <p className="text-gray-300 leading-relaxed text-lg">
-                  I am a results-driven Full Stack Developer with a deep passion for crafting high-performance digital experiences. 
-                  My expertise spans across the entire development lifecycle, from conceptualizing intuitive user interfaces 
-                  to architecting robust backend infrastructures.
-                </p>
-                <p className="text-gray-300 leading-relaxed text-lg">
-                  With a solid foundation in modern frameworks like Next.js, React, and Node.js, I specialize in building 
-                  applications that are not only visually stunning but also highly functional and scalable.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="Welcome-box p-6 flex flex-col gap-2 border border-[#7042f830] bg-[#7042f805]">
-                  <span className="text-3xl font-bold text-purple-500">3+</span>
-                  <span className="text-gray-400 text-sm">Years Experience</span>
+            {/* Content */}
+            <div className="flex flex-col gap-4 text-white">
+              <p className="text-gray-300 leading-relaxed">
+                I specialize in building high-performance applications using **Next.js**, **React**, and **Cloud Technologies**. 
+                My focus is on creating seamless user experiences with robust backend systems.
+              </p>
+              
+              <div className="grid grid-cols-2 gap-3 mt-2">
+                <div className="bg-[#7042f810] border border-[#7042f830] rounded-2xl p-4 flex flex-col items-center">
+                  <span className="text-2xl font-bold text-purple-500">3+</span>
+                  <span className="text-gray-400 text-xs">Years Exp.</span>
                 </div>
-                <div className="Welcome-box p-6 flex flex-col gap-2 border border-[#7042f830] bg-[#7042f805]">
-                  <span className="text-3xl font-bold text-cyan-500">20+</span>
-                  <span className="text-gray-400 text-sm">Projects Built</span>
-                </div>
-                <div className="Welcome-box p-6 flex flex-col gap-2 border border-[#7042f830] bg-[#7042f805]">
-                  <span className="text-3xl font-bold text-purple-500">50+</span>
-                  <span className="text-gray-400 text-sm">Tech Skills</span>
-                </div>
-                <div className="Welcome-box p-6 flex flex-col gap-2 border border-[#7042f830] bg-[#7042f805]">
-                  <span className="text-3xl font-bold text-cyan-500">100%</span>
-                  <span className="text-gray-400 text-sm">Client Satisfaction</span>
+                <div className="bg-[#7042f810] border border-[#7042f830] rounded-2xl p-4 flex flex-col items-center">
+                  <span className="text-2xl font-bold text-cyan-500">20+</span>
+                  <span className="text-gray-400 text-xs">Projects</span>
                 </div>
               </div>
-            </div>
 
-            {/* Footer Details */}
-            <div className="flex flex-wrap gap-4 mt-4">
-               <span className="px-4 py-2 rounded-full bg-[#7042f820] border border-[#7042f850] text-[13px] text-white">Full Stack Web</span>
-               <span className="px-4 py-2 rounded-full bg-[#7042f820] border border-[#7042f850] text-[13px] text-white">Mobile Development</span>
-               <span className="px-4 py-2 rounded-full bg-[#7042f820] border border-[#7042f850] text-[13px] text-white">UI/UX Design</span>
-               <span className="px-4 py-2 rounded-full bg-[#7042f820] border border-[#7042f850] text-[13px] text-white">Cloud Architecture</span>
+              <div className="flex flex-wrap gap-2 mt-2">
+                 <span className="px-3 py-1 rounded-full bg-[#7042f820] border border-[#7042f850] text-[11px] text-white font-medium">Frontend</span>
+                 <span className="px-3 py-1 rounded-full bg-[#7042f820] border border-[#7042f850] text-[11px] text-white font-medium">Backend</span>
+                 <span className="px-3 py-1 rounded-full bg-[#7042f820] border border-[#7042f850] text-[11px] text-white font-medium">Mobile</span>
+                 <span className="px-3 py-1 rounded-full bg-[#7042f820] border border-[#7042f850] text-[11px] text-white font-medium">AI/ML</span>
+              </div>
             </div>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
       {/* Backdrop blur when open */}
       {isOpen && (
@@ -156,7 +147,7 @@ export const HeroContent = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-[90] bg-black/40 backdrop-blur-sm pointer-events-auto"
+          className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-md pointer-events-auto"
         />
       )}
     </>
