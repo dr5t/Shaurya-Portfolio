@@ -35,9 +35,14 @@ export const Navbar = () => {
               <Link
                 key={link.title}
                 href={link.link}
-                className="cursor-pointer hover:text-[rgb(112,66,248)] transition"
+                className="moving-border-container rounded-full group py-0 px-0 overflow-visible"
               >
-                {link.title}
+                <div className="moving-border-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="moving-border-content px-4 py-1 rounded-full bg-transparent group-hover:bg-[#030014] transition-all duration-300">
+                  <span className="text-gray-300 group-hover:text-white transition-colors duration-300 whitespace-nowrap">
+                    {link.title}
+                  </span>
+                </div>
               </Link>
             ))}
 
