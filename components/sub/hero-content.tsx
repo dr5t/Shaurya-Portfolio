@@ -80,33 +80,19 @@ const HeroContent = () => {
         variants={slideInFromRight(0.8)}
         className="w-full h-full flex justify-center items-center relative"
       >
-        {/* Rotating Chakravyuh Wheel (Background Only) */}
+        {/* Sublte Rotating Background Glow/Circle */}
         <motion.div
           animate={{ rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-          className="absolute w-[700px] h-[700px] opacity-25 flex items-center justify-center pointer-events-none"
-        >
-          <svg viewBox="0 0 200 200" className="w-full h-full text-[#7042f8]">
-            <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" strokeWidth="0.1" strokeDasharray="1 3" />
-            <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" strokeWidth="0.2" strokeDasharray="5 5" />
-            <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" strokeWidth="0.1" />
-            <circle cx="100" cy="100" r="55" fill="none" stroke="currentColor" strokeWidth="0.3" strokeDasharray="2 2" />
-            {[...Array(24)].map((_, i) => (
-              <line
-                key={i}
-                x1="100"
-                y1="100"
-                x2={100 + 98 * Math.cos((i * 15 * Math.PI) / 180)}
-                y2={100 + 98 * Math.sin((i * 15 * Math.PI) / 180)}
-                stroke="currentColor"
-                strokeWidth="0.05"
-                opacity="0.5"
-              />
-            ))}
-          </svg>
-        </motion.div>
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          className="absolute w-[550px] h-[550px] rounded-full border-[1px] border-[#7042f840] opacity-20 pointer-events-none"
+          style={{
+            background: "conic-gradient(from 0deg, transparent 0%, rgba(112,66,248,0.3) 50%, transparent 100%)",
+            maskImage: "radial-gradient(circle, transparent 40%, black 100%)",
+            WebkitMaskImage: "radial-gradient(circle, transparent 40%, black 100%)"
+          }}
+        />
 
-        {/* Stable Icons Image */}
+        {/* Stable Native Background Image */}
         <Image
           src="/hero-bg.svg"
           alt="work icons"
