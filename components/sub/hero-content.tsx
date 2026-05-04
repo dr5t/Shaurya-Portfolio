@@ -1,132 +1,97 @@
 "use client";
-import React from "react";
 
+import React, { useEffect, useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { slideInFromLeft, slideInFromRight, slideInFromTop } from "@/lib/motion";
 import { SparklesIcon } from "@heroicons/react/24/solid";
-import { motion } from "framer-motion";
 import Image from "next/image";
 
-import {
-  slideInFromLeft,
-  slideInFromRight,
-  slideInFromTop,
-} from "@/lib/motion";
+const HeroContent = () => {
+  const [mounted, setMounted] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [origin, setOrigin] = useState({ x: 0, y: 0 });
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-export const HeroContent = () => {
-  const [mounted, setMounted] = React.useState(false);
-  const [isOpen, setIsOpen] = React.useState(false);
-  const buttonRef = React.useRef<HTMLButtonElement>(null);
-  const [origin, setOrigin] = React.useState({ x: 0, y: 0 });
-
-  React.useEffect(() => {
+  useEffect(() => {
     setMounted(true);
   }, []);
 
   const handleOpen = () => {
     if (buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
-      setOrigin({ 
-        x: rect.left + rect.width / 2, 
-        y: rect.top + rect.height / 2 
+      setOrigin({
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2
       });
     }
     setIsOpen(true);
   };
 
   return (
-    <>
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        className="flex flex-row items-center justify-center px-20 mt-40 w-full z-[20]"
-      >
-        <div className="h-full w-full flex flex-col gap-5 justify-center m-auto text-start">
-          <motion.div
-            variants={slideInFromTop}
-            className="Welcome-box py-[8px] px-[7px] border border-[#7042f88b] opacity-[0.9]"
-          >
-            <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
-            <h1 className="Welcome-text text-[13px]">
-              Fullstack Developer Portfolio
-            </h1>
-          </motion.div>
-
-          <motion.div
-            variants={slideInFromLeft(0.5)}
-            className="flex flex-col gap-6 mt-6 text-6xl font-extrabold text-white max-w-[600px] w-auto h-auto"
-          >
-            <span>
-              Providing{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-                the best
-              </span>{" "}
-              project experience.
-            </span>
-          </motion.div>
-
-          <motion.p
-            variants={slideInFromLeft(0.8)}
-            className="text-lg text-gray-400 my-5 max-w-[600px] font-medium"
-          >
-            I&apos;m a Full Stack Software Developer with experience in Website,
-            Mobile, and Software development. Check out my projects and skills.
-          </motion.p>
-
-          <motion.button
-            ref={buttonRef}
-            onClick={handleOpen}
-            variants={slideInFromLeft(1)}
-            className="py-2 button-primary text-center text-white cursor-pointer rounded-lg max-w-[200px] px-6 font-bold"
-          >
-            Learn more
-          </motion.button>
-        </div>
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      className="flex flex-row items-center justify-center px-20 mt-40 w-full z-[20]"
+    >
+      <div className="h-full w-full flex flex-col gap-5 justify-center m-auto text-start">
+        <motion.div
+          variants={slideInFromTop}
+          className="Welcome-box py-[8px] px-[7px] border border-[#7042f88b] opacity-[0.9]"
+        >
+          <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
+          <h1 className="Welcome-text text-[13px]">
+            Fullstack Developer Portfolio
+          </h1>
+        </motion.div>
 
         <motion.div
-          variants={slideInFromRight(0.8)}
-          className="w-full h-full flex justify-center items-center relative"
+          variants={slideInFromLeft(0.5)}
+          className="flex flex-col gap-6 mt-6 text-6xl font-bold text-white max-w-[600px] w-auto h-auto"
         >
-          {/* Rotating Chakravyuh Wheel */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-            className="absolute w-[600px] h-[600px] opacity-30 flex items-center justify-center pointer-events-none"
-          >
-            <svg viewBox="0 0 200 200" className="w-full h-full text-[#7042f8]">
-              {/* Outer complex rings */}
-              <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" strokeWidth="0.2" strokeDasharray="1 2" />
-              <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="10 5" />
-              <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" strokeWidth="0.1" />
-              
-              {/* Middle rings */}
-              <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" strokeWidth="0.4" strokeDasharray="5 3" />
-              <circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" strokeWidth="0.1" />
-              
-              {/* Inner rings */}
-              <circle cx="100" cy="100" r="45" fill="none" stroke="currentColor" strokeWidth="0.3" strokeDasharray="2 2" />
-              
-              {/* spokes */}
-              {[...Array(24)].map((_, i) => (
-                <line
-                  key={i}
-                  x1="100"
-                  y1="100"
-                  x2={100 + 95 * Math.cos((i * 15 * Math.PI) / 180)}
-                  y2={100 + 95 * Math.sin((i * 15 * Math.PI) / 180)}
-                  stroke="currentColor"
-                  strokeWidth="0.05"
-                  opacity="0.3"
-                />
-              ))}
-            </svg>
-          </motion.div>
+          <span>
+            Providing
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
+              {" "}
+              the best{" "}
+            </span>
+            project experience.
+          </span>
+        </motion.div>
 
+        <motion.p
+          variants={slideInFromLeft(0.8)}
+          className="text-lg text-gray-400 my-5 max-w-[600px]"
+        >
+          I&apos;m a Full Stack Software Developer with experience in Website,
+          Mobile, and Software development. Check out my projects and skills.
+        </motion.p>
+
+        <motion.button
+          ref={buttonRef}
+          onClick={handleOpen}
+          variants={slideInFromLeft(1)}
+          className="py-2 button-primary text-center text-white cursor-pointer rounded-lg max-w-[200px] px-6 font-bold"
+        >
+          Learn more
+        </motion.button>
+      </div>
+
+      <motion.div
+        variants={slideInFromRight(0.8)}
+        className="w-full h-full flex justify-center items-center relative"
+      >
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+          className="w-full h-full flex justify-center items-center"
+        >
           <Image
             src="/hero-bg.svg"
             alt="work icons"
             height={650}
             width={650}
             draggable={false}
-            className="select-none relative z-10"
+            className="select-none"
           />
         </motion.div>
       </motion.div>
@@ -140,8 +105,8 @@ export const HeroContent = () => {
               scaleY: 0.1,
               skewX: 10,
               rotate: 5,
-              opacity: 0, 
-              x: origin.x - window.innerWidth / 2, 
+              opacity: 0,
+              x: origin.x - window.innerWidth / 2,
               y: origin.y - window.innerHeight / 2,
               filter: "blur(20px)"
             }}
@@ -186,53 +151,32 @@ export const HeroContent = () => {
               </div>
 
               {/* Content */}
-              <div className="flex flex-col gap-6 text-white">
-                <div className="flex flex-col gap-4">
-                  <p className="text-gray-200 leading-relaxed text-lg font-bold">
-                    I am a passionate <span className="text-purple-400">Full Stack Software Developer</span> with a focus on building high-performance, scalable web applications and intuitive mobile experiences. 
-                  </p>
-                  <p className="text-gray-300 leading-relaxed text-[15px] font-medium">
-                    With deep expertise in <span className="text-cyan-400">Next.js</span>, <span className="text-purple-400">React</span>, and <span className="text-cyan-400">Node.js</span>, I bridge the gap between complex backend architectures and pixel-perfect frontend designs. 
-                    My journey is driven by a constant desire to solve real-world problems through clean, efficient code and modern design principles.
-                  </p>
-                  <p className="text-gray-300 leading-relaxed text-[15px] font-medium">
-                    Whether it&apos;s architecting cloud-based solutions or crafting micro-animations for enhanced user engagement, I strive for excellence in every project. I am always exploring new technologies to stay at the forefront of the ever-evolving digital landscape.
-                  </p>
-                </div>
-                
-                <div className="flex flex-wrap gap-3">
-                  {[
-                    "Full Stack Web",
-                    "Mobile Development",
-                    "UI/UX Design",
-                    "Cloud Architecture",
-                    "AI Integration",
-                  ].map((tag) => (
-                    <div key={tag} className="moving-border-container rounded-full">
-                      <div className="moving-border-gradient"></div>
-                      <div className="moving-border-content rounded-full px-4 py-1">
-                        <span className="text-[12px] text-white font-black whitespace-nowrap">
-                          {tag}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="flex flex-col gap-4 text-gray-200 text-[15px] leading-relaxed">
+                <p>
+                  I am a passionate <span className="text-purple-400 font-semibold">Full Stack Developer</span> and Software Engineer with a deep obsession for building high-performance, visually stunning digital experiences. My journey is driven by the mission to bridge the gap between complex backend architecture and seamless, intuitive user interfaces.
+                </p>
+                <p>
+                  Specializing in the <span className="text-cyan-400 font-semibold">MERN Stack</span> and Next.js, I thrive on solving intricate problems with clean, scalable code. I believe that software isn&apos;t just about functionality; it&apos;s about creating an emotional connection through design, motion, and speed.
+                </p>
+                <p>
+                  When I&apos;m not coding, I&apos;m exploring the latest in <span className="text-purple-300">AI integration</span>, cloud computing, and interactive 3D web technologies. My goal is to push the boundaries of what&apos;s possible on the web, one project at a time.
+                </p>
+              </div>
+
+              {/* Stats/Tags */}
+              <div className="flex flex-wrap gap-3 pt-4 border-t border-[#7042f830]">
+                {["Next.js 14", "TypeScript", "Node.js", "React Three Fiber", "AI Integration"].map((tag) => (
+                  <span key={tag} className="px-3 py-1 text-[11px] font-bold text-[#b49bff] bg-[#7042f810] border border-[#7042f830] rounded-full uppercase tracking-tighter">
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
           </motion.div>
         </div>
       )}
-
-      {/* Backdrop blur when open */}
-      {isOpen && mounted && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-xl pointer-events-auto"
-        />
-      )}
-    </>
+    </motion.div>
   );
 };
+
+export default HeroContent;
