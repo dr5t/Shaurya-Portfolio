@@ -103,6 +103,8 @@ export const HeroContent = () => {
             initial={{ 
               scaleX: 0.1,
               scaleY: 0.1,
+              skewX: 10,
+              rotate: 5,
               opacity: 0, 
               x: origin.x - window.innerWidth / 2, 
               y: origin.y - window.innerHeight / 2,
@@ -111,6 +113,8 @@ export const HeroContent = () => {
             animate={{ 
               scaleX: isOpen ? 1 : 0.05, 
               scaleY: isOpen ? 1 : 0.05,
+              skewX: isOpen ? 0 : 10,
+              rotate: isOpen ? 0 : 5,
               opacity: isOpen ? 1 : 0,
               x: isOpen ? 0 : origin.x - window.innerWidth / 2,
               y: isOpen ? 0 : origin.y - window.innerHeight / 2,
@@ -118,11 +122,13 @@ export const HeroContent = () => {
             }}
             transition={{ 
               type: "spring",
-              damping: 28,
-              stiffness: 120,
-              mass: 0.8,
+              damping: 30,
+              stiffness: 100,
+              mass: 1,
               opacity: { duration: 0.2 },
-              filter: { duration: 0.3 }
+              filter: { duration: 0.3 },
+              x: { type: "tween", ease: [0.68, -0.6, 0.32, 1.6], duration: 0.6 },
+              y: { type: "tween", ease: [0.68, -0.6, 0.32, 1.6], duration: 0.6 }
             }}
             className="w-[90%] max-w-[500px] h-auto bg-[#030014]/98 backdrop-blur-3xl border border-[#7042f890] rounded-[30px] pointer-events-auto p-10 shadow-[0_0_80px_rgba(112,66,248,0.5)] relative overflow-hidden"
           >
