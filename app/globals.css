@@ -97,18 +97,24 @@ html {
   filter: blur(4px);
 }
 
-/* Specific styling for the Navbar Capsule - Unique Gold/Amber Palette */
+/* Specific styling for the Navbar Capsule - Multi-color Spectrum Palette */
 .navbar-special-gradient {
   background: conic-gradient(
     from 0deg,
-    transparent 0%,
-    #ffcc00 20%, /* Pure Gold */
-    #ffffff 50%, /* Brilliant White */
-    #ffcc00 80%, 
-    transparent 100%
+    #ff00d9, /* Neon Pink */
+    #7042f8, /* Purple */
+    #00ffff, /* Cyan */
+    #00ff00, /* Neon Green */
+    #ffcc00, /* Gold */
+    #ff00d9  /* Back to Pink */
   ) !important;
-  animation: border-rotate 5s linear infinite !important; /* Slightly slower, more elegant rotation */
+  animation: border-rotate 4s linear infinite, navbar-hue-shift 8s linear infinite !important;
   filter: blur(8px) !important;
+}
+
+@keyframes navbar-hue-shift {
+  0% { filter: blur(8px) hue-rotate(0deg); }
+  100% { filter: blur(8px) hue-rotate(360deg); }
 }
 
 .moving-border-content {
