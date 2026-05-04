@@ -13,6 +13,9 @@ import {
 
 export const HeroContent = () => {
   const [mounted, setMounted] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false);
+  const buttonRef = React.useRef<HTMLButtonElement>(null);
+  const [origin, setOrigin] = React.useState({ x: 0, y: 0 });
 
   React.useEffect(() => {
     setMounted(true);
