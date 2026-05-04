@@ -31,13 +31,21 @@ export const Encryption = () => {
       {/* Confirmation Modal */}
       <AnimatePresence>
         {showConfirm && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-md">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+            {/* Liquid Background Layer (Semi-transparent overlay) */}
+            <div className="absolute inset-0 bg-black/20" />
+            
             <motion.div
               initial={{ scale: 0.8, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.8, opacity: 0, y: 20 }}
-              className="w-full max-w-[320px] bg-[#030014]/95 border border-[#7042f860] p-6 rounded-[24px] shadow-[0_0_50px_rgba(112,66,248,0.3)] flex flex-col items-center gap-5"
+              className="relative w-full max-w-[320px] bg-white/[0.03] backdrop-blur-[40px] border border-white/10 p-6 rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col items-center gap-5 overflow-hidden"
+              style={{
+                background: "linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%)",
+              }}
             >
+              {/* Shimmer Effect */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.05] to-transparent pointer-events-none" />
               <div className="p-3 rounded-full bg-[#7042f810] border border-[#7042f830]">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6 text-purple-400">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
