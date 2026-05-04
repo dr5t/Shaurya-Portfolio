@@ -36,12 +36,15 @@ const HeroContent = () => {
       <div className="h-full w-full flex flex-col gap-5 justify-center m-auto text-start">
         <motion.div
           variants={slideInFromTop}
-          className="Welcome-box py-[8px] px-[7px] border border-[#7042f88b] opacity-[0.9]"
+          className="moving-border-container Welcome-box py-[1px] px-[1px] border border-[#7042f88b] opacity-[0.9] rounded-full overflow-hidden"
         >
-          <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
-          <h1 className="Welcome-text text-[13px]">
-            Fullstack Developer Portfolio
-          </h1>
+          <div className="moving-border-gradient" />
+          <div className="moving-border-content px-[20px] py-[10px] rounded-full flex items-center justify-center gap-2">
+            <SparklesIcon className="text-[#b49bff] h-5 w-5" />
+            <h1 className="Welcome-text text-[13px]">
+              Fullstack Developer Portfolio
+            </h1>
+          </div>
         </motion.div>
 
         <motion.div
