@@ -12,9 +12,11 @@ import {
 } from "@/lib/motion";
 
 export const HeroContent = () => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const buttonRef = React.useRef<HTMLButtonElement>(null);
-  const [origin, setOrigin] = React.useState({ x: 0, y: 0 });
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleOpen = () => {
     if (buttonRef.current) {
@@ -92,81 +94,83 @@ export const HeroContent = () => {
       </motion.div>
 
       {/* Genie Effect Overlay */}
-      <div className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none">
-        <motion.div
-          initial={{ 
-            scaleX: 0.1,
-            scaleY: 0.1,
-            opacity: 0, 
-            x: origin.x - (typeof window !== 'undefined' ? window.innerWidth / 2 : 0), 
-            y: origin.y - (typeof window !== 'undefined' ? window.innerHeight / 2 : 0),
-            filter: "blur(20px)"
-          }}
-          animate={{ 
-            scaleX: isOpen ? 1 : 0.05, 
-            scaleY: isOpen ? 1 : 0.05,
-            opacity: isOpen ? 1 : 0,
-            x: isOpen ? 0 : origin.x - (typeof window !== 'undefined' ? window.innerWidth / 2 : 0),
-            y: isOpen ? 0 : origin.y - (typeof window !== 'undefined' ? window.innerHeight / 2 : 0),
-            filter: isOpen ? "blur(0px)" : "blur(20px)"
-          }}
-          transition={{ 
-            type: "spring",
-            damping: 28,
-            stiffness: 120,
-            mass: 0.8,
-            opacity: { duration: 0.2 },
-            filter: { duration: 0.3 }
-          }}
-          className="w-[90%] max-w-[500px] h-auto bg-[#030014]/98 backdrop-blur-3xl border border-[#7042f890] rounded-[30px] pointer-events-auto p-10 shadow-[0_0_80px_rgba(112,66,248,0.5)] relative overflow-hidden"
-        >
-          {/* Close Button */}
-          <button 
-            onClick={() => setIsOpen(false)}
-            className="absolute top-6 right-6 p-2 rounded-full bg-[#7042f820] text-white hover:bg-[#7042f840] transition-colors z-[101]"
+      {mounted && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none">
+          <motion.div
+            initial={{ 
+              scaleX: 0.1,
+              scaleY: 0.1,
+              opacity: 0, 
+              x: origin.x - window.innerWidth / 2, 
+              y: origin.y - window.innerHeight / 2,
+              filter: "blur(20px)"
+            }}
+            animate={{ 
+              scaleX: isOpen ? 1 : 0.05, 
+              scaleY: isOpen ? 1 : 0.05,
+              opacity: isOpen ? 1 : 0,
+              x: isOpen ? 0 : origin.x - window.innerWidth / 2,
+              y: isOpen ? 0 : origin.y - window.innerHeight / 2,
+              filter: isOpen ? "blur(0px)" : "blur(20px)"
+            }}
+            transition={{ 
+              type: "spring",
+              damping: 28,
+              stiffness: 120,
+              mass: 0.8,
+              opacity: { duration: 0.2 },
+              filter: { duration: 0.3 }
+            }}
+            className="w-[90%] max-w-[500px] h-auto bg-[#030014]/98 backdrop-blur-3xl border border-[#7042f890] rounded-[30px] pointer-events-auto p-10 shadow-[0_0_80px_rgba(112,66,248,0.5)] relative overflow-hidden"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-5 h-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+            {/* Close Button */}
+            <button 
+              onClick={() => setIsOpen(false)}
+              className="absolute top-6 right-6 p-2 rounded-full bg-[#7042f820] text-white hover:bg-[#7042f840] transition-colors z-[101]"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
 
-          <div className="flex flex-col gap-8">
-            {/* Header */}
-            <div>
-              <h2 className="text-4xl font-black text-white mb-2 leading-tight">About Me</h2>
-              <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm uppercase tracking-wider">Shaurya Tiwari • Software Engineer</p>
-            </div>
+            <div className="flex flex-col gap-8">
+              {/* Header */}
+              <div>
+                <h2 className="text-4xl font-black text-white mb-2 leading-tight">About Me</h2>
+                <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm uppercase tracking-wider">Shaurya Tiwari • Software Engineer</p>
+              </div>
 
-            {/* Content */}
-            <div className="flex flex-col gap-6 text-white">
-              <p className="text-gray-200 leading-relaxed text-lg font-bold">
-                I specialize in building high-performance applications using <span className="text-purple-400">Next.js</span>, <span className="text-cyan-400">React</span>, and <span className="text-purple-400">Cloud Technologies</span>. 
-              </p>
-              
-              <div className="flex flex-wrap gap-3">
-                {[
-                  "Full Stack Web",
-                  "Mobile Development",
-                  "UI/UX Design",
-                  "Cloud Architecture",
-                ].map((tag) => (
-                  <div key={tag} className="moving-border-container rounded-full">
-                    <div className="moving-border-gradient"></div>
-                    <div className="moving-border-content rounded-full px-4 py-1">
-                      <span className="text-[12px] text-white font-black whitespace-nowrap">
-                        {tag}
-                      </span>
+              {/* Content */}
+              <div className="flex flex-col gap-6 text-white">
+                <p className="text-gray-200 leading-relaxed text-lg font-bold">
+                  I specialize in building high-performance applications using <span className="text-purple-400">Next.js</span>, <span className="text-cyan-400">React</span>, and <span className="text-purple-400">Cloud Technologies</span>. 
+                </p>
+                
+                <div className="flex flex-wrap gap-3">
+                  {[
+                    "Full Stack Web",
+                    "Mobile Development",
+                    "UI/UX Design",
+                    "Cloud Architecture",
+                  ].map((tag) => (
+                    <div key={tag} className="moving-border-container rounded-full">
+                      <div className="moving-border-gradient"></div>
+                      <div className="moving-border-content rounded-full px-4 py-1">
+                        <span className="text-[12px] text-white font-black whitespace-nowrap">
+                          {tag}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        </motion.div>
-      </div>
+          </motion.div>
+        </div>
+      )}
 
       {/* Backdrop blur when open */}
-      {isOpen && (
+      {isOpen && mounted && (
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
