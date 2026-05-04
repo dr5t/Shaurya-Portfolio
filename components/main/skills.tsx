@@ -15,7 +15,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="flex flex-col items-center justify-center gap-3 h-auto relative overflow-hidden py-20 scale-90"
+      className="flex flex-col items-center justify-center gap-12 h-auto relative py-20 scale-90"
     >
       <SkillText />
 
