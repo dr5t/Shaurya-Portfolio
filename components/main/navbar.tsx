@@ -32,12 +32,12 @@ export const Navbar = () => {
         <div className="hidden md:flex w-[500px] h-full flex-row items-center justify-between md:mr-20">
           <div className="moving-border-container w-full h-auto rounded-full p-[1px]">
             <div className="moving-border-gradient navbar-special-gradient" />
-            <div className="moving-border-content flex items-center justify-between w-full h-auto bg-[rgba(3,0,20,0.8)] px-[20px] py-[10px] rounded-full text-gray-200 backdrop-blur-md">
+            <div className="moving-border-content flex items-center justify-center gap-10 w-full h-auto bg-[rgba(3,0,20,0.85)] px-[40px] py-[10px] rounded-full text-gray-200 backdrop-blur-md">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.title}
                   href={link.link}
-                  className="cursor-pointer hover:text-[#b49bff] transition-colors duration-300"
+                  className="cursor-pointer hover:text-white transition-colors duration-300 text-sm font-medium"
                 >
                   {link.title}
                 </Link>

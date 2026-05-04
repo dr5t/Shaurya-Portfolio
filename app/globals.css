@@ -97,18 +97,18 @@ html {
   filter: blur(4px);
 }
 
-/* Specific styling for the Navbar Capsule */
+/* Specific styling for the Navbar Capsule - Unique Gold/Amber Palette */
 .navbar-special-gradient {
   background: conic-gradient(
     from 0deg,
     transparent 0%,
-    #b49bff 25%, /* Lighter Purple */
-    #00ffff 50%, /* Bright Cyan */
-    #b49bff 75%,
+    #ffcc00 20%, /* Pure Gold */
+    #ffffff 50%, /* Brilliant White */
+    #ffcc00 80%, 
     transparent 100%
   ) !important;
-  animation: border-rotate 3s linear infinite !important;
-  filter: blur(6px) !important;
+  animation: border-rotate 5s linear infinite !important; /* Slightly slower, more elegant rotation */
+  filter: blur(8px) !important;
 }
 
 .moving-border-content {
