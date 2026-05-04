@@ -75,7 +75,7 @@ html {
 .moving-border-container {
   position: relative;
   overflow: hidden;
-  padding: 2px; /* Increased border thickness for more visibility */
+  padding: 1px; /* Subtle default */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,18 +83,32 @@ html {
 
 .moving-border-gradient {
   position: absolute;
-  width: 200%; /* Larger gradient for smoother, broader sweep */
+  width: 200%;
   height: 200%;
   background: conic-gradient(
     from 0deg,
     transparent 0%,
-    #ff00d9 20%, /* Vibrant Neon Pink */
-    #00ffff 50%, /* Electric Cyan */
-    #ff00d9 80%, 
+    #7042f8 25%, /* Original Purple */
+    #00c2ff 50%, /* Original Cyan */
+    #7042f8 75%,
     transparent 100%
   );
-  animation: border-rotate 3s linear infinite; /* Faster rotation for more energy */
-  filter: blur(8px); /* Stronger glow effect */
+  animation: border-rotate 4s linear infinite;
+  filter: blur(4px);
+}
+
+/* Specific styling for the Navbar Capsule */
+.navbar-special-gradient {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    #b49bff 25%, /* Lighter Purple */
+    #00ffff 50%, /* Bright Cyan */
+    #b49bff 75%,
+    transparent 100%
+  ) !important;
+  animation: border-rotate 3s linear infinite !important;
+  filter: blur(6px) !important;
 }
 
 .moving-border-content {

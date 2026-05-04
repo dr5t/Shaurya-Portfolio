@@ -30,23 +30,19 @@ export const Navbar = () => {
 
         {/* Web Navbar */}
         <div className="hidden md:flex w-[500px] h-full flex-row items-center justify-between md:mr-20">
-          <div className="flex items-center justify-between w-full h-auto border-[rgba(112,66,248,0.38)] bg-[rgba(3,0,20,0.37)] mr-[15px] px-[20px] py-[10px] rounded-full text-gray-200">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.title}
-                href={link.link}
-                className="moving-border-container rounded-full group py-0 px-0 overflow-visible"
-              >
-                <div className="moving-border-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="moving-border-content px-4 py-1 rounded-full bg-transparent group-hover:bg-[#030014] transition-all duration-300">
-                  <span className="text-gray-300 group-hover:text-white transition-colors duration-300 whitespace-nowrap">
-                    {link.title}
-                  </span>
-                </div>
-              </Link>
-            ))}
-
-
+          <div className="moving-border-container w-full h-auto rounded-full p-[1px]">
+            <div className="moving-border-gradient navbar-special-gradient" />
+            <div className="moving-border-content flex items-center justify-between w-full h-auto bg-[rgba(3,0,20,0.8)] px-[20px] py-[10px] rounded-full text-gray-200 backdrop-blur-md">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.title}
+                  href={link.link}
+                  className="cursor-pointer hover:text-[#b49bff] transition-colors duration-300"
+                >
+                  {link.title}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 
