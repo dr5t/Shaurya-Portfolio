@@ -174,11 +174,16 @@ const HeroContent = () => {
               </div>
 
               {/* Stats/Tags */}
-              <div className="flex flex-wrap gap-3 pt-4 border-t border-[#7042f830]">
+              <div className="flex flex-wrap gap-4 pt-4 border-t border-[#7042f830]">
                 {["Next.js 14", "TypeScript", "Node.js", "React Three Fiber", "AI Integration"].map((tag) => (
-                  <span key={tag} className="px-3 py-1 text-[11px] font-bold text-[#b49bff] bg-[#7042f810] border border-[#7042f830] rounded-full uppercase tracking-tighter">
-                    {tag}
-                  </span>
+                  <div key={tag} className="moving-border-container rounded-full py-0 px-0">
+                    <div className="moving-border-gradient" />
+                    <div className="moving-border-content px-4 py-1.5 rounded-full bg-[#030014]/90 backdrop-blur-xl">
+                      <span className="text-[11px] font-bold text-white uppercase tracking-tighter whitespace-nowrap">
+                        {tag}
+                      </span>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
