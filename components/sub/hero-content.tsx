@@ -119,22 +119,39 @@ export const HeroContent = () => {
                 My focus is on creating seamless user experiences with robust backend systems.
               </p>
               
-              <div className="grid grid-cols-2 gap-3 mt-2">
-                <div className="bg-[#7042f810] border border-[#7042f830] rounded-2xl p-4 flex flex-col items-center">
-                  <span className="text-2xl font-bold text-purple-500">3+</span>
-                  <span className="text-gray-400 text-xs">Years Exp.</span>
+              <div className="grid grid-cols-2 gap-4 mt-2">
+                <div className="moving-border-container rounded-2xl">
+                  <div className="moving-border-gradient"></div>
+                  <div className="moving-border-content rounded-2xl p-4 flex flex-col items-center">
+                    <span className="text-2xl font-bold text-purple-500">3+</span>
+                    <span className="text-gray-400 text-xs">Years Exp.</span>
+                  </div>
                 </div>
-                <div className="bg-[#7042f810] border border-[#7042f830] rounded-2xl p-4 flex flex-col items-center">
-                  <span className="text-2xl font-bold text-cyan-500">20+</span>
-                  <span className="text-gray-400 text-xs">Projects</span>
+                <div className="moving-border-container rounded-2xl">
+                  <div className="moving-border-gradient"></div>
+                  <div className="moving-border-content rounded-2xl p-4 flex flex-col items-center">
+                    <span className="text-2xl font-bold text-cyan-500">20+</span>
+                    <span className="text-gray-400 text-xs">Projects</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2 mt-2">
-                 <span className="px-3 py-1 rounded-full bg-[#7042f820] border border-[#7042f850] text-[11px] text-white font-medium">Frontend</span>
-                 <span className="px-3 py-1 rounded-full bg-[#7042f820] border border-[#7042f850] text-[11px] text-white font-medium">Backend</span>
-                 <span className="px-3 py-1 rounded-full bg-[#7042f820] border border-[#7042f850] text-[11px] text-white font-medium">Mobile</span>
-                 <span className="px-3 py-1 rounded-full bg-[#7042f820] border border-[#7042f850] text-[11px] text-white font-medium">AI/ML</span>
+              <div className="flex flex-wrap gap-3 mt-4">
+                {[
+                  "Full Stack Web",
+                  "Mobile Development",
+                  "UI/UX Design",
+                  "Cloud Architecture",
+                ].map((tag) => (
+                  <div key={tag} className="moving-border-container rounded-full">
+                    <div className="moving-border-gradient"></div>
+                    <div className="moving-border-content rounded-full px-4 py-1">
+                      <span className="text-[11px] text-white font-medium whitespace-nowrap">
+                        {tag}
+                      </span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
