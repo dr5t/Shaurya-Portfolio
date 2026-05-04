@@ -135,6 +135,7 @@ export const HeroContent = () => {
             {/* Close Button */}
             <button 
               onClick={() => setIsOpen(false)}
+              aria-label="Close"
               className="absolute top-6 right-6 p-2 rounded-full bg-[#7042f820] text-white hover:bg-[#7042f840] transition-colors z-[101]"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-5 h-5">
