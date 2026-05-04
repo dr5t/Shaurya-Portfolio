@@ -1,7 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import React from "react";
 import { useInView } from "react-intersection-observer";
 
 type SkillDataProviderProps = {
@@ -22,6 +23,7 @@ export const SkillDataProvider = ({
   const { ref, inView } = useInView({
     triggerOnce: true,
   });
+  const [isHovered, setIsHovered] = React.useState(false);
 
   const imageVariants = {
     hidden: { opacity: 0 },
@@ -38,8 +40,36 @@ export const SkillDataProvider = ({
       animate={inView ? "visible" : "hidden"}
       custom={index}
       transition={{ delay: index * animationDelay }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      whileHover={{ scale: 1.25, zIndex: 50 }}
+      className="relative flex items-center justify-center cursor-pointer"
     >
-      <Image src={`/skills/${src}`} width={width} height={height} alt={name} />
+      <Image 
+        src={`/skills/${src}`} 
+        width={width} 
+        height={height} 
+        alt={name} 
+        className="drop-shadow-[0_0_15px_rgba(112,66,248,0.4)] transition-all duration-300"
+      />
+      
+      <AnimatePresence>
+        {isHovered && (
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.8 }}
+            animate={{ opacity: 1, y: -width/2 - 25, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.8 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+            className="absolute z-[100] px-3 py-1.5 rounded-lg bg-[#030014]/95 border border-[#7042f890] backdrop-blur-md shadow-[0_0_25px_rgba(112,66,248,0.4)] whitespace-nowrap pointer-events-none"
+          >
+            <span className="text-[13px] text-white font-black tracking-wider uppercase">
+              {name}
+            </span>
+            {/* Tooltip Arrow */}
+            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#030014] border-r border-b border-[#7042f890] rotate-45" />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 };
