@@ -145,9 +145,18 @@ export const HeroContent = () => {
 
               {/* Content */}
               <div className="flex flex-col gap-6 text-white">
-                <p className="text-gray-200 leading-relaxed text-lg font-bold">
-                  I specialize in building high-performance applications using <span className="text-purple-400">Next.js</span>, <span className="text-cyan-400">React</span>, and <span className="text-purple-400">Cloud Technologies</span>. 
-                </p>
+                <div className="flex flex-col gap-4">
+                  <p className="text-gray-200 leading-relaxed text-lg font-bold">
+                    I am a passionate <span className="text-purple-400">Full Stack Software Developer</span> with a focus on building high-performance, scalable web applications and intuitive mobile experiences. 
+                  </p>
+                  <p className="text-gray-300 leading-relaxed text-[15px] font-medium">
+                    With deep expertise in <span className="text-cyan-400">Next.js</span>, <span className="text-purple-400">React</span>, and <span className="text-cyan-400">Node.js</span>, I bridge the gap between complex backend architectures and pixel-perfect frontend designs. 
+                    My journey is driven by a constant desire to solve real-world problems through clean, efficient code and modern design principles.
+                  </p>
+                  <p className="text-gray-300 leading-relaxed text-[15px] font-medium">
+                    Whether it&apos;s architecting cloud-based solutions or crafting micro-animations for enhanced user engagement, I strive for excellence in every project. I am always exploring new technologies to stay at the forefront of the ever-evolving digital landscape.
+                  </p>
+                </div>
                 
                 <div className="flex flex-wrap gap-3">
                   {[
@@ -155,6 +164,7 @@ export const HeroContent = () => {
                     "Mobile Development",
                     "UI/UX Design",
                     "Cloud Architecture",
+                    "AI Integration",
                   ].map((tag) => (
                     <div key={tag} className="moving-border-container rounded-full">
                       <div className="moving-border-gradient"></div>
