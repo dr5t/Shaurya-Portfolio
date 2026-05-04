@@ -75,7 +75,7 @@ html {
 .moving-border-container {
   position: relative;
   overflow: hidden;
-  padding: 1px; /* Border thickness */
+  padding: 2px; /* Increased border thickness for more visibility */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,18 +83,18 @@ html {
 
 .moving-border-gradient {
   position: absolute;
-  width: 150%;
-  height: 150%;
+  width: 200%; /* Larger gradient for smoother, broader sweep */
+  height: 200%;
   background: conic-gradient(
     from 0deg,
     transparent 0%,
-    #7042f8 25%,
-    #00c2ff 50%,
-    #7042f8 75%,
+    #ff00d9 20%, /* Vibrant Neon Pink */
+    #00ffff 50%, /* Electric Cyan */
+    #ff00d9 80%, 
     transparent 100%
   );
-  animation: border-rotate 4s linear infinite;
-  filter: blur(4px);
+  animation: border-rotate 3s linear infinite; /* Faster rotation for more energy */
+  filter: blur(8px); /* Stronger glow effect */
 }
 
 .moving-border-content {
