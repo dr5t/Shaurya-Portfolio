@@ -31,34 +31,39 @@ export const Encryption = () => {
       {/* Confirmation Modal */}
       <AnimatePresence>
         {showConfirm && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-md">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-md bg-[#030014]/90 border border-[#7042f890] p-8 rounded-[30px] shadow-[0_0_80px_rgba(112,66,248,0.5)] flex flex-col items-center gap-6"
+              initial={{ scale: 0.8, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.8, opacity: 0, y: 20 }}
+              className="w-full max-w-[320px] bg-[#030014]/95 border border-[#7042f860] p-6 rounded-[24px] shadow-[0_0_50px_rgba(112,66,248,0.3)] flex flex-col items-center gap-5"
             >
-              <div className="p-4 rounded-full bg-[#7042f810] border border-[#7042f840]">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-10 h-10 text-purple-400">
+              <div className="p-3 rounded-full bg-[#7042f810] border border-[#7042f830]">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6 text-purple-400">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                 </svg>
               </div>
-              <h2 className="text-xl font-bold text-white text-center leading-relaxed">
-                Are you sure to unlock?? <br />
-                <span className="text-purple-400">It&apos;s someone&apos;s privacy</span>
-              </h2>
-              <div className="flex gap-4 w-full">
+              
+              <div className="text-center space-y-1">
+                <h2 className="text-[15px] font-bold text-white tracking-tight">Privacy Check</h2>
+                <p className="cursive text-[14px] text-gray-300 leading-tight">
+                  Are you sure to unlock?? <br />
+                  <span className="text-purple-400 font-semibold italic">It&apos;s someone&apos;s privacy</span>
+                </p>
+              </div>
+
+              <div className="flex gap-3 w-full">
                 <button 
                   onClick={() => handleConfirm(true)}
-                  className="flex-1 py-3 bg-gradient-to-r from-purple-600 to-cyan-600 text-white rounded-xl font-bold hover:scale-105 transition-transform active:scale-95"
+                  className="flex-1 py-2.5 bg-gradient-to-r from-purple-600 to-cyan-600 text-white rounded-xl text-[13px] font-bold hover:brightness-110 transition-all active:scale-95"
                 >
                   Yes, Unlock
                 </button>
                 <button 
                   onClick={() => handleConfirm(false)}
-                  className="flex-1 py-3 bg-white/5 text-white border border-white/10 rounded-xl font-bold hover:bg-white/10 transition-colors active:scale-95"
+                  className="flex-1 py-2.5 bg-white/5 text-white border border-white/10 rounded-xl text-[13px] font-bold hover:bg-white/10 transition-colors active:scale-95"
                 >
-                  No, Cancel
+                  Cancel
                 </button>
               </div>
             </motion.div>
