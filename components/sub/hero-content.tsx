@@ -95,22 +95,28 @@ export const HeroContent = () => {
       <div className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none">
         <motion.div
           initial={{ 
-            scale: 0, 
+            scaleX: 0.1,
+            scaleY: 0.1,
             opacity: 0, 
             x: origin.x - (typeof window !== 'undefined' ? window.innerWidth / 2 : 0), 
-            y: origin.y - (typeof window !== 'undefined' ? window.innerHeight / 2 : 0) 
+            y: origin.y - (typeof window !== 'undefined' ? window.innerHeight / 2 : 0),
+            filter: "blur(20px)"
           }}
           animate={{ 
-            scale: isOpen ? 1 : 0, 
+            scaleX: isOpen ? 1 : 0.05, 
+            scaleY: isOpen ? 1 : 0.05,
             opacity: isOpen ? 1 : 0,
             x: isOpen ? 0 : origin.x - (typeof window !== 'undefined' ? window.innerWidth / 2 : 0),
             y: isOpen ? 0 : origin.y - (typeof window !== 'undefined' ? window.innerHeight / 2 : 0),
+            filter: isOpen ? "blur(0px)" : "blur(20px)"
           }}
           transition={{ 
-            type: "spring", 
-            damping: 25, 
-            stiffness: 180,
-            duration: 0.5
+            type: "spring",
+            damping: 28,
+            stiffness: 120,
+            mass: 0.8,
+            opacity: { duration: 0.2 },
+            filter: { duration: 0.3 }
           }}
           className="w-[90%] max-w-[500px] h-auto bg-[#030014]/98 backdrop-blur-3xl border border-[#7042f890] rounded-[30px] pointer-events-auto p-10 shadow-[0_0_80px_rgba(112,66,248,0.5)] relative overflow-hidden"
         >
