@@ -46,7 +46,7 @@ Here is the folder structure of this app.
 
 <!--- FOLDER_STRUCTURE_START --->
 ```bash
-portfolio/
+dr5t-portfolio/
   |- app/
     |-- apple-icon.png
     |-- favicon.ico
