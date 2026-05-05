@@ -273,11 +273,11 @@ export const PROJECTS = [
     link: "https://github.com/dr5t/VaultX",
   },
   {
-    title: "Bed_mgmt",
+    title: "Bed Management",
     description:
-      'A professional hospital bed management system utilizing Firebase for real-time tracking. Streamlines patient admission and bed allocation with an intuitive admin dashboard.',
+      'Clinical Horizon: The Horizon of Patient Care. A professional healthcare platform designed to optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.',
     image: "/projects/bed_mgmt.png",
-    link: "https://github.com/dr5t/Bed_mgmt",
+    link: "https://github.com/dr5t/bedmgmt",
   },
 ] as const;
 
