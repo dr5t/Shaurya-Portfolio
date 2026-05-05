@@ -259,25 +259,25 @@ export const OTHER_SKILL = [
 
 export const PROJECTS = [
   {
-    title: "Contact Management System",
+    title: "it_utsav",
     description:
-      'A contact management application built with C++. This project demonstrates core concepts of data structures, file handling, and memory management in C++ to efficiently store, retrieve, and organize contact information.',
-    image: "/projects/project-1.png",
-    link: "https://github.com/dr5t/contact-management",
+      'A comprehensive event management portal for technical festivals. Features real-time event tracking, participant registration, and live schedule updates with a futuristic neon UI.',
+    image: "/projects/it_utsav.png",
+    link: "https://github.com/dr5t/it_utsav",
   },
   {
-    title: "Mini Voting System",
+    title: "VaultX",
     description:
-      'A secure and efficient mini voting system developed in C++. It highlights object-oriented programming principles to manage candidates, process secure votes, and calculate results with a text-based interface.',
-    image: "/projects/project-2.png",
-    link: "https://github.com/dr5t/mini_voting",
+      'A high-security, local-first password manager built with SQLite and Next.js. Implements zero-knowledge encryption and biometric-ready authentication for total credential privacy.',
+    image: "/projects/vaultx.png",
+    link: "https://github.com/dr5t/VaultX",
   },
   {
-    title: "Banking System",
+    title: "Bed_mgmt",
     description:
-      'A robust banking system application developed in C. It provides essential banking functionalities like account creation, deposits, withdrawals, and balance inquiries, focusing on low-level system design and data persistence.',
-    image: "/projects/project-3.png",
-    link: "https://github.com/dr5t/shaurya_banking",
+      'A professional hospital bed management system utilizing Firebase for real-time tracking. Streamlines patient admission and bed allocation with an intuitive admin dashboard.',
+    image: "/projects/bed_mgmt.png",
+    link: "https://github.com/dr5t/Bed_mgmt",
   },
 ] as const;
 
