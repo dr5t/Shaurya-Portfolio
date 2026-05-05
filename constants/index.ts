@@ -262,7 +262,7 @@ export const PROJECTS = [
     title: "IT - UTSAV 4.0",
     description:
       'Innovation meets navigation. IT - UTSAV 4.0 is a futuristic technical festival portal featuring an interactive "Launch Sequence" UI, event scheduling, and a professional mission-control aesthetic.',
-    image: "/projects/it_utsav.png",
+    image: "/projects/it_utsav_official.png",
     link: "https://github.com/dr5t/it_utsav",
   },
   {
@@ -276,7 +276,7 @@ export const PROJECTS = [
     title: "Bed Management",
     description:
       'Clinical Horizon: The Horizon of Patient Care. A professional healthcare platform designed to optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.',
-    image: "/projects/bed_mgmt.png",
+    image: "/projects/bed_management_new.png",
     link: "https://github.com/dr5t/bedmgmt",
   },
 ] as const;
