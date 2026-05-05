@@ -259,9 +259,9 @@ export const OTHER_SKILL = [
 
 export const PROJECTS = [
   {
-    title: "it_utsav",
+    title: "IT - UTSAV 4.0",
     description:
-      'A comprehensive event management portal for technical festivals. Features real-time event tracking, participant registration, and live schedule updates with a futuristic neon UI.',
+      'Innovation meets navigation. IT - UTSAV 4.0 is a futuristic technical festival portal featuring an interactive "Launch Sequence" UI, event scheduling, and a professional mission-control aesthetic.',
     image: "/projects/it_utsav.png",
     link: "https://github.com/dr5t/it_utsav",
   },
