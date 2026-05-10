@@ -157,13 +157,13 @@ const HeroContent = () => {
               {/* Header */}
               <div>
                 <h2 className="text-4xl font-black text-white mb-2 leading-tight">About Me</h2>
-                <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm uppercase tracking-wider">Shaurya Tiwari • Software Engineer</p>
+                <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm uppercase tracking-wider">Shaurya Tiwari • Software Developer</p>
               </div>
 
               {/* Content */}
               <div className="flex flex-col gap-4 text-gray-200 text-[15px] leading-relaxed">
                 <p>
-                  I am a passionate <span className="text-purple-400 font-semibold">Full Stack Developer</span> and Software Engineer with a deep obsession for building high-performance, visually stunning digital experiences. My journey is driven by the mission to bridge the gap between complex backend architecture and seamless, intuitive user interfaces.
+                  I am a passionate <span className="text-purple-400 font-semibold">Full Stack Developer</span> and Software Developer with a deep obsession for building high-performance, visually stunning digital experiences. My journey is driven by the mission to bridge the gap between complex backend architecture and seamless, intuitive user interfaces.
                 </p>
                 <p>
                   Specializing in the <span className="text-cyan-400 font-semibold">MERN Stack</span> and Next.js, I thrive on solving intricate problems with clean, scalable code. I believe that software isn&apos;t just about functionality; it&apos;s about creating an emotional connection through design, motion, and speed.
