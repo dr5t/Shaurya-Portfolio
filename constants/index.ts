@@ -107,7 +107,7 @@ export const SOCIALS = [
   {
     name: "Linkedin",
     icon: RxLinkedinLogo,
-    link: "https://www.linkedin.com/in/dr5t",
+    link: "https://www.linkedin.com/in/shaurya-tiwari-a5b940380",
   },
 ] as const;
 
@@ -323,7 +323,7 @@ export const FOOTER_DATA = [
       {
         name: "Linkedin",
         icon: RxLinkedinLogo,
-        link: "https://www.linkedin.com/in/dr5t",
+        link: "https://www.linkedin.com/in/shaurya-tiwari-a5b940380",
       },
     ],
   },
