@@ -104,6 +104,11 @@ export const SOCIALS = [
     icon: RxTwitterLogo,
     link: "https://x.com/harshu53206",
   },
+  {
+    name: "Linkedin",
+    icon: RxLinkedinLogo,
+    link: "https://www.linkedin.com/in/dr5t",
+  },
 ] as const;
 
 export const FRONTEND_SKILL = [
