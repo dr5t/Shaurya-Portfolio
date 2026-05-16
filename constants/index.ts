@@ -336,6 +336,11 @@ export const FOOTER_DATA = [
         link: "https://buymeacoffee.com/tiwarishau9",
       },
       {
+        name: "Sponsor in GitHub",
+        icon: null,
+        link: "https://github.com/sponsors/dr5t",
+      },
+      {
         name: "Learning about me",
         icon: null,
         link: "https://github.com/dr5t",
