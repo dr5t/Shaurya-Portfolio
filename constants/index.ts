@@ -268,21 +268,21 @@ export const PROJECTS = [
     description:
       'Innovation meets navigation. IT - UTSAV 4.0 is a futuristic technical festival portal featuring an interactive "Launch Sequence" UI, event scheduling, and a professional mission-control aesthetic.',
     image: "/projects/it_utsav_official.png",
-    link: "https://github.com/dr5t/it_utsav",
+    link: "https://it-utsav.vercel.app/",
   },
   {
     title: "VaultX",
     description:
       'A high-security, local-first password manager built with SQLite and Next.js. Implements zero-knowledge encryption and biometric-ready authentication for total credential privacy.',
     image: "/projects/vaultx.png",
-    link: "https://github.com/dr5t/VaultX",
+    link: "https://vaultx-69534.web.app/",
   },
   {
     title: "Bed Management",
     description:
       'Clinical Horizon: The Horizon of Patient Care. A professional healthcare platform designed to optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.',
     image: "/projects/bed_management_new.png",
-    link: "https://github.com/dr5t/bedmgmt",
+    link: "https://bed-mgmt.web.app/",
   },
 ] as const;
 
