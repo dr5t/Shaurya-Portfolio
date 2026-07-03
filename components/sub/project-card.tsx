@@ -19,10 +19,10 @@ export const ProjectCard = ({
       href={link}
       target="_blank"
       rel="noreferrer noopener"
-      className="moving-border-container rounded-lg group h-full block"
+      className="moving-border-container rounded-lg group h-full flex flex-col flex-1"
     >
       <div className="moving-border-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      <div className="moving-border-content rounded-lg flex flex-col items-start justify-start overflow-hidden border border-[#2A0E61]/50 h-full">
+      <div className="moving-border-content flex-1 rounded-lg flex flex-col items-start justify-start overflow-hidden border border-[#2A0E61]/50 w-full">
         <div className="relative w-full aspect-video overflow-hidden">
           <Image
             src={src}
