@@ -140,8 +140,10 @@ const HeroContent = () => {
               x: { type: "tween", ease: [0.68, -0.6, 0.32, 1.6] as any, duration: 0.6 },
               y: { type: "tween", ease: [0.68, -0.6, 0.32, 1.6] as any, duration: 0.6 }
             }}
-            className="w-[90%] max-w-[500px] h-auto bg-[#030014]/98 backdrop-blur-3xl border border-[#7042f890] rounded-[30px] pointer-events-auto p-10 shadow-[0_0_80px_rgba(112,66,248,0.5)] relative overflow-hidden"
+            className="w-[90%] max-w-[500px] h-auto moving-border-container rounded-[30px] pointer-events-auto shadow-[0_0_80px_rgba(112,66,248,0.5)] relative overflow-hidden"
           >
+            <div className="moving-border-gradient transition-opacity duration-500" />
+            <div className="moving-border-content rounded-[30px] p-10 bg-[#030014]/30 backdrop-blur-2xl relative z-10 w-full h-full">
             {/* Close Button */}
             <button 
               onClick={() => setIsOpen(false)}
@@ -186,6 +188,7 @@ const HeroContent = () => {
                   </div>
                 ))}
               </div>
+            </div>
             </div>
           </motion.div>
         </div>
