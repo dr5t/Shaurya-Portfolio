@@ -22,6 +22,20 @@ export const Projects = () => {
           </div>
         ))}
       </div>
+
+      <div className="flex justify-center mt-8">
+        <a 
+          href="https://github.com/dr5t"
+          target="_blank"
+          rel="noreferrer noopener"
+          className="moving-border-container rounded-full px-[1px] py-[1px] overflow-hidden group cursor-pointer"
+        >
+          <div className="moving-border-gradient opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="moving-border-content px-8 py-3 rounded-full bg-[#030014] group-hover:bg-[#0a0118] transition-colors duration-300">
+            <span className="text-white font-semibold tracking-wide">More Projects on GitHub</span>
+          </div>
+        </a>
+      </div>
     </section>
   );
 };
