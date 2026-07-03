@@ -48,11 +48,8 @@ Here is the folder structure of this app.
 ```bash
 dr5t-portfolio/
   |- app/
-    |-- apple-icon.png
-    |-- favicon.ico
     |-- globals.css
-    |-- icon1.png
-    |-- icon2.png
+    |-- icon.png
     |-- layout.tsx
     |-- page.tsx
   |- components/
