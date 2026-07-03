@@ -284,6 +284,24 @@ export const PROJECTS = [
     image: "/projects/bed_management_new.png",
     link: "https://bed-mgmt.web.app/",
   },
+  {
+    title: "AgileSpace",
+    description: "A comprehensive project management tool featuring intuitive kanban boards, real-time task tracking, and team analytics to streamline development workflows.",
+    image: "/agilespace_project.png",
+    link: "https://github.com/dr5t/AgileSpace-Project-management-tool",
+  },
+  {
+    title: "Vibe Social",
+    description: "A vibrant, interactive social media application that brings people together with dynamic feeds, personalized profiles, and a beautifully designed modern interface.",
+    image: "/vibe_social_project.png",
+    link: "https://github.com/dr5t/Vibe--Social",
+  },
+  {
+    title: "Chronos Vault",
+    description: "A futuristic digital time capsule. Secure your memories, encrypt personal digital artifacts, and set them to unlock at future milestones.",
+    image: "/digital_time_capsule_project.png",
+    link: "https://github.com/dr5t/Digital-Time-Capsule",
+  },
 ] as const;
 
 export const FOOTER_DATA = [
