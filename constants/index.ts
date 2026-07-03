@@ -266,39 +266,39 @@ export const PROJECTS = [
   {
     title: "IT - UTSAV 4.0",
     description:
-      'Innovation meets navigation. IT - UTSAV 4.0 is a futuristic technical festival portal featuring an interactive "Launch Sequence" UI, event scheduling, and a professional mission-control aesthetic.',
+      'A futuristic technical festival portal featuring an interactive "Launch Sequence" UI and a professional mission-control aesthetic.',
     image: "/projects/it_utsav_official.png",
     link: "https://it-utsav.vercel.app/",
   },
   {
     title: "VaultX",
     description:
-      'A high-security, local-first password manager built with SQLite and Next.js. Implements zero-knowledge encryption and biometric-ready authentication for total credential privacy.',
+      'A high-security, local-first password manager implementing zero-knowledge encryption and biometric-ready authentication for total privacy.',
     image: "/projects/vaultx.png",
     link: "https://vaultx-69534.web.app/",
   },
   {
     title: "Bed Management",
     description:
-      'Clinical Horizon: The Horizon of Patient Care. A professional healthcare platform designed to optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.',
+      'A professional healthcare platform optimizing facility workflows with real-time bed tracking and predictive occupancy analytics.',
     image: "/projects/bed_management_new.png",
     link: "https://bed-mgmt.web.app/",
   },
   {
     title: "AgileSpace",
-    description: "A comprehensive project management tool featuring intuitive kanban boards, real-time task tracking, and team analytics to streamline development workflows.",
+    description: "A comprehensive project management tool featuring intuitive kanban boards, real-time task tracking, and team analytics.",
     image: "/agilespace_project.png",
     link: "https://github.com/dr5t/AgileSpace-Project-management-tool",
   },
   {
     title: "Vibe Social",
-    description: "A vibrant, interactive social media application that brings people together with dynamic feeds, personalized profiles, and a beautifully designed modern interface.",
+    description: "A vibrant social media application connecting people with dynamic feeds, personalized profiles, and a beautifully designed interface.",
     image: "/vibe_social_project.png",
     link: "https://github.com/dr5t/Vibe--Social",
   },
   {
     title: "Chronos Vault",
-    description: "A futuristic digital time capsule. Secure your memories, encrypt personal digital artifacts, and set them to unlock at future milestones.",
+    description: "A futuristic digital time capsule to secure your memories, encrypt personal artifacts, and unlock them at future milestones.",
     image: "/digital_time_capsule_project.png",
     link: "https://github.com/dr5t/Digital-Time-Capsule",
   },
