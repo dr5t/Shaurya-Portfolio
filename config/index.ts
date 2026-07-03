@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const siteConfig: Metadata = {
   title: "Shaurya Tiwari | Portfolio",
-  description: "Welcome to my full stack Next.js 14 portfolio.",
+  description: "AI-focused full-stack developer building modern tools, scalable systems, and experimental applications.",
   keywords: [
     "reactjs",
     "nextjs",
