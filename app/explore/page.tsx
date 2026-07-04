@@ -297,7 +297,7 @@ export default function ExplorePage() {
 
       const maxSpeed = 12;
       const acceleration = 0.4;
-      const friction = 0.92;
+      const friction = 0.5;
 
       let accelerating = isAcceleratingRef.current;
       if (isAutoTouringRef.current && countdown === null) {
