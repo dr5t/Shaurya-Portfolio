@@ -112,6 +112,7 @@ export default function ExplorePage() {
   const [isMoving, setIsMoving] = useState(false);
   const [isBraking, setIsBraking] = useState(false);
   const [speedDisplay, setSpeedDisplay] = useState(0);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const [isAutoTouring, setIsAutoTouring] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(3);
@@ -264,28 +265,40 @@ export default function ExplorePage() {
       if (nextStopIndex < coords.length) {
         const nextStopDist = stopDistancesRef.current[nextStopIndex];
         if (newDist >= nextStopDist && distanceRef.current < nextStopDist) {
-          newDist = nextStopDist;
-          velocityRef.current = 0;
-          isAcceleratingRef.current = false; 
-
+          
           if (isAutoTouringRef.current) {
+            newDist = nextStopDist;
+            velocityRef.current = 0;
+            isAcceleratingRef.current = false; 
             isAutoTouringRef.current = false;
             setIsAutoTouring(false);
             setTimeout(() => {
                setIsAutoTouring(true);
                playEngineRev();
             }, 5000); 
-          }
 
-          setCurrentStopIndex(nextStopIndex);
+            setCurrentStopIndex(nextStopIndex);
+            setIsBraking(true);
+            playBrakeSqueal();
+            if (isBrakingTimeoutRef.current) clearTimeout(isBrakingTimeoutRef.current);
+            isBrakingTimeoutRef.current = setTimeout(() => setIsBraking(false), 800);
+          } else {
+            setCurrentStopIndex(nextStopIndex);
+          }
+        }
+      }
+
+      if (newDist >= totalLength) {
+        newDist = totalLength;
+        if (velocityRef.current > 0.5) {
+          velocityRef.current = 0;
+          isAcceleratingRef.current = false;
           setIsBraking(true);
           playBrakeSqueal();
           if (isBrakingTimeoutRef.current) clearTimeout(isBrakingTimeoutRef.current);
           isBrakingTimeoutRef.current = setTimeout(() => setIsBraking(false), 800);
         }
       }
-
-      if (newDist > totalLength) newDist = totalLength;
       distanceRef.current = newDist;
 
       if (carAudio) {
@@ -499,11 +512,15 @@ export default function ExplorePage() {
             const stopIndex = getStopIndex(index);
             const isLeft = stopIndex % 2 === 0;
             const isActive = currentStopIndex === stopIndex && !isMoving;
+            const isHovered = hoveredIndex === stopIndex;
+            const showTitle = isActive || isHovered;
 
             return (
               <div 
                 key={index} 
                 className={`w-full flex ${isLeft ? "justify-start" : "justify-end"} relative h-24`} 
+                onMouseEnter={() => setHoveredIndex(stopIndex)}
+                onMouseLeave={() => setHoveredIndex(null)}
               >
 
                 <div 
@@ -516,21 +533,21 @@ export default function ExplorePage() {
                 <motion.div 
                   className={`absolute top-0 ${isLeft ? "left-[30%]" : "right-[30%]"} z-20`}
                   animate={{ 
-                    width: isActive ? 400 : 80,
+                    width: showTitle ? 400 : 80,
                     height: isActive ? "auto" : 80,
-                    zIndex: isActive ? 40 : 20
+                    zIndex: showTitle ? 40 : 20
                   }}
                   transition={{ type: "spring", stiffness: 300, damping: 25 }}
                 >
                   <div className={`w-full bg-[#030014]/90 backdrop-blur-xl rounded-[20px] overflow-hidden border transition-colors duration-500 shadow-[0_0_20px_rgba(0,0,0,0.5)] ${
-                    isActive ? "border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.4)]" : "border-white/10"
+                    isActive ? "border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.4)]" : showTitle ? "border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.3)]" : "border-white/10"
                   }`}>
 
-                    <div className="flex items-center gap-4 p-4">
-                      <div className="w-12 h-12 rounded-full bg-white/10 p-2 shrink-0 flex items-center justify-center border border-cyan-400/30">
+                    <div className="flex items-center gap-4 p-4 cursor-pointer">
+                      <div className={`w-12 h-12 rounded-full p-2 shrink-0 flex items-center justify-center border transition-colors ${showTitle ? 'bg-white/20 border-cyan-400/50' : 'bg-white/10 border-cyan-400/30'}`}>
                         <img src={item.icon} alt={item.title} width="30" height="30" className="object-contain" />
                       </div>
-                      <div className="whitespace-nowrap overflow-hidden opacity-0" style={{ opacity: isActive ? 1 : 0, transition: "opacity 0.3s 0.2s" }}>
+                      <div className="whitespace-nowrap overflow-hidden opacity-0" style={{ opacity: showTitle ? 1 : 0, transition: "opacity 0.3s 0.2s" }}>
                         <h3 className="text-lg font-bold text-white truncate w-[280px]">{item.title}</h3>
                         <p className="text-cyan-400 font-bold text-xs uppercase">{item.company}</p>
                       </div>
