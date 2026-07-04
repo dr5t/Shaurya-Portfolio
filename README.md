@@ -52,6 +52,7 @@ dr5t-portfolio/
     |-- globals.css
     |-- icon.png
     |-- layout.tsx
+    |-- layout.tsx.tmp
     |-- page.tsx
   |- components/
     |-- main/
