@@ -27,7 +27,7 @@ export const Encryption = () => {
   };
 
   return (
-    <div className="flex flex-row relative items-center justify-center h-[450px] w-full z-[30]">
+    <div className="flex flex-row relative items-center justify-center h-[450px] w-full z-[30] overflow-hidden">
       {/* Confirmation Modal */}
       <AnimatePresence>
         {showConfirm && (
@@ -155,14 +155,14 @@ export const Encryption = () => {
         </div>
       </div>
 
-      <div className="w-full flex items-start justify-center absolute z-[5]">
+      <div className="absolute inset-0 z-[5] w-full h-full pointer-events-none opacity-50">
         <video
           loop
           muted
           autoPlay
           playsInline
           preload="false"
-          className="w-full h-auto"
+          className="w-full h-full object-cover"
         >
           <source src="/videos/encryption-bg.webm" type="video/webm" />
         </video>

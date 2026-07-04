@@ -81,22 +81,21 @@ export default function Skills() {
             height={skill.height}
             index={i}
           />
+          />
         ))}
       </div>
 
-      <div className="w-full h-full absolute">
-        <div className="w-full h-full z-[-10] opacity-30 absolute flex items-center justify-center bg-cover">
-          <video
-            className="w-full h-full object-cover"
-            preload="auto"
-            playsInline
-            loop
-            muted
-            autoPlay
-          >
-            <source src="/videos/skills-bg.webm" type="video/webm" />
-          </video>
-        </div>
+      <div className="absolute inset-0 z-[-10] w-full h-full opacity-30 pointer-events-none">
+        <video
+          className="w-full h-full object-cover"
+          preload="auto"
+          playsInline
+          loop
+          muted
+          autoPlay
+        >
+          <source src="/videos/skills-bg.webm" type="video/webm" />
+        </video>
       </div>
     </section>
   );
