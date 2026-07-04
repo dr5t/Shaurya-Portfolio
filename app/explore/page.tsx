@@ -61,9 +61,22 @@ export default function ExplorePage() {
   const [coords, setCoords] = useState<{x: number, y: number}[]>([]);
   const [currentStopIndex, setCurrentStopIndex] = useState(-1); // -1 is the start line
   const [isMoving, setIsMoving] = useState(false);
+  const [isBraking, setIsBraking] = useState(false);
   const [carPos, setCarPos] = useState({ x: 0, y: 0, rotation: 180 });
 
   const [isAutoTouring, setIsAutoTouring] = useState(false);
+  const [countdown, setCountdown] = useState<number | null>(3);
+
+  // Racing Start Sequence Logic
+  useEffect(() => {
+    if (countdown === null) return;
+    if (countdown === 0) {
+      const t = setTimeout(() => setCountdown(null), 1000);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => setCountdown(prev => prev! - 1), 1000);
+    return () => clearTimeout(t);
+  }, [countdown]);
 
   // Auto Tour Logic
   useEffect(() => {
@@ -150,6 +163,8 @@ export default function ExplorePage() {
       // Face downwards again after parking
       setCarPos(prev => ({ ...prev, rotation: 180 }));
       setIsMoving(false);
+      setIsBraking(true);
+      setTimeout(() => setIsBraking(false), 800);
       
       // Auto-scroll the page so the car stays somewhat centered
       window.scrollTo({
@@ -217,9 +232,9 @@ export default function ExplorePage() {
           <div className="flex gap-4">
             <button 
               onClick={handleNextStop}
-              disabled={isMoving || isAutoTouring}
+              disabled={isMoving || isAutoTouring || countdown !== null}
               className={`relative overflow-hidden px-10 py-4 rounded-xl font-black text-2xl italic tracking-wider uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
-                isMoving || isAutoTouring
+                isMoving || isAutoTouring || countdown !== null
                 ? "bg-gray-900 text-gray-700 border-b-4 border-gray-950 cursor-not-allowed translate-y-1" 
                 : "bg-red-600 text-white hover:bg-red-500 border-b-4 border-red-900 active:border-b-0 active:translate-y-1 hover:shadow-[0_0_40px_rgba(220,38,38,0.6)] cursor-pointer"
               }`}
@@ -229,13 +244,17 @@ export default function ExplorePage() {
             
             <button 
               onClick={() => {
+                if (countdown !== null) return;
                 setIsAutoTouring(!isAutoTouring);
                 if (!isAutoTouring && !isMoving && currentStopIndex < coords.length - 1) {
                   handleNextStop();
                 }
               }}
+              disabled={countdown !== null}
               className={`relative overflow-hidden w-[160px] py-4 rounded-xl font-bold text-sm tracking-widest uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
-                isAutoTouring
+                countdown !== null 
+                  ? "bg-gray-900 text-gray-700 border-b-4 border-gray-950 cursor-not-allowed translate-y-1"
+                  : isAutoTouring
                   ? "bg-purple-600 text-white border-b-4 border-purple-900 shadow-[0_0_40px_rgba(147,51,234,0.8)] animate-pulse"
                   : "bg-gray-800 text-gray-400 border-b-4 border-gray-950 hover:bg-gray-700 cursor-pointer active:border-b-0 active:translate-y-1"
               }`}
@@ -289,20 +308,32 @@ export default function ExplorePage() {
                 className="object-contain"
                 priority
               />
-            </div>
-            
-            {/* Exhaust Flame when moving */}
-            <AnimatePresence>
+              
+              {/* Flame exhaust */}
               {isMoving && (
                 <motion.div 
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: [1, 1.2, 1] }}
-                  exit={{ opacity: 0, scale: 0 }}
+                  className="absolute bottom-[-20px] left-1/2 -translate-x-1/2 w-4 h-8 bg-gradient-to-t from-orange-500 via-yellow-400 to-transparent rounded-full blur-[2px]"
+                  animate={{ height: [20, 35, 20], opacity: [0.8, 1, 0.8] }}
                   transition={{ repeat: Infinity, duration: 0.1 }}
-                  className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 w-4 h-8 bg-gradient-to-b from-orange-500 to-yellow-300 rounded-full blur-[2px]"
                 />
               )}
-            </AnimatePresence>
+
+              {/* Braking Sparks */}
+              {isBraking && (
+                <div className="absolute top-[20px] left-1/2 -translate-x-1/2 flex gap-10 w-[80px] justify-between">
+                   <motion.div 
+                     className="w-4 h-8 bg-yellow-300 rounded-full blur-[1px]"
+                     animate={{ y: [-10, -40], opacity: [1, 0], scale: [1, 0.2] }}
+                     transition={{ duration: 0.2, repeat: 3 }}
+                   />
+                   <motion.div 
+                     className="w-4 h-8 bg-yellow-300 rounded-full blur-[1px]"
+                     animate={{ y: [-10, -40], opacity: [1, 0], scale: [1, 0.2] }}
+                     transition={{ duration: 0.2, repeat: 3 }}
+                   />
+                </div>
+              )}
+            </div>
           </motion.div>
         )}
 
@@ -385,6 +416,36 @@ export default function ExplorePage() {
           })}
         </div>
       </motion.div>
+
+      {/* Starting Light Countdown Sequence */}
+      <AnimatePresence>
+        {countdown !== null && (
+          <motion.div 
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm"
+          >
+            <div className="flex gap-6 p-8 bg-gray-900 rounded-[40px] border-8 border-gray-800 shadow-[0_0_100px_rgba(0,0,0,1)]">
+              {[3, 2, 1].map((num) => (
+                <div key={num} className="flex flex-col items-center gap-4">
+                  <motion.div 
+                    className={`w-24 h-24 rounded-full border-4 border-black shadow-inner transition-colors duration-300 ${countdown <= num && countdown > 0 ? 'bg-red-500 shadow-[0_0_50px_rgba(239,68,68,1)]' : countdown === 0 ? 'bg-emerald-500 shadow-[0_0_50px_rgba(16,185,129,1)]' : 'bg-gray-800'}`}
+                  />
+                </div>
+              ))}
+            </div>
+            
+            <motion.h1 
+              key={countdown}
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className={`mt-12 text-[120px] font-black italic tracking-tighter uppercase ${countdown === 0 ? 'text-emerald-400 drop-shadow-[0_0_40px_rgba(16,185,129,0.8)]' : 'text-red-500 drop-shadow-[0_0_40px_rgba(239,68,68,0.8)]'}`}
+            >
+              {countdown === 0 ? "GO!" : countdown}
+            </motion.h1>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
