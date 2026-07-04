@@ -468,13 +468,13 @@ export const AMBASSADOR_ROLES = [
   {
     title: "Google Developer Student Club (GDSC) Member",
     company: "GDSC",
-    icon: "/google.png",
+    icon: "/google_club.svg",
     description: "Actively participated in developer-focused events, technical workshops, hackathons, and collaborative projects while expanding knowledge of Google technologies and software development practices.",
   },
   {
     title: "Google School Club Member",
     company: "Google",
-    icon: "/google.png",
+    icon: "/google_club.svg",
     description: "Participated in educational initiatives and technology-focused activities organized through Google's student community, promoting innovation, collaboration, and continuous learning.",
   },
   {
@@ -507,7 +507,7 @@ export const INTERNSHIPS = [
   {
     title: "Full Stack Development Intern",
     company: "CodeAlpha",
-    icon: "/codealpha.png",
+    icon: "/codealpha.svg",
     description: "Built and maintained web applications using modern web technologies. Worked on frontend interfaces, backend logic, database management, REST APIs, and version control while delivering practical software development solutions.",
   },
 ] as const;
