@@ -473,7 +473,7 @@ export default function ExplorePage() {
           style={{
             boxShadow: isEngineOn 
               ? '0 0 50px 15px rgba(239, 68, 68, 0.5), inset 0 0 20px rgba(0,0,0,1)'
-              : '0 0 30px 5px rgba(16, 185, 129, 0.3), inset 0 0 20px rgba(0,0,0,1)'
+              : '0 0 50px 15px rgba(16, 185, 129, 0.5), inset 0 0 20px rgba(0,0,0,1)'
           }}
         >
           <div className="relative z-10 flex flex-col items-center gap-1">
