@@ -53,6 +53,54 @@ const playBrakeSqueal = () => {
   } catch (e) { console.error("Audio pause error", e); }
 };
 
+const AnalogueSpeedometer = ({ speed }: { speed: number }) => {
+  const maxSpeed = 320;
+  const angleRange = 260;
+  const minAngle = -130;
+  
+  const currentAngle = minAngle + (Math.min(speed, maxSpeed) / maxSpeed) * angleRange;
+
+  const ticks = [];
+  for (let i = 0; i <= maxSpeed; i += 20) {
+    const isMajor = i % 40 === 0;
+    const tickAngle = minAngle + (i / maxSpeed) * angleRange;
+    ticks.push(
+      <g key={i} transform={`rotate(${tickAngle} 100 100)`}>
+        <line x1="100" y1="20" x2="100" y2={isMajor ? "35" : "25"} stroke={isMajor ? "white" : "#666"} strokeWidth={isMajor ? "3" : "1.5"} />
+        {isMajor && (
+          <text x="100" y="55" fill="white" fontSize="12" textAnchor="middle" transform={`rotate(${-tickAngle} 100 55)`} className="font-bold">
+            {i}
+          </text>
+        )}
+      </g>
+    );
+  }
+
+  return (
+    <div className="relative w-48 h-48 bg-gray-950 rounded-full border-4 border-gray-800 shadow-[inset_0_0_20px_rgba(0,0,0,1),0_0_15px_rgba(0,0,0,0.5)] flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(#444 1px, transparent 1px)', backgroundSize: '10px 10px' }} />
+      
+      <svg width="200" height="200" viewBox="0 0 200 200" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-lg">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#222" strokeWidth="8" />
+        
+        {ticks}
+
+        <g transform={`rotate(${currentAngle} 100 100)`} className="transition-transform duration-75 ease-linear">
+          <polygon points="98,100 102,100 100,120" fill="#440000" />
+          <polygon points="97,100 103,100 100,25" fill="#ef4444" className="drop-shadow-[0_0_8px_rgba(239,68,68,1)]" />
+          <circle cx="100" cy="100" r="10" fill="#111" stroke="#333" strokeWidth="2" />
+          <circle cx="100" cy="100" r="4" fill="#ef4444" />
+        </g>
+      </svg>
+      
+      <div className="absolute bottom-6 flex flex-col items-center">
+        <span className="text-2xl font-black text-white drop-shadow-[0_0_5px_rgba(255,255,255,0.5)] tracking-tighter leading-none">{Math.round(speed)}</span>
+        <span className="text-[9px] text-gray-500 font-bold uppercase tracking-widest leading-none">km/h</span>
+      </div>
+    </div>
+  );
+};
+
 export default function ExplorePage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -293,20 +341,16 @@ export default function ExplorePage() {
 
       <div className="fixed bottom-10 right-6 z-[100] flex flex-col items-end gap-4">
 
-        <div className="flex items-center gap-4 bg-[#030014]/90 p-3 px-6 rounded-2xl border border-gray-800 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
-          <div className="flex flex-col items-center">
-            <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Progress</span>
-            <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">
-              {Math.max(0, currentStopIndex + 1)}<span className="text-lg text-gray-600">/{STOPS.length}</span>
-            </span>
+        <div className="flex items-end gap-6 bg-gradient-to-t from-gray-900 to-gray-950 p-4 pr-6 rounded-[2rem] border-2 border-gray-800 shadow-[0_10px_40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+          <div className="flex flex-col gap-4 self-center pr-4">
+            <div className="bg-black/50 p-3 rounded-xl border border-gray-800 flex flex-col items-center min-w-[100px] shadow-inner">
+              <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-1">Progress</span>
+              <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-br from-cyan-400 to-blue-600">
+                {Math.max(0, currentStopIndex + 1)}<span className="text-sm text-gray-600 ml-1">/{STOPS.length}</span>
+              </span>
+            </div>
           </div>
-          <div className="h-12 w-[1px] bg-gray-800 mx-2" />
-          <div className="flex flex-col items-center w-[80px]">
-            <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Speed</span>
-            <span className={`text-3xl font-black ${isMoving ? "text-red-500 animate-pulse" : "text-gray-600"}`}>
-              {speedDisplay}<span className="text-sm text-gray-700 ml-1">km/h</span>
-            </span>
-          </div>
+          <AnalogueSpeedometer speed={speedDisplay} />
         </div>
 
         {currentStopIndex >= coords.length - 1 && coords.length > 0 ? (
