@@ -158,6 +158,35 @@ export default function ExplorePage() {
               );
             })}
           </div>
+
+          {/* Suggested Skills Section */}
+          <div className="w-full flex flex-col items-center justify-center mt-32 mb-20 relative z-10">
+            <h2 className="text-3xl font-bold text-white mb-10 flex items-center gap-4">
+              <span className="w-10 h-1.5 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full shadow-[0_0_10px_rgba(112,66,248,0.5)]" />
+              Core Competencies
+              <span className="w-10 h-1.5 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
+            </h2>
+            <div className="flex flex-wrap justify-center gap-4 max-w-4xl">
+              {[
+                "Community Leadership", "Technical Mentorship", "Public Speaking", 
+                "Event Management", "Cloud Computing (AWS)", "Full Stack Development", 
+                "Software Development", "Web Development", "Technical Documentation", 
+                "Team Collaboration", "Project Management", "Problem Solving"
+              ].map((skill, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.05 }}
+                  className="px-6 py-3 rounded-full bg-[#030014]/80 border border-white/10 text-gray-300 font-medium hover:border-cyan-400/50 hover:text-cyan-400 hover:shadow-[0_0_15px_rgba(6,182,212,0.2)] transition-all cursor-default backdrop-blur-sm"
+                >
+                  {skill}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </div>
     </main>
