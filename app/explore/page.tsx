@@ -486,6 +486,33 @@ export default function ExplorePage() {
         </Link>
       </div>
 
+      <div className="fixed top-24 right-6 z-[100]">
+        <AnimatePresence>
+          {(currentStopIndex >= coords.length - 1 && coords.length > 0) && (
+            <motion.button 
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0, opacity: 0 }}
+              onClick={handleRestart}
+              className="relative w-28 h-28 rounded-full flex flex-col items-center justify-center transition-all duration-300 border-[6px] border-[#333] bg-gradient-to-b from-[#4ade80] to-[#16a34a] hover:brightness-110 active:scale-95 group shadow-[0_15px_25px_rgba(0,0,0,0.8),inset_0_10px_10px_rgba(255,255,255,0.5),inset_0_-10px_20px_rgba(0,0,0,0.6)]"
+            >
+              <div className="absolute inset-0 rounded-full border-[2px] border-white/30 pointer-events-none" />
+              <div className="absolute -inset-[6px] rounded-full border border-black pointer-events-none shadow-[0_0_10px_rgba(0,0,0,1)]" />
+              
+              <div className="absolute top-[10%] left-1/2 -translate-x-1/2 w-[60%] h-[30%] bg-white/40 rounded-full blur-[1px] opacity-80 pointer-events-none" />
+
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={4} stroke="white" className="w-12 h-12 relative z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+              
+              <span className="text-white font-black text-[10px] tracking-widest mt-1 relative z-10 drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">
+                RESTART
+              </span>
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
+
       <div className="fixed bottom-10 left-6 z-[100] flex flex-col items-start gap-4">
         <button
           onClick={() => {
@@ -540,15 +567,7 @@ export default function ExplorePage() {
           <AnalogueSpeedometer speed={speedDisplay} />
         </div>
 
-        {currentStopIndex >= coords.length - 1 && coords.length > 0 ? (
-          <button 
-            onClick={handleRestart}
-            className="px-8 py-4 rounded-xl font-black text-xl italic tracking-wider uppercase transition-all flex items-center gap-2 bg-emerald-600 text-white hover:bg-emerald-500 border-b-4 border-emerald-900 active:border-b-0 active:translate-y-1 hover:shadow-[0_0_40px_rgba(16,185,129,0.6)] cursor-pointer"
-          >
-            Restart Race
-          </button>
-        ) : (
-          <div className="flex gap-4 items-end">
+        <div className="flex gap-4 items-end">
             {/* Autopilot Button */}
             <button 
               onClick={() => {
@@ -628,7 +647,7 @@ export default function ExplorePage() {
                <span className="text-gray-400 font-black tracking-widest text-xs z-10 rotate-90">GAS</span>
             </button>
           </div>
-        )}
+        </div>
       </div>
 
       <motion.div 
