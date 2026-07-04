@@ -426,7 +426,7 @@ export const AMBASSADOR_ROLES = [
   {
     title: "Google Gemini Campus Ambassador",
     company: "Google",
-    icon: "/google_student_ambassadors_india_official_logo.jpeg",
+    icon: "/google_student_ambassadors_india_official_logo-modified.png",
     description: "Represented the Google Gemini program within the university by promoting AI technologies, encouraging student participation in AI initiatives, organizing awareness activities, and helping peers explore Google's latest AI tools and resources.",
   },
   {
@@ -444,13 +444,13 @@ export const AMBASSADOR_ROLES = [
   {
     title: "BGMI Campus Ambassador",
     company: "BGMI",
-    icon: "/bgmi.jpg",
+    icon: "/bgmi-modified.png",
     description: "Represented the BGMI community by promoting esports activities, organizing gaming-related engagement, encouraging participation in tournaments, and connecting students with official BGMI campaigns.",
   },
   {
     title: "OnePlus Campus Ambassador",
     company: "OnePlus",
-    icon: "/oneplus.png",
+    icon: "/oneplus-modified.png",
     description: "Promoted OnePlus products and community initiatives through campus engagement, marketing campaigns, and social media activities while collecting user feedback and increasing brand awareness.",
   },
   {
@@ -462,31 +462,31 @@ export const AMBASSADOR_ROLES = [
   {
     title: "AWS Builder Group Lead",
     company: "AWS",
-    icon: "/aws builder.png",
+    icon: "/aws builder-modified.png",
     description: "Led AWS-focused community initiatives by organizing cloud computing sessions, guiding students in learning AWS services, promoting hands-on cloud projects, and fostering an active cloud developer community.",
   },
   {
     title: "Google Developer Student Club (GDSC) Member",
     company: "GDSC",
-    icon: "/google devs.jpeg",
+    icon: "/google devs-modified.png",
     description: "Actively participated in developer-focused events, technical workshops, hackathons, and collaborative projects while expanding knowledge of Google technologies and software development practices.",
   },
   {
     title: "Google School Club Member",
     company: "Google",
-    icon: "/google club.jpeg",
+    icon: "/google club-modified.png",
     description: "Participated in educational initiatives and technology-focused activities organized through Google's student community, promoting innovation, collaboration, and continuous learning.",
   },
   {
     title: "E-Cell IIT Bombay Campus Ambassador",
     company: "IIT Bombay",
-    icon: "/ecell.jpeg",
+    icon: "/ecell-modified.png",
     description: "Represented IIT Bombay's Entrepreneurship Cell by promoting entrepreneurship programs, startup events, innovation challenges, and encouraging students to participate in entrepreneurial initiatives.",
   },
   {
     title: "Techfest IIT Bombay Campus Ambassador",
     company: "IIT Bombay",
-    icon: "/techfest.png",
+    icon: "/techfest-modified.png",
     description: "Promoted Techfest IIT Bombay, one of Asia's largest science and technology festivals, by increasing student participation, organizing outreach activities, and spreading awareness about technical competitions and workshops.",
   },
 ] as const;
@@ -495,7 +495,7 @@ export const INTERNSHIPS = [
   {
     title: "AWS Cloud Computing Intern",
     company: "AWS",
-    icon: "/aws cloud.jpeg",
+    icon: "/aws cloud-modified.png",
     description: "Worked on cloud computing concepts including AWS services, cloud infrastructure, deployment models, networking, storage solutions, and security fundamentals while gaining practical experience with cloud technologies.",
   },
   {
@@ -507,7 +507,7 @@ export const INTERNSHIPS = [
   {
     title: "Full Stack Development Intern",
     company: "CodeAlpha",
-    icon: "/code alpha.jpeg",
+    icon: "/code alpha-modified.png",
     description: "Built and maintained web applications using modern web technologies. Worked on frontend interfaces, backend logic, database management, REST APIs, and version control while delivering practical software development solutions.",
   },
 ] as const;
