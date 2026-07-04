@@ -21,18 +21,20 @@ export const Terminal = () => {
   const [currentOutput, setCurrentOutput] = useState("");
   const [fullOutput, setFullOutput] = useState("");
   
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Scroll to bottom whenever history or typing changes
+  // Scroll to bottom of terminal ONLY (prevents whole page from jumping)
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = scrollContainerRef.current.scrollHeight;
+    }
   }, [history, currentOutput]);
 
-  // Keep input focused
+  // Keep input focused without scrolling the page
   useEffect(() => {
     if (!isTyping) {
-      inputRef.current?.focus();
+      inputRef.current?.focus({ preventScroll: true });
     }
   }, [isTyping]);
 
@@ -125,7 +127,7 @@ export const Terminal = () => {
           </div>
 
           {/* Terminal Body */}
-          <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden font-mono text-sm md:text-[15px] flex flex-col gap-4">
+          <div ref={scrollContainerRef} className="flex-1 p-6 overflow-y-auto scrollbar-hidden font-mono text-sm md:text-[15px] flex flex-col gap-4">
             
             {history.map((item, i) => {
               const isLast = i === history.length - 1;
@@ -155,7 +157,7 @@ export const Terminal = () => {
             
             {/* Input Line */}
             {!isTyping && (
-              <form onSubmit={handleCommand} className="flex gap-2 items-center mt-2">
+              <form onSubmit={handleCommand} className="flex gap-2 items-center mt-2 pb-4">
                 <span className="text-green-400 font-bold shrink-0">visitor@shaurya:~$</span>
                 <input
                   ref={inputRef}
@@ -171,7 +173,6 @@ export const Terminal = () => {
               </form>
             )}
             
-            <div ref={bottomRef} className="h-4 shrink-0" />
           </div>
 
         </div>
