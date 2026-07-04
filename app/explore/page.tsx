@@ -270,18 +270,25 @@ export default function ExplorePage() {
       const acceleration = 0.4;
       const friction = 0.92;
 
-      let accelerating = isAcceleratingRef.current;
+      const currentGear = gearRef.current;
+      const isBrakingPedal = isBrakingPedalRef.current;
 
-      if (isAutoTouringRef.current && countdown === null) {
-        accelerating = true;
-      }
-
-      if (accelerating) {
-        velocityRef.current = Math.min(velocityRef.current + acceleration, maxSpeed);
+      if (isBrakingPedal) {
+        velocityRef.current *= 0.8; 
+        if (Math.abs(velocityRef.current) < 0.5) velocityRef.current = 0;
+      } else if (accelerating) {
+        if (currentGear === "N") {
+          velocityRef.current *= friction;
+          if (Math.abs(velocityRef.current) < 0.1) velocityRef.current = 0;
+        } else if (currentGear === "D" || (isAutoTouringRef.current && countdown === null)) {
+          velocityRef.current = Math.min(velocityRef.current + acceleration, maxSpeed);
+        } else if (currentGear === "R") {
+          velocityRef.current = Math.max(velocityRef.current - acceleration, -maxSpeed);
+        }
       } else {
         velocityRef.current *= friction;
-        if (velocityRef.current < 0.1) {
-          if (velocityRef.current > 0) {
+        if (Math.abs(velocityRef.current) < 0.1) {
+          if (Math.abs(velocityRef.current) > 0) {
             velocityRef.current = 0;
             playBrakeSqueal();
           }
@@ -317,6 +324,11 @@ export default function ExplorePage() {
         }
       }
 
+      const currStopDist = currentStopIndexRef.current >= 0 ? stopDistancesRef.current[currentStopIndexRef.current] : 0;
+      if (newDist < currStopDist && distanceRef.current >= currStopDist) {
+         setCurrentStopIndex(currentStopIndexRef.current - 1);
+      }
+
       if (newDist >= totalLength) {
         newDist = totalLength;
         if (velocityRef.current > 0.5) {
@@ -328,15 +340,27 @@ export default function ExplorePage() {
           isBrakingTimeoutRef.current = setTimeout(() => setIsBraking(false), 800);
         }
       }
+
+      if (newDist <= 0) {
+        newDist = 0;
+        if (velocityRef.current < -0.5) {
+          velocityRef.current = 0;
+          isAcceleratingRef.current = false;
+          setIsBraking(true);
+          playBrakeSqueal();
+          if (isBrakingTimeoutRef.current) clearTimeout(isBrakingTimeoutRef.current);
+          isBrakingTimeoutRef.current = setTimeout(() => setIsBraking(false), 800);
+        }
+      }
       distanceRef.current = newDist;
 
       if (carAudio) {
-        carAudio.volume = Math.min(1, Math.max(0.1, velocityRef.current / maxSpeed));
+        carAudio.volume = Math.min(1, Math.max(0.1, Math.abs(velocityRef.current) / maxSpeed));
       }
 
-      const speedKmH = Math.round((velocityRef.current / maxSpeed) * 320);
+      const speedKmH = Math.round((Math.abs(velocityRef.current) / maxSpeed) * 320);
       setSpeedDisplay(speedKmH);
-      setIsMoving(velocityRef.current > 0.5);
+      setIsMoving(Math.abs(velocityRef.current) > 0.5);
 
       if (carRef.current) {
         const pt = path.getPointAtLength(newDist);
