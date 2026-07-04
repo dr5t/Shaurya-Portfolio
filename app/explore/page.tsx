@@ -456,23 +456,8 @@ export default function ExplorePage() {
             Restart Race
           </button>
         ) : (
-          <div className="flex gap-4">
-            <button 
-              onMouseDown={handleGasDown}
-              onMouseUp={handleGasUp}
-              onMouseLeave={handleGasUp}
-              onTouchStart={handleGasDown}
-              onTouchEnd={handleGasUp}
-              disabled={countdown !== null}
-              className={`relative overflow-hidden px-10 py-4 rounded-xl font-black text-2xl italic tracking-wider uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md select-none ${
-                countdown !== null
-                ? "bg-gray-900 text-gray-700 border-b-4 border-gray-950 cursor-not-allowed translate-y-1" 
-                : "bg-red-600 text-white hover:bg-red-500 border-b-4 border-red-900 active:border-b-0 active:translate-y-1 hover:shadow-[0_0_40px_rgba(220,38,38,0.6)] cursor-pointer"
-              }`}
-            >
-              Accelerate
-            </button>
-
+          <div className="flex gap-4 items-end">
+            {/* Autopilot Button */}
             <button 
               onClick={() => {
                 if (countdown !== null) return;
@@ -485,7 +470,7 @@ export default function ExplorePage() {
                 }
               }}
               disabled={countdown !== null}
-              className={`relative overflow-hidden w-[160px] py-4 rounded-xl font-bold text-sm tracking-widest uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
+              className={`relative overflow-hidden h-14 px-6 rounded-xl font-bold text-xs tracking-widest uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
                 countdown !== null 
                   ? "bg-gray-900 text-gray-700 border-b-4 border-gray-950 cursor-not-allowed translate-y-1"
                   : isAutoTouring
@@ -493,7 +478,62 @@ export default function ExplorePage() {
                   : "bg-gray-800 text-gray-400 border-b-4 border-gray-950 hover:bg-gray-700 cursor-pointer active:border-b-0 active:translate-y-1"
               }`}
             >
-              {isAutoTouring ? "Autopilot ON" : "Autopilot"}
+              {isAutoTouring ? "Auto ON" : "Auto"}
+            </button>
+
+            {/* Gearbox */}
+            <div className="flex flex-col bg-gray-900 p-2 rounded-2xl border-4 border-gray-800 shadow-[0_5px_15px_rgba(0,0,0,0.5)]">
+              {(["R", "N", "D"] as const).map(g => (
+                <button
+                  key={g}
+                  onClick={() => setGear(g)}
+                  className={`w-10 h-10 rounded-xl font-black text-lg flex items-center justify-center transition-all ${
+                    gear === g 
+                      ? g === "R" ? "bg-red-500 text-white shadow-[0_0_15px_rgba(239,68,68,0.6)]" 
+                        : g === "N" ? "bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.6)]"
+                        : "bg-emerald-500 text-white shadow-[0_0_15px_rgba(16,185,129,0.6)]"
+                      : "text-gray-500 hover:bg-gray-800"
+                  }`}
+                >
+                  {g}
+                </button>
+              ))}
+            </div>
+
+            {/* Brake Pedal */}
+            <button
+              onMouseDown={handleBrakeDown}
+              onMouseUp={handleBrakeUp}
+              onMouseLeave={handleBrakeUp}
+              onTouchStart={handleBrakeDown}
+              onTouchEnd={handleBrakeUp}
+              disabled={countdown !== null}
+              className={`relative w-20 h-24 rounded-t-xl rounded-b-md border-b-8 border-gray-950 transition-all select-none flex flex-col items-center justify-center overflow-hidden ${
+                countdown !== null 
+                  ? "bg-gray-900 border-gray-950 cursor-not-allowed translate-y-2"
+                  : "bg-gradient-to-b from-gray-300 to-gray-500 hover:from-gray-200 hover:to-gray-400 active:translate-y-2 active:border-b-0 cursor-pointer shadow-[0_10px_20px_rgba(0,0,0,0.5)] active:shadow-none"
+              }`}
+            >
+              <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(90deg, #000 2px, transparent 2px)', backgroundSize: '6px 100%' }} />
+              <span className="text-gray-800 font-black tracking-widest text-sm z-10 rotate-90">BRAKE</span>
+            </button>
+
+            {/* Gas Pedal */}
+            <button
+              onMouseDown={handleGasDown}
+              onMouseUp={handleGasUp}
+              onMouseLeave={handleGasUp}
+              onTouchStart={handleGasDown}
+              onTouchEnd={handleGasUp}
+              disabled={countdown !== null}
+              className={`relative w-14 h-32 rounded-t-xl rounded-b-md border-b-8 border-gray-950 transition-all select-none flex flex-col items-center justify-center overflow-hidden ${
+                countdown !== null 
+                  ? "bg-gray-900 border-gray-950 cursor-not-allowed translate-y-2"
+                  : "bg-gradient-to-b from-gray-700 to-gray-900 hover:from-gray-600 hover:to-gray-800 active:translate-y-2 active:border-b-0 cursor-pointer shadow-[0_10px_20px_rgba(0,0,0,0.5)] active:shadow-none"
+              }`}
+            >
+               <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(0deg, #000 2px, transparent 2px)', backgroundSize: '100% 8px' }} />
+               <span className="text-gray-400 font-black tracking-widest text-xs z-10 rotate-90">GAS</span>
             </button>
           </div>
         )}
