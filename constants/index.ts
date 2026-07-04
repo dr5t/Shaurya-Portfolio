@@ -456,7 +456,7 @@ export const AMBASSADOR_ROLES = [
   {
     title: "GeeksforGeeks Campus Ambassador",
     company: "GeeksforGeeks",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/4/43/GeeksforGeeks.svg",
+    icon: "/gfg.jpg",
     description: "Promoted coding culture by encouraging students to participate in technical workshops, coding contests, and learning programs offered by GeeksforGeeks while helping peers access educational resources.",
   },
   {
@@ -480,13 +480,13 @@ export const AMBASSADOR_ROLES = [
   {
     title: "E-Cell IIT Bombay Campus Ambassador",
     company: "IIT Bombay",
-    icon: "https://upload.wikimedia.org/wikipedia/en/1/1d/Indian_Institute_of_Technology_Bombay_Logo.svg",
+    icon: "/ecell.jpg",
     description: "Represented IIT Bombay's Entrepreneurship Cell by promoting entrepreneurship programs, startup events, innovation challenges, and encouraging students to participate in entrepreneurial initiatives.",
   },
   {
     title: "Techfest IIT Bombay Campus Ambassador",
     company: "IIT Bombay",
-    icon: "https://upload.wikimedia.org/wikipedia/en/1/1d/Indian_Institute_of_Technology_Bombay_Logo.svg",
+    icon: "/techfest.jpg",
     description: "Promoted Techfest IIT Bombay, one of Asia's largest science and technology festivals, by increasing student participation, organizing outreach activities, and spreading awareness about technical competitions and workshops.",
   },
 ] as const;
