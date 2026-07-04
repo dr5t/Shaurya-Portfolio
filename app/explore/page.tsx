@@ -230,6 +230,8 @@ export default function ExplorePage() {
   useEffect(() => { isAutoTouringRef.current = isAutoTouring; }, [isAutoTouring]);
 
   useEffect(() => {
+    let prevAngle = 180;
+
     const updatePhysics = () => {
       if (!pathRef.current || coords.length === 0) {
         requestRef.current = requestAnimationFrame(updatePhysics);
@@ -299,7 +301,26 @@ export default function ExplorePage() {
           const nextPt = path.getPointAtLength(newDist + 5);
           angle = Math.atan2(nextPt.y - pt.y, nextPt.x - pt.x) * (180 / Math.PI) + 90;
         }
+
+        // Cornering drag physics
+        let angleDiff = Math.abs(angle - prevAngle);
+        if (angleDiff > 180) angleDiff = 360 - angleDiff;
+        if (angleDiff > 1.0 && velocityRef.current > 5) {
+           velocityRef.current *= 0.96; // Apply drag on sharp curves
+        }
+        prevAngle = angle;
+
         carRef.current.style.transform = `translate(${pt.x - 60}px, ${pt.y - 60}px) rotate(${angle}deg)`;
+
+        // Velocity Camera Shake
+        if (velocityRef.current > 9 && containerRef.current) {
+          const shakeIntensity = (velocityRef.current - 9) * 0.8;
+          const shakeX = (Math.random() - 0.5) * shakeIntensity;
+          const shakeY = (Math.random() - 0.5) * shakeIntensity;
+          containerRef.current.style.transform = `translate(${shakeX}px, ${shakeY}px)`;
+        } else if (containerRef.current) {
+          containerRef.current.style.transform = `translate(0px, 0px)`;
+        }
 
         if (velocityRef.current > 0.1) {
           const targetScroll = containerRef.current!.offsetTop + pt.y - window.innerHeight / 2;
