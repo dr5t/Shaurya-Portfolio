@@ -45,7 +45,7 @@ export const Contact = () => {
               className="bg-[#0f0b29]/90 border border-[#7042f850] shadow-[0_0_20px_rgba(112,66,248,0.2)] rounded-2xl rounded-br-none px-5 py-3 backdrop-blur-md"
             >
               <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm whitespace-nowrap">
-                Hey! want to connect
+                Hey! want to connect?
               </p>
             </motion.div>
           )}
