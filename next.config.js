@@ -1,6 +1,6 @@
 const nextConfig = {
   images: {
-    domains: ["cdn.iconscout.com"],
+    domains: ["cdn.iconscout.com", "img.icons8.com"],
   },
 }
 

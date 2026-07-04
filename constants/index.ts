@@ -393,28 +393,28 @@ export const EXPERIENCE = [
     company: "NIT Jamshedpur",
     date: "August 2024",
     description: "Participated in a rigorous team hackathon developing prototype solutions addressing real-world problems under strict time constraints.",
-    icon: "https://cdn.iconscout.com/icon/free/png-256/free-hackathon-icon-download-in-svg-png-gif-file-formats--hack-developer-coding-pack-technology-icons-1742918.png"
+    icon: "https://img.icons8.com/color/256/code.png"
   },
   {
     title: "Google Lakecity Hackathon",
     company: "Udaipur",
     date: "January 2026",
     description: "Built and presented a working prototype along with a structured pitch deck and elevator pitch in a competitive environment.",
-    icon: "https://cdn.iconscout.com/icon/free/png-256/free-google-1772223-1507807.png"
+    icon: "https://img.icons8.com/color/256/google-logo.png"
   },
   {
     title: "Mockup:Design Hackathon",
     company: "IIT Roorkee",
     date: "Recent",
     description: "Participated in a design-focused hackathon by Comet, organizing and architecting modern UI/UX workflows.",
-    icon: "https://cdn.iconscout.com/icon/free/png-256/free-figma-logo-icon-download-in-svg-png-gif-file-formats--technology-social-media-vol-3-pack-logos-icons-3030133.png"
+    icon: "https://img.icons8.com/color/256/figma.png"
   },
   {
     title: "Bachelor of Science in Information Technology",
     company: "Uttaranchal University, Dehradun",
     date: "2026 - Present",
     description: "Currently pursuing B.Sc IT, focusing on software engineering, web development, and modern system architectures.",
-    icon: "https://cdn.iconscout.com/icon/free/png-256/free-graduation-cap-icon-download-in-svg-png-gif-file-formats--education-student-study-vol-4-pack-school-icons-134015.png"
+    icon: "https://img.icons8.com/color/256/graduation-cap.png"
   }
 ] as const;
 

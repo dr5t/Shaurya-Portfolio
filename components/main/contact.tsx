@@ -1,11 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const Contact = () => {
+  const [showMessage, setShowMessage] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+
+  useEffect(() => {
+    // Show message after 4 seconds to grab attention
+    const timer = setTimeout(() => {
+      setShowMessage(true);
+    }, 4000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,25 +32,44 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="flex flex-col items-center justify-center py-20 pb-40 w-full relative z-[20]">
-      <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-10">
-        Get In Touch
-      </h1>
+    <>
+      <div className="fixed bottom-8 right-8 z-[100] flex flex-col items-end gap-4">
+        {/* Animated Message Bubble */}
+        <AnimatePresence>
+          {showMessage && !isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              style={{ transformOrigin: "bottom right" }}
+              className="bg-[#0f0b29]/90 border border-[#7042f850] shadow-[0_0_20px_rgba(112,66,248,0.2)] rounded-2xl rounded-br-none px-5 py-3 backdrop-blur-md"
+            >
+              <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm whitespace-nowrap">
+                Hey! want to connect
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="w-full flex justify-center mt-10"
-      >
-        <button
-          onClick={() => setIsOpen(true)}
-          className="py-4 px-8 button-primary rounded-lg font-bold text-white flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-[0_0_20px_rgba(112,66,248,0.3)]"
+        {/* Floating Action Button */}
+        <button 
+          onClick={() => {
+            setIsOpen(true);
+            setShowMessage(false);
+          }}
+          className="w-16 h-16 rounded-full button-primary flex items-center justify-center hover:scale-110 transition-transform shadow-[0_0_20px_rgba(112,66,248,0.4)] relative group"
+          onMouseEnter={() => !isOpen && setShowMessage(true)}
         >
-          Contact Flow
+          <motion.span 
+            animate={{ rotate: [0, 14, -8, 14, -4, 10, 0, 0, 0, 0, 0] }}
+            transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
+            style={{ transformOrigin: "70% 70%" }}
+            className="text-3xl"
+          >
+            👋
+          </motion.span>
         </button>
-      </motion.div>
+      </div>
 
       <AnimatePresence>
         {isOpen && (
@@ -57,7 +86,7 @@ export const Contact = () => {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-[600px] z-10"
+              className="relative w-full max-w-[600px] z-[101]"
             >
               <div className="moving-border-container rounded-[20px] overflow-hidden w-full">
                 <div className="moving-border-gradient opacity-50" />
@@ -161,6 +190,6 @@ export const Contact = () => {
           </div>
         )}
       </AnimatePresence>
-    </section>
+    </>
   );
 };
