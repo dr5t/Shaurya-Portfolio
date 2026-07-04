@@ -27,9 +27,23 @@ const getStopIndex = (indexInTimeline: number) => {
 };
 
 // --- WEB AUDIO API FOR SOUNDS ---
+let globalAudioCtx: AudioContext | null = null;
+const initAudio = () => {
+  if (typeof window === 'undefined') return null;
+  if (!globalAudioCtx) {
+    globalAudioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+  }
+  if (globalAudioCtx.state === 'suspended') {
+    globalAudioCtx.resume();
+  }
+  return globalAudioCtx;
+};
+
 const playEngineRev = () => {
   try {
-    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const ctx = initAudio();
+    if (!ctx) return;
+    
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "sawtooth";
@@ -51,7 +65,9 @@ const playEngineRev = () => {
 
 const playBrakeSqueal = () => {
   try {
-    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const ctx = initAudio();
+    if (!ctx) return;
+    
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "triangle";
@@ -296,7 +312,7 @@ export default function ExplorePage() {
 
             const stopIndex = getStopIndex(index);
             const isLeft = stopIndex % 2 === 0;
-            const isActive = currentStopIndex === stopIndex;
+            const isActive = currentStopIndex === stopIndex && !isMoving;
 
             return (
               <div 
