@@ -322,7 +322,7 @@ export default function ExplorePage() {
             setTimeout(() => {
                setIsAutoTouring(true);
                playEngineRev();
-            }, 5000); 
+            }, 6000); 
 
             setCurrentStopIndex(nextStopIndex);
             setIsBraking(true);
