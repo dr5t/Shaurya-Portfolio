@@ -421,3 +421,79 @@ export const EXPERIENCE = [
 export const LINKS = {
   sourceCode: "https://github.com/dr5t/portfolio",
 };
+
+export const AMBASSADOR_ROLES = [
+  {
+    title: "Google Gemini Campus Ambassador",
+    company: "Google",
+    icon: "https://img.icons8.com/color/256/google-bard.png",
+  },
+  {
+    title: "Microsoft Student Ambassador",
+    company: "Microsoft",
+    icon: "https://img.icons8.com/color/256/microsoft.png",
+  },
+  {
+    title: "Paytm Campus Ambassador",
+    company: "Paytm",
+    icon: "https://img.icons8.com/color/256/paytm.png",
+  },
+  {
+    title: "BGMI Campus Ambassador",
+    company: "BGMI",
+    icon: "https://img.icons8.com/color/256/controller.png",
+  },
+  {
+    title: "OnePlus Student Ambassador",
+    company: "OnePlus",
+    icon: "https://img.icons8.com/color/256/oneplus.png",
+  },
+  {
+    title: "GeeksforGeeks Campus Ambassador",
+    company: "GeeksforGeeks",
+    icon: "https://img.icons8.com/color/256/code.png",
+  },
+  {
+    title: "AWS Builder Group Lead",
+    company: "AWS",
+    icon: "https://img.icons8.com/color/256/amazon-web-services.png",
+  },
+  {
+    title: "Google Developer Club (GDSC) Member",
+    company: "GDSC",
+    icon: "https://img.icons8.com/color/256/google-logo.png",
+  },
+  {
+    title: "Google School Club Member",
+    company: "Google",
+    icon: "https://img.icons8.com/color/256/google-logo.png",
+  },
+  {
+    title: "E-Cell IIT Bombay Campus Ambassador",
+    company: "IIT Bombay",
+    icon: "https://img.icons8.com/color/256/university.png",
+  },
+  {
+    title: "Techfest IIT Bombay Campus Ambassador",
+    company: "IIT Bombay",
+    icon: "https://img.icons8.com/color/256/university.png",
+  },
+] as const;
+
+export const INTERNSHIPS = [
+  {
+    title: "AWS Cloud Computing Intern",
+    company: "AWS",
+    icon: "https://img.icons8.com/color/256/amazon-web-services.png",
+  },
+  {
+    title: "Full Stack Development Intern",
+    company: "Oasis Infobyte",
+    icon: "https://img.icons8.com/color/256/web.png",
+  },
+  {
+    title: "Full Stack Development Intern",
+    company: "CodeAlpha",
+    icon: "https://img.icons8.com/color/256/source-code.png",
+  },
+] as const;
