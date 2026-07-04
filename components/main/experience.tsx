@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { EXPERIENCE } from "@/constants";
 import Image from "next/image";
+import Link from "next/link";
 
 export const Experience = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -118,10 +119,8 @@ export const Experience = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="w-full md:w-auto"
           >
-            <a
-              href="https://www.linkedin.com/in/shaurya-tiwari-a5b940380"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/explore"
               className="w-full py-4 px-10 bg-[#030014]/90 border-2 border-cyan-400/50 rounded-full font-bold text-white flex items-center justify-center gap-3 hover:bg-cyan-500/10 hover:border-cyan-400 hover:scale-105 transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] group relative overflow-hidden backdrop-blur-xl"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -136,7 +135,7 @@ export const Experience = () => {
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
-            </a>
+            </Link>
           </motion.div>
         </div>
       </div>
