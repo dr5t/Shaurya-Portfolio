@@ -27,12 +27,25 @@ const getStopIndex = (indexInTimeline: number) => {
 };
 
 let carAudio: HTMLAudioElement | null = null;
+let startupAudio: HTMLAudioElement | null = null;
 
 const initCarAudio = () => {
   if (typeof window !== 'undefined' && !carAudio) {
     carAudio = new Audio('/wings_of_freedom-f1-racing-car-sound-430459.mp3');
     carAudio.loop = true; 
   }
+};
+
+const playStartupSound = () => {
+  try {
+    if (typeof window !== 'undefined' && !startupAudio) {
+      startupAudio = new Audio('/dragon-studio-car-engine-roaring-376881.mp3');
+    }
+    if (startupAudio) {
+      startupAudio.currentTime = 0;
+      startupAudio.play().catch(e => console.error("Startup audio error", e));
+    }
+  } catch (e) { console.error("Audio error", e); }
 };
 
 const playEngineRev = () => {
@@ -519,7 +532,7 @@ export default function ExplorePage() {
             const nextState = !isEngineOn;
             setIsEngineOn(nextState);
             if (nextState) {
-               playEngineRev();
+               playStartupSound();
             } else {
                playBrakeSqueal();
                setIsAutoTouring(false); 
@@ -648,7 +661,6 @@ export default function ExplorePage() {
             </button>
           </div>
         </div>
-      </div>
 
       <motion.div 
         className="max-w-4xl mx-auto px-6 relative mt-32" 
