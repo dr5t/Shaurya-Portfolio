@@ -1,3 +1,7 @@
-const nextConfig = {}
+const nextConfig = {
+  images: {
+    domains: ["cdn.iconscout.com"],
+  },
+}
 
 module.exports = nextConfig

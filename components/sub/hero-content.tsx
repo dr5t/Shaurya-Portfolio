@@ -3,7 +3,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { slideInFromLeft, slideInFromRight, slideInFromTop } from "@/lib/motion";
-import { SparklesIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 
 const HeroContent = () => {
@@ -40,7 +39,6 @@ const HeroContent = () => {
         >
           <div className="moving-border-gradient" />
           <div className="moving-border-content px-[20px] py-[10px] rounded-full flex items-center justify-center gap-2">
-            <SparklesIcon className="text-[#b49bff] h-5 w-5" />
             <h1 className="Welcome-text text-[13px]">
               Fullstack Developer Portfolio
             </h1>

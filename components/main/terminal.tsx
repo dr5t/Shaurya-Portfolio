@@ -52,7 +52,7 @@ export const Terminal = () => {
       case "skills":
         return `Frontend: ${FRONTEND_SKILL.map(s => s.skill_name).join(", ")}\nBackend: ${BACKEND_SKILL.map(s => s.skill_name).join(", ")}`;
       case "projects":
-        return PROJECTS.map(p => `> ${p.title}`).join("\n");
+        return PROJECTS.map(p => `> ${p.title}`).join("\n") + "\n\nVisit my GitHub for full project";
       case "experience":
         return EXPERIENCE.map(e => `* ${e.title} @ ${e.company}`).join("\n");
       default:

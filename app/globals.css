@@ -4,6 +4,23 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  /* Global default (Body) */
+  * {
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk), sans-serif !important;
+  }
+
+  /* Code */
+  code, pre, .code, .terminal {
+    font-family: var(--font-jetbrains-mono), monospace !important;
+  }
+}
+
 .cursive {
   font-family: "Cedarville Cursive", cursive;
 }

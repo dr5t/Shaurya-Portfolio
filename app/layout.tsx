@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import type { PropsWithChildren } from "react";
 
 import { Footer } from "@/components/main/footer";
@@ -12,7 +12,20 @@ import "./globals.css";
 
 import { Cursor } from "@/components/main/cursor";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ 
+  subsets: ["latin"],
+  variable: "--font-inter", 
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+});
 
 export const viewport: Viewport = {
   themeColor: "#030014",
@@ -25,8 +38,10 @@ export default function RootLayout({ children }: PropsWithChildren) {
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "bg-[#030014] overflow-y-scroll overflow-x-hidden",
-          inter.className
+          "bg-[#030014] overflow-y-scroll overflow-x-hidden font-sans text-gray-200",
+          inter.variable,
+          spaceGrotesk.variable,
+          jetbrainsMono.variable
         )}
       >
         <Cursor />

@@ -1,11 +1,23 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { EXPERIENCE } from "@/constants";
 import Image from "next/image";
 
 export const Experience = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start center", "end end"]
+  });
+
+  const pathLength = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
   return (
     <section
       id="experience"
@@ -15,9 +27,37 @@ export const Experience = () => {
         My Experience & Journey
       </h1>
 
-      <div className="w-full max-w-[1000px] mt-10 flex flex-col items-center justify-center relative">
-        {/* The central vertical line */}
-        <div className="absolute left-1/2 md:left-1/2 transform -translate-x-1/2 w-[2px] h-full bg-gradient-to-b from-purple-500 via-cyan-500 to-transparent opacity-30 z-0 hidden md:block" />
+      <div ref={containerRef} className="w-full max-w-[1000px] mt-10 flex flex-col items-center justify-center relative">
+        {/* Animated Snake Line */}
+        <div className="absolute left-1/2 transform -translate-x-1/2 h-full z-0 hidden md:block w-[100px]">
+          <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 1000">
+            {/* Background faint line */}
+            <path 
+              d="M 50 0 C 90 125, 10 250, 50 375 C 90 500, 10 625, 50 750 C 90 875, 10 1000, 50 1125" 
+              stroke="rgba(112,66,248,0.2)" 
+              strokeWidth="2" 
+              fill="none" 
+              vectorEffect="non-scaling-stroke" 
+            />
+            {/* Animated bright line */}
+            <motion.path 
+              d="M 50 0 C 90 125, 10 250, 50 375 C 90 500, 10 625, 50 750 C 90 875, 10 1000, 50 1125" 
+              stroke="url(#gradient)" 
+              strokeWidth="4" 
+              fill="none" 
+              vectorEffect="non-scaling-stroke" 
+              className="drop-shadow-[0_0_10px_rgba(6,182,212,0.8)]"
+              style={{ pathLength: pathLength }}
+            />
+            <defs>
+              <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#a855f7" />
+                <stop offset="50%" stopColor="#06b6d4" />
+                <stop offset="100%" stopColor="transparent" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
         
         {EXPERIENCE.map((exp, index) => (
           <div key={index} className={`flex w-full mb-12 justify-center md:justify-between items-center relative z-10 px-4 md:px-0 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
@@ -31,7 +71,7 @@ export const Experience = () => {
             <motion.div
               initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: false, margin: "-100px" }}
               transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
               className={`w-full md:w-[45%] moving-border-container rounded-[20px] overflow-hidden ${index % 2 === 0 ? "md:mr-auto" : "md:ml-auto"}`}
             >
