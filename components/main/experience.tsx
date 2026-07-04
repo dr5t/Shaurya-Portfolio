@@ -104,6 +104,34 @@ export const Experience = () => {
           </div>
         ))}
       </div>
+
+      {/* Explore All Experiences Button */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="w-full flex justify-center mt-12 z-20 relative"
+      >
+        <a
+          href="https://www.linkedin.com/in/shaurya-tiwari-a5b940380"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="py-3 px-8 bg-transparent border border-cyan-400/50 rounded-full font-semibold text-white flex items-center justify-center gap-3 hover:bg-cyan-500/10 hover:border-cyan-400 hover:scale-105 transition-all shadow-[0_0_15px_rgba(6,182,212,0.15)] group"
+        >
+          <span>Explore All Experiences</span>
+          <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            fill="none" 
+            viewBox="0 0 24 24" 
+            strokeWidth={2} 
+            stroke="currentColor" 
+            className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </motion.div>
     </section>
   );
 };
