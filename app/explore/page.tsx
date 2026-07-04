@@ -221,7 +221,7 @@ export default function ExplorePage() {
             {/* Highly Realistic Generated 3D Formula 1 Car */}
             <div className="w-[120px] h-[120px] relative pointer-events-none drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]" style={{ mixBlendMode: 'screen' }}>
               <Image 
-                src="/f1-car-realistic.png" 
+                src="/formula.png-removebg-preview.png" 
                 alt="Formula 1 Car" 
                 fill 
                 className="object-contain"
