@@ -698,8 +698,7 @@ export default function ExplorePage() {
                <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(0deg, #000 2px, transparent 2px)', backgroundSize: '100% 8px' }} />
                <span className="text-gray-400 font-black tracking-widest text-xs z-10 rotate-90">GAS</span>
             </button>
-          </div>
-        </div>
+           </div>
       </motion.div>
         )}
       </AnimatePresence>
