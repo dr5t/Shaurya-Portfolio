@@ -24,19 +24,12 @@ export const Terminal = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Scroll to bottom of terminal ONLY (prevents whole page from jumping)
+  // Scroll to bottom of terminal ONLY when a new command is entered
   useEffect(() => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = scrollContainerRef.current.scrollHeight;
     }
-  }, [history, currentOutput]);
-
-  // Keep input focused without scrolling the page
-  useEffect(() => {
-    if (!isTyping) {
-      inputRef.current?.focus({ preventScroll: true });
-    }
-  }, [isTyping]);
+  }, [history]);
 
   const getResponse = (cmd: string): string => {
     switch (cmd) {
@@ -165,7 +158,6 @@ export const Terminal = () => {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   className="flex-1 bg-transparent outline-none text-gray-200 border-none focus:ring-0 p-0 m-0 caret-cyan-400"
-                  autoFocus
                   autoComplete="off"
                   spellCheck="false"
                   disabled={isTyping}
