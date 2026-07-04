@@ -27,7 +27,7 @@ export const Encryption = () => {
   };
 
   return (
-    <div className="flex flex-row relative items-center justify-center h-[450px] w-full z-[30] overflow-hidden">
+    <div className="flex flex-col relative items-center justify-center min-h-[450px] py-10 gap-8 w-full z-[30] overflow-hidden">
       {/* Confirmation Modal */}
       <AnimatePresence>
         {showConfirm && (
@@ -79,9 +79,11 @@ export const Encryption = () => {
         )}
       </AnimatePresence>
 
-      <div className="absolute w-auto h-auto top-0 z-[5]">
+      <div className="z-[5] w-full text-center">
         <motion.div
           variants={slideInFromTop}
+          initial="hidden"
+          animate="visible"
           className="text-[40px] font-medium text-center text-gray-200"
         >
           Performance{" "}
@@ -92,7 +94,7 @@ export const Encryption = () => {
         </motion.div>
       </div>
 
-      <div className="flex flex-col items-center justify-center translate-y-[-50px] absolute z-[40] w-auto h-auto pointer-events-auto">
+      <div className="flex flex-col items-center justify-center z-[40] w-auto h-auto pointer-events-auto">
         <div 
           onClick={handleLockClick}
           className="flex flex-col items-center group cursor-pointer w-auto h-auto transition-transform active:scale-95"
@@ -149,7 +151,7 @@ export const Encryption = () => {
         </AnimatePresence>
       </div>
 
-      <div className="absolute z-[20] bottom-[10px] px-[5px]">
+      <div className="z-[20] px-[5px]">
         <div className="cursive text-[20px] font-medium text-center text-gray-300">
           {isUnlocked ? "Access your digital identity." : "Secure your data with end-to-end encryption."}
         </div>
