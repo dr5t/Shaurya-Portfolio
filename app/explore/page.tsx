@@ -218,34 +218,52 @@ export default function ExplorePage() {
             }}
             style={{ originX: 0.5, originY: 0.5 }}
           >
-            {/* Real Top-Down Formula 1 Car SVG */}
-            <svg width="40" height="80" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
-              <g filter="drop-shadow(0px 5px 5px rgba(0,0,0,0.5))">
+            {/* Highly Detailed Real Top-Down Formula 1 Car SVG */}
+            <svg width="50" height="120" viewBox="0 0 100 250" xmlns="http://www.w3.org/2000/svg">
+              <g filter="drop-shadow(0px 10px 10px rgba(0,0,0,0.6))">
+                {/* Rear Tires */}
+                <rect x="5" y="190" width="22" height="45" fill="#111" rx="4" />
+                <rect x="73" y="190" width="22" height="45" fill="#111" rx="4" />
+                {/* Front Tires */}
+                <rect x="8" y="35" width="20" height="40" fill="#111" rx="4" />
+                <rect x="72" y="35" width="20" height="40" fill="#111" rx="4" />
+                
+                {/* Floor / Diffuser */}
+                <path d="M 20 180 L 80 180 L 85 220 L 15 220 Z" fill="#1a1a1a" />
+                
                 {/* Rear Wing */}
-                <rect x="15" y="170" width="70" height="20" fill="#222" rx="3" />
-                <rect x="25" y="165" width="50" height="25" fill="#000" rx="2" />
-                {/* Wheels Rear */}
-                <rect x="5" y="130" width="18" height="40" fill="#111" rx="4" />
-                <rect x="77" y="130" width="18" height="40" fill="#111" rx="4" />
-                {/* Wheels Front */}
-                <rect x="10" y="30" width="15" height="35" fill="#111" rx="4" />
-                <rect x="75" y="30" width="15" height="35" fill="#111" rx="4" />
-                {/* Chassis Main */}
-                <path d="M 35 30 L 65 30 L 70 170 L 30 170 Z" fill="url(#car-grad)" />
-                {/* Sidepods */}
-                <path d="M 28 80 C 25 80, 25 140, 28 140 Z" fill="#06b6d4" />
-                <path d="M 72 80 C 75 80, 75 140, 72 140 Z" fill="#06b6d4" />
-                {/* Cockpit / Driver */}
-                <ellipse cx="50" cy="110" rx="12" ry="18" fill="#000" />
-                <circle cx="50" cy="105" r="7" fill="#fff" /> {/* Helmet */}
-                {/* Front Wing */}
-                <rect x="15" y="10" width="70" height="15" fill="#a855f7" rx="3" />
-                <path d="M 45 10 L 55 10 L 60 30 L 40 30 Z" fill="#222" />
+                <path d="M 10 215 L 90 215 L 90 235 L 10 235 Z" fill="#0f0f0f" />
+                <path d="M 15 210 L 85 210 L 85 240 L 15 240 Z" fill="#06b6d4" />
+                <path d="M 35 200 L 65 200 L 65 240 L 35 240 Z" fill="#000" />
+
+                {/* Main Chassis / Sidepods */}
+                <path d="M 45 15 C 45 15, 50 5, 55 15 L 60 70 C 80 80, 85 100, 80 160 L 70 190 L 30 190 L 20 160 C 15 100, 20 80, 40 70 Z" fill="url(#f1-body)" />
+                
+                {/* Engine Cover (Shark Fin) */}
+                <path d="M 47 130 L 53 130 L 51 210 L 49 210 Z" fill="#fff" />
+                
+                {/* Sidepod intakes */}
+                <path d="M 20 85 L 35 85 L 35 75 Z" fill="#000" />
+                <path d="M 80 85 L 65 85 L 65 75 Z" fill="#000" />
+
+                {/* Nose / Front Wing assembly */}
+                <path d="M 47 15 L 53 15 L 56 30 L 44 30 Z" fill="#fff" />
+                <path d="M 10 15 L 90 15 L 85 30 L 15 30 Z" fill="#1a1a1a" />
+                <path d="M 15 10 L 85 10 L 85 25 L 15 25 Z" fill="#06b6d4" />
+                <path d="M 35 5 L 65 5 L 60 30 L 40 30 Z" fill="#a855f7" />
+                
+                {/* Cockpit & Driver */}
+                <path d="M 40 100 L 60 100 L 55 140 L 45 140 Z" fill="#000" />
+                <circle cx="50" cy="115" r="8" fill="#eab308" /> {/* Driver Helmet */}
+                
+                {/* Halo */}
+                <path d="M 45 105 C 45 95, 55 95, 55 105 L 60 120 L 57 120 L 53 105 C 53 100, 47 100, 47 105 L 43 120 L 40 120 Z" fill="#1a1a1a" />
               </g>
               <defs>
-                <linearGradient id="car-grad" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="f1-body" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#06b6d4" />
-                  <stop offset="100%" stopColor="#a855f7" />
+                  <stop offset="50%" stopColor="#a855f7" />
+                  <stop offset="100%" stopColor="#1e1b4b" />
                 </linearGradient>
               </defs>
             </svg>
