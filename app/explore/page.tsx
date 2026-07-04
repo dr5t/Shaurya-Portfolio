@@ -26,65 +26,33 @@ const getStopIndex = (indexInTimeline: number) => {
   return TIMELINE_DATA.slice(0, indexInTimeline).filter(item => item.isStop).length;
 };
 
-// --- WEB AUDIO API FOR SOUNDS ---
-let globalAudioCtx: AudioContext | null = null;
-const initAudio = () => {
-  if (typeof window === 'undefined') return null;
-  if (!globalAudioCtx) {
-    globalAudioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+// --- AUDIO API FOR SOUNDS ---
+let carAudio: HTMLAudioElement | null = null;
+
+const initCarAudio = () => {
+  if (typeof window !== 'undefined' && !carAudio) {
+    carAudio = new Audio('/wings_of_freedom-f1-racing-car-sound-430459.mp3');
+    carAudio.loop = true; // loop while driving
   }
-  if (globalAudioCtx.state === 'suspended') {
-    globalAudioCtx.resume();
-  }
-  return globalAudioCtx;
 };
 
 const playEngineRev = () => {
   try {
-    const ctx = initAudio();
-    if (!ctx) return;
-    
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sawtooth";
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    
-    // Low rumble sweeping up like an accelerating F1 engine
-    osc.frequency.setValueAtTime(80, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 1.5);
-    
-    gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.2);
-    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.5);
-    
-    osc.start();
-    osc.stop(ctx.currentTime + 1.5);
+    initCarAudio();
+    if (carAudio) {
+      carAudio.currentTime = 0; // restart sound from beginning
+      carAudio.play().catch(e => console.error("Audio play error", e));
+    }
   } catch (e) { console.error("Audio error", e); }
 };
 
 const playBrakeSqueal = () => {
   try {
-    const ctx = initAudio();
-    if (!ctx) return;
-    
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    
-    // High pitch sweeping down sharply for brakes
-    osc.frequency.setValueAtTime(1500, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(500, ctx.currentTime + 0.5);
-    
-    gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.1, ctx.currentTime + 0.1);
-    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
-    
-    osc.start();
-    osc.stop(ctx.currentTime + 0.5);
-  } catch (e) { console.error("Audio error", e); }
+    if (carAudio) {
+      carAudio.pause();
+      carAudio.currentTime = 0; // reset for next time
+    }
+  } catch (e) { console.error("Audio pause error", e); }
 };
 
 export default function ExplorePage() {
