@@ -21,18 +21,16 @@ STOPS.forEach(stop => {
   TIMELINE_DATA.push({ ...stop, isStop: true });
 });
 
-// Real index in the STOPS array for the items that are actually stops
 const getStopIndex = (indexInTimeline: number) => {
   return TIMELINE_DATA.slice(0, indexInTimeline).filter(item => item.isStop).length;
 };
 
-// --- AUDIO API FOR SOUNDS ---
 let carAudio: HTMLAudioElement | null = null;
 
 const initCarAudio = () => {
   if (typeof window !== 'undefined' && !carAudio) {
     carAudio = new Audio('/wings_of_freedom-f1-racing-car-sound-430459.mp3');
-    carAudio.loop = true; // loop while driving
+    carAudio.loop = true; 
   }
 };
 
@@ -40,7 +38,7 @@ const playEngineRev = () => {
   try {
     initCarAudio();
     if (carAudio) {
-      carAudio.currentTime = 0; // restart sound from beginning
+      carAudio.currentTime = 0; 
       carAudio.play().catch(e => console.error("Audio play error", e));
     }
   } catch (e) { console.error("Audio error", e); }
@@ -50,7 +48,7 @@ const playBrakeSqueal = () => {
   try {
     if (carAudio) {
       carAudio.pause();
-      carAudio.currentTime = 0; // reset for next time
+      carAudio.currentTime = 0; 
     }
   } catch (e) { console.error("Audio pause error", e); }
 };
@@ -60,25 +58,23 @@ export default function ExplorePage() {
   const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
   const pathRef = useRef<SVGPathElement>(null);
   const carRef = useRef<HTMLDivElement>(null);
-  
+
   const [coords, setCoords] = useState<{x: number, y: number}[]>([]);
   const [currentStopIndex, setCurrentStopIndex] = useState(-1);
   const [isMoving, setIsMoving] = useState(false);
   const [isBraking, setIsBraking] = useState(false);
   const [speedDisplay, setSpeedDisplay] = useState(0);
-  
+
   const [isAutoTouring, setIsAutoTouring] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(3);
-  
-  // Physics Refs
+
   const distanceRef = useRef(0);
   const velocityRef = useRef(0);
   const isAcceleratingRef = useRef(false);
   const stopDistancesRef = useRef<number[]>([]);
-  const requestRef = useRef<number>();
-  const isBrakingTimeoutRef = useRef<NodeJS.Timeout>();
+  const requestRef = useRef<number | null>(null);
+  const isBrakingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Racing Start Sequence Logic
   useEffect(() => {
     if (countdown === null) return;
     if (countdown === 0) {
@@ -89,12 +85,11 @@ export default function ExplorePage() {
     return () => clearTimeout(t);
   }, [countdown]);
 
-  // Gather coordinates of every bus stop pole
   useEffect(() => {
     const updateCoords = () => {
       if (!containerRef.current) return;
       const containerRect = containerRef.current.getBoundingClientRect();
-      
+
       const newCoords = stopRefs.current
         .filter(Boolean)
         .map(ref => {
@@ -104,10 +99,10 @@ export default function ExplorePage() {
              y: (rect.top - containerRect.top) + rect.height / 2
            };
         });
-      
+
       setCoords(newCoords);
     };
-    
+
     setTimeout(updateCoords, 100);
     window.addEventListener('resize', updateCoords);
     return () => window.removeEventListener('resize', updateCoords);
@@ -122,14 +117,13 @@ export default function ExplorePage() {
     return `${acc} C ${prev.x} ${ctrl1Y}, ${curr.x} ${ctrl2Y}, ${curr.x} ${curr.y}`;
   }, "") : "";
 
-  // Calculate stop distances
   useEffect(() => {
     if (!pathRef.current || coords.length === 0) return;
     const path = pathRef.current;
     const totalLength = path.getTotalLength();
     const distances: number[] = [];
     let currentIdx = 0;
-    
+
     for (let d = 0; d <= totalLength; d += 5) {
       const pt = path.getPointAtLength(d);
       if (currentIdx < coords.length) {
@@ -143,8 +137,7 @@ export default function ExplorePage() {
       distances.push(totalLength);
     }
     stopDistancesRef.current = distances;
-    
-    // Initialize car position
+
     if (currentStopIndex === -1 && distanceRef.current === 0) {
       const startPt = path.getPointAtLength(0);
       if (carRef.current) {
@@ -153,7 +146,6 @@ export default function ExplorePage() {
     }
   }, [coords, roadPath, currentStopIndex]);
 
-  // Controls
   const handleGasDown = () => {
     if (countdown !== null) return;
     isAcceleratingRef.current = true;
@@ -169,7 +161,7 @@ export default function ExplorePage() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code === "Space") {
-        e.preventDefault(); // Prevent page scroll
+        e.preventDefault(); 
         handleGasDown();
       }
     };
@@ -184,12 +176,11 @@ export default function ExplorePage() {
     };
   }, [countdown]);
 
-  // Physics Loop
   const currentStopIndexRef = useRef(currentStopIndex);
   useEffect(() => { currentStopIndexRef.current = currentStopIndex; }, [currentStopIndex]);
   const isAutoTouringRef = useRef(isAutoTouring);
   useEffect(() => { isAutoTouringRef.current = isAutoTouring; }, [isAutoTouring]);
-  
+
   useEffect(() => {
     const updatePhysics = () => {
       if (!pathRef.current || coords.length === 0) {
@@ -198,27 +189,26 @@ export default function ExplorePage() {
       }
       const path = pathRef.current;
       const totalLength = path.getTotalLength();
-      
+
       const maxSpeed = 12;
       const acceleration = 0.4;
       const friction = 0.92;
-      
+
       let accelerating = isAcceleratingRef.current;
-      
+
       if (isAutoTouringRef.current && countdown === null) {
         accelerating = true;
       }
-      
+
       if (accelerating) {
         velocityRef.current = Math.min(velocityRef.current + acceleration, maxSpeed);
       } else {
         velocityRef.current *= friction;
         if (velocityRef.current < 0.1) velocityRef.current = 0;
       }
-      
+
       let newDist = distanceRef.current + velocityRef.current;
-      
-      // Checkpoint Logic
+
       const nextStopIndex = currentStopIndexRef.current + 1;
       if (nextStopIndex < coords.length) {
         const nextStopDist = stopDistancesRef.current[nextStopIndex];
@@ -226,7 +216,7 @@ export default function ExplorePage() {
           newDist = nextStopDist;
           velocityRef.current = 0;
           isAcceleratingRef.current = false; 
-          
+
           if (isAutoTouringRef.current) {
             isAutoTouringRef.current = false;
             setIsAutoTouring(false);
@@ -234,7 +224,7 @@ export default function ExplorePage() {
                setIsAutoTouring(true);
             }, 3000); 
           }
-          
+
           setCurrentStopIndex(nextStopIndex);
           setIsBraking(true);
           playBrakeSqueal();
@@ -242,18 +232,18 @@ export default function ExplorePage() {
           isBrakingTimeoutRef.current = setTimeout(() => setIsBraking(false), 800);
         }
       }
-      
+
       if (newDist > totalLength) newDist = totalLength;
       distanceRef.current = newDist;
-      
+
       if (carAudio) {
         carAudio.volume = Math.min(1, Math.max(0.1, velocityRef.current / maxSpeed));
       }
-      
+
       const speedKmH = Math.round((velocityRef.current / maxSpeed) * 320);
       setSpeedDisplay(speedKmH);
       setIsMoving(velocityRef.current > 0.5);
-      
+
       if (carRef.current) {
         const pt = path.getPointAtLength(newDist);
         let angle = 180;
@@ -262,17 +252,16 @@ export default function ExplorePage() {
           angle = Math.atan2(nextPt.y - pt.y, nextPt.x - pt.x) * (180 / Math.PI) + 90;
         }
         carRef.current.style.transform = `translate(${pt.x - 60}px, ${pt.y - 60}px) rotate(${angle}deg)`;
-        
-        // Auto scroll camera smoothly
+
         if (velocityRef.current > 0.1) {
           const targetScroll = containerRef.current!.offsetTop + pt.y - window.innerHeight / 2;
           window.scrollTo(0, window.scrollY + (targetScroll - window.scrollY) * 0.05);
         }
       }
-      
+
       requestRef.current = requestAnimationFrame(updatePhysics);
     };
-    
+
     requestRef.current = requestAnimationFrame(updatePhysics);
     return () => cancelAnimationFrame(requestRef.current!);
   }, [coords.length, countdown]);
@@ -289,8 +278,7 @@ export default function ExplorePage() {
 
   return (
     <main className="min-h-screen w-full bg-[#030014] relative overflow-hidden py-10">
-      
-      {/* HUD Navigation */}
+
       <div className="fixed top-24 left-6 z-[100]">
         <Link 
           href="/#experience" 
@@ -304,7 +292,7 @@ export default function ExplorePage() {
       </div>
 
       <div className="fixed bottom-10 right-6 z-[100] flex flex-col items-end gap-4">
-        {/* Racing Dashboard */}
+
         <div className="flex items-center gap-4 bg-[#030014]/90 p-3 px-6 rounded-2xl border border-gray-800 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
           <div className="flex flex-col items-center">
             <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Progress</span>
@@ -320,7 +308,7 @@ export default function ExplorePage() {
             </span>
           </div>
         </div>
-        
+
         {currentStopIndex >= coords.length - 1 && coords.length > 0 ? (
           <button 
             onClick={handleRestart}
@@ -345,7 +333,7 @@ export default function ExplorePage() {
             >
               Accelerate
             </button>
-            
+
             <button 
               onClick={() => {
                 if (countdown !== null) return;
@@ -366,15 +354,13 @@ export default function ExplorePage() {
         )}
       </div>
 
-      {/* Main Container with Camera Shake during movement */}
       <motion.div 
         className="max-w-4xl mx-auto px-6 relative mt-32" 
         ref={containerRef}
         animate={isMoving ? { x: [-2, 2, -2, 2, 0], y: [-1, 1, -2, 2, 0] } : {}}
         transition={{ repeat: isMoving ? Infinity : 0, duration: 0.1 }}
       >
-        
-        {/* Dynamic Snake Road SVG */}
+
         {coords.length > 0 && (
           <svg className="absolute top-0 left-0 w-full h-full pointer-events-none z-0" style={{ minHeight: "2000px" }}>
             <path ref={pathRef} d={roadPath} stroke="#1f2937" strokeWidth="60" fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -383,14 +369,13 @@ export default function ExplorePage() {
           </svg>
         )}
 
-        {/* The Formula 1 Car */}
         {coords.length > 0 && (
           <div
             ref={carRef}
             className="absolute z-50 flex items-center justify-center filter drop-shadow-[0_0_15px_rgba(112,66,248,0.8)] top-0 left-0"
             style={{ transformOrigin: 'center' }}
           >
-            {/* Highly Realistic Generated 3D Formula 1 Car */}
+
             <div className="w-[120px] h-[120px] relative pointer-events-none drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]">
               <Image 
                 src="/formula.png-removebg-preview.png" 
@@ -399,8 +384,7 @@ export default function ExplorePage() {
                 className="object-contain"
                 priority
               />
-              
-              {/* Flame exhaust */}
+
               {isMoving && (
                 <motion.div 
                   className="absolute bottom-[-20px] left-1/2 -translate-x-1/2 w-4 h-8 bg-gradient-to-t from-orange-500 via-yellow-400 to-transparent rounded-full blur-[2px]"
@@ -409,7 +393,6 @@ export default function ExplorePage() {
                 />
               )}
 
-              {/* Braking Sparks */}
               {isBraking && (
                 <div className="absolute top-[20px] left-1/2 -translate-x-1/2 flex gap-10 w-[80px] justify-between">
                    <motion.div 
@@ -447,9 +430,9 @@ export default function ExplorePage() {
             return (
               <div 
                 key={index} 
-                className={`w-full flex ${isLeft ? "justify-start" : "justify-end"} relative h-24`} // Fixed height to not break SVG
+                className={`w-full flex ${isLeft ? "justify-start" : "justify-end"} relative h-24`} 
               >
-                {/* The Physical Bus Stop Position (Reference point) */}
+
                 <div 
                   ref={(el) => { stopRefs.current[stopIndex] = el }}
                   className={`absolute top-0 ${isLeft ? "left-1/4" : "right-1/4"} w-10 h-10 -translate-x-1/2 flex items-center justify-center z-10`}
@@ -457,7 +440,6 @@ export default function ExplorePage() {
                   <div className="w-2 h-20 bg-gradient-to-b from-gray-400 to-gray-700 rounded-full shadow-[0_0_10px_rgba(0,0,0,0.8)]" />
                 </div>
 
-                {/* The Expandable Card positioned near the stop */}
                 <motion.div 
                   className={`absolute top-0 ${isLeft ? "left-[30%]" : "right-[30%]"} z-20`}
                   animate={{ 
@@ -470,8 +452,7 @@ export default function ExplorePage() {
                   <div className={`w-full bg-[#030014]/90 backdrop-blur-xl rounded-[20px] overflow-hidden border transition-colors duration-500 shadow-[0_0_20px_rgba(0,0,0,0.5)] ${
                     isActive ? "border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.4)]" : "border-white/10"
                   }`}>
-                    
-                    {/* Header (Always Visible) */}
+
                     <div className="flex items-center gap-4 p-4">
                       <div className="w-12 h-12 rounded-full bg-white/10 p-2 shrink-0 flex items-center justify-center border border-cyan-400/30">
                         <img src={item.icon} alt={item.title} width="30" height="30" className="object-contain" />
@@ -482,7 +463,6 @@ export default function ExplorePage() {
                       </div>
                     </div>
 
-                    {/* Expandable Details */}
                     <AnimatePresence>
                       {isActive && (
                         <motion.div 
@@ -508,7 +488,6 @@ export default function ExplorePage() {
         </div>
       </motion.div>
 
-      {/* Starting Light Countdown Sequence */}
       <AnimatePresence>
         {countdown !== null && (
           <motion.div 
@@ -525,7 +504,7 @@ export default function ExplorePage() {
                 </div>
               ))}
             </div>
-            
+
             <motion.h1 
               key={countdown}
               initial={{ scale: 0.5, opacity: 0 }}
