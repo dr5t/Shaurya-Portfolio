@@ -166,6 +166,7 @@ export default function ExplorePage() {
   const requestRef = useRef<number | null>(null);
   const isBrakingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isBrakingPedalRef = useRef(false);
+  const autoTouringResumeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (countdown === null) return;
@@ -247,6 +248,11 @@ export default function ExplorePage() {
   const handleGasDown = () => {
     if (countdown !== null) return;
     if (!isEngineOnRef.current) return;
+    if (isAutoTouringRef.current) setIsAutoTouring(false);
+    if (autoTouringResumeTimeoutRef.current) {
+      clearTimeout(autoTouringResumeTimeoutRef.current);
+      autoTouringResumeTimeoutRef.current = null;
+    }
     isAcceleratingRef.current = true;
     initCarAudio();
     if (carAudio && carAudio.paused) {
@@ -255,11 +261,16 @@ export default function ExplorePage() {
   };
   const handleGasUp = () => {
     isAcceleratingRef.current = false;
-    if (!isBrakingPedalRef.current) playBrakeSqueal();
+    if (!isBrakingPedalRef.current && !isAutoTouringRef.current) playBrakeSqueal();
   };
 
   const handleBrakeDown = () => {
     if (countdown !== null) return;
+    if (isAutoTouringRef.current) setIsAutoTouring(false);
+    if (autoTouringResumeTimeoutRef.current) {
+      clearTimeout(autoTouringResumeTimeoutRef.current);
+      autoTouringResumeTimeoutRef.current = null;
+    }
     isBrakingPedalRef.current = true;
     playBrakeSqueal();
   };
@@ -356,7 +367,7 @@ export default function ExplorePage() {
             isAcceleratingRef.current = false; 
             isAutoTouringRef.current = false;
             setIsAutoTouring(false);
-            setTimeout(() => {
+            autoTouringResumeTimeoutRef.current = setTimeout(() => {
                setIsAutoTouring(true);
                playEngineRev();
             }, 6000); 
