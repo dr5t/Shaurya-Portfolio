@@ -596,7 +596,7 @@ export default function ExplorePage() {
           </div>
         )}
 
-        <div className="flex flex-col gap-24 pt-10 pb-96 relative z-10">
+        <div className="flex flex-col gap-24 pt-10 pb-20 relative z-10">
           {TIMELINE_DATA.map((item, index) => {
             if (item.isHeader) {
               return (
@@ -678,7 +678,7 @@ export default function ExplorePage() {
       </motion.div>
 
       
-      <div className="max-w-5xl mx-auto px-6 py-32 relative z-[100] mt-32 border-t border-white/10">
+      <div className="max-w-5xl mx-auto px-6 py-20 relative z-[100] border-t border-white/10">
         <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 mb-10 text-center uppercase tracking-widest">
           Professional Skills
         </h2>
