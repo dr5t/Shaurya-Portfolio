@@ -120,10 +120,12 @@ Useful resources and dependencies that are used in Portfolio.
 - [@heroicons/react](https://www.npmjs.com/package/@heroicons/react): ^2.2.0
 - [@react-three/drei](https://www.npmjs.com/package/@react-three/drei): ^10.7.7
 - [@react-three/fiber](https://www.npmjs.com/package/@react-three/fiber): ^9.6.1
+- [@types/canvas-confetti](https://www.npmjs.com/package/@types/canvas-confetti): ^1.9.0
 - [@types/node](https://www.npmjs.com/package/@types/node): ^25
 - [@types/react](https://www.npmjs.com/package/@types/react): 19.2.14
 - [@types/react-dom](https://www.npmjs.com/package/@types/react-dom): 19.2.3
 - [autoprefixer](https://www.npmjs.com/package/autoprefixer): ^10.5.0
+- [canvas-confetti](https://www.npmjs.com/package/canvas-confetti): ^1.9.4
 - [clsx](https://www.npmjs.com/package/clsx): ^2.1.1
 - [eslint](https://www.npmjs.com/package/eslint): ^9.14.0
 - [eslint-config-next](https://www.npmjs.com/package/eslint-config-next): 16.2.4
