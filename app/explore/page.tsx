@@ -237,13 +237,13 @@ export default function ExplorePage() {
     }
     stopDistancesRef.current = distances;
 
-    if (currentStopIndex === -1 && distanceRef.current === 0) {
+    if (currentStopIndexRef.current === -1 && distanceRef.current === 0) {
       const startPt = path.getPointAtLength(0);
       if (carRef.current) {
         carRef.current.style.transform = `translate(${startPt.x - 60}px, ${startPt.y - 60}px) rotate(180deg)`;
       }
     }
-  }, [coords, roadPath, currentStopIndex]);
+  }, [coords, roadPath]);
 
   const handleGasDown = () => {
     if (countdown !== null) return;
