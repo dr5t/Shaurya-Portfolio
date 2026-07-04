@@ -561,6 +561,28 @@ export default function ExplorePage() {
         </div>
       </motion.div>
 
+      {/* Suggested Skills Section */}
+      <div className="max-w-5xl mx-auto px-6 py-32 relative z-[100] mt-32 border-t border-white/10">
+        <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 mb-10 text-center uppercase tracking-widest">
+          Professional Skills
+        </h2>
+        <div className="flex flex-wrap justify-center gap-4">
+          {[
+            "Community Leadership", "Technical Mentorship", "Public Speaking",
+            "Event Management", "Cloud Computing (AWS)", "Full Stack Development",
+            "Software Development", "Web Development", "Technical Documentation",
+            "Team Collaboration", "Project Management", "Problem Solving"
+          ].map((skill, index) => (
+            <div 
+              key={index}
+              className="px-6 py-3 rounded-full bg-[#030014]/80 border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-400/10 transition-all hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] shadow-[0_4px_20px_rgba(0,0,0,0.5)] backdrop-blur-md cursor-default"
+            >
+              <span className="text-gray-300 font-medium text-sm tracking-wide">{skill}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <AnimatePresence>
         {countdown !== null && (
           <motion.div 
