@@ -117,6 +117,10 @@ export default function ExplorePage() {
   const gearRef = useRef(gear);
   useEffect(() => { gearRef.current = gear; }, [gear]);
 
+  const [isEngineOn, setIsEngineOn] = useState(false);
+  const isEngineOnRef = useRef(false);
+  useEffect(() => { isEngineOnRef.current = isEngineOn; }, [isEngineOn]);
+
   const [isAutoTouring, setIsAutoTouring] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(3);
 
@@ -207,6 +211,7 @@ export default function ExplorePage() {
 
   const handleGasDown = () => {
     if (countdown !== null) return;
+    if (!isEngineOnRef.current) return;
     isAcceleratingRef.current = true;
     initCarAudio();
     if (carAudio && carAudio.paused) {
@@ -277,18 +282,19 @@ export default function ExplorePage() {
       
       const currentGear = gearRef.current;
       const isBrakingPedal = isBrakingPedalRef.current;
+      const engineOn = isEngineOnRef.current;
 
       if (isBrakingPedal) {
         velocityRef.current *= 0.8; 
         if (Math.abs(velocityRef.current) < 0.5) velocityRef.current = 0;
-      } else if (accelerating) {
+      } else if (accelerating && engineOn) {
         if (currentGear === "N") {
           velocityRef.current *= friction;
           if (Math.abs(velocityRef.current) < 0.1) velocityRef.current = 0;
-        } else if (currentGear === "D" || (isAutoTouringRef.current && countdown === null)) {
-          velocityRef.current = Math.min(velocityRef.current + acceleration, maxSpeed);
         } else if (currentGear === "R") {
           velocityRef.current = Math.max(velocityRef.current - acceleration, -maxSpeed);
+        } else if (currentGear === "D" || (isAutoTouringRef.current && countdown === null)) {
+          velocityRef.current = Math.min(velocityRef.current + acceleration, maxSpeed);
         }
       } else {
         velocityRef.current *= friction;
@@ -432,6 +438,29 @@ export default function ExplorePage() {
           </svg>
           Back
         </Link>
+      </div>
+
+      <div className="fixed bottom-10 left-6 z-[100] flex flex-col items-start gap-4">
+        <button
+          onClick={() => {
+            const nextState = !isEngineOn;
+            setIsEngineOn(nextState);
+            if (nextState) {
+               playEngineRev();
+            } else {
+               playBrakeSqueal();
+               setIsAutoTouring(false); 
+            }
+          }}
+          className={`w-24 h-24 rounded-full font-black text-xl flex flex-col items-center justify-center transition-all border-4 shadow-[0_0_20px_rgba(0,0,0,0.5)] ${
+             isEngineOn 
+               ? "bg-red-600 text-white border-red-900 hover:bg-red-500 shadow-[0_0_30px_rgba(220,38,38,0.8)]"
+               : "bg-emerald-600 text-white border-emerald-900 hover:bg-emerald-500 shadow-[0_0_30px_rgba(16,185,129,0.8)]"
+          }`}
+        >
+          <span className="uppercase tracking-widest">{isEngineOn ? "STOP" : "START"}</span>
+          <span className="text-[10px] text-white/70 uppercase">ENGINE</span>
+        </button>
       </div>
 
       <div className="fixed bottom-10 right-6 z-[100] flex flex-col items-end gap-4">
