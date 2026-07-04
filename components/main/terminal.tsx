@@ -24,12 +24,24 @@ export const Terminal = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const [hasInteracted, setHasInteracted] = useState(false);
+
   // Scroll to bottom of terminal ONLY when a new command is entered
   useEffect(() => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = scrollContainerRef.current.scrollHeight;
     }
   }, [history]);
+
+  // Safely auto-focus input only AFTER the user has interacted, without scrolling the page
+  useEffect(() => {
+    if (hasInteracted && !isTyping) {
+      // Small timeout ensures the input is mounted before focusing
+      setTimeout(() => {
+        inputRef.current?.focus({ preventScroll: true });
+      }, 50);
+    }
+  }, [isTyping, hasInteracted]);
 
   const getResponse = (cmd: string): string => {
     switch (cmd) {
@@ -50,6 +62,7 @@ export const Terminal = () => {
 
   const handleCommand = (e: React.FormEvent) => {
     e.preventDefault();
+    setHasInteracted(true);
     const cmd = input.trim().toLowerCase();
     if (!cmd || isTyping) return;
 
@@ -102,7 +115,10 @@ export const Terminal = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
         className="w-full max-w-[800px] px-4 md:px-0"
-        onClick={() => inputRef.current?.focus()}
+        onClick={() => {
+          setHasInteracted(true);
+          inputRef.current?.focus({ preventScroll: true });
+        }}
       >
         {/* Steady, professional glassmorphic container without moving borders */}
         <div className="bg-[#0f0b29]/80 backdrop-blur-xl w-full h-[450px] flex flex-col rounded-xl border border-[#7042f850] shadow-[0_0_40px_rgba(112,66,248,0.15)] overflow-hidden">
