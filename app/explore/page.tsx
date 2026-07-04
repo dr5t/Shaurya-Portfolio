@@ -113,6 +113,7 @@ export default function ExplorePage() {
   const [isBraking, setIsBraking] = useState(false);
   const [speedDisplay, setSpeedDisplay] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [activeStopIndex, setActiveStopIndex] = useState(-1);
   const [gear, setGear] = useState<"R" | "N" | "D">("N");
   const gearRef = useRef(gear);
   useEffect(() => { gearRef.current = gear; }, [gear]);
@@ -259,6 +260,8 @@ export default function ExplorePage() {
   useEffect(() => { currentStopIndexRef.current = currentStopIndex; }, [currentStopIndex]);
   const isAutoTouringRef = useRef(isAutoTouring);
   useEffect(() => { isAutoTouringRef.current = isAutoTouring; }, [isAutoTouring]);
+  const activeStopIndexRef = useRef(activeStopIndex);
+  useEffect(() => { activeStopIndexRef.current = activeStopIndex; }, [activeStopIndex]);
 
   useEffect(() => {
     let prevAngle = 180;
@@ -371,7 +374,21 @@ export default function ExplorePage() {
 
       const speedKmH = Math.round((Math.abs(velocityRef.current) / maxSpeed) * 320);
       setSpeedDisplay(speedKmH);
-      setIsMoving(Math.abs(velocityRef.current) > 0.5);
+      const moving = Math.abs(velocityRef.current) > 0.5;
+      setIsMoving(moving);
+
+      let closestStop = -1;
+      if (!moving) {
+        for (let i = 0; i < stopDistancesRef.current.length; i++) {
+          if (Math.abs(newDist - stopDistancesRef.current[i]) < 100) {
+            closestStop = i;
+            break;
+          }
+        }
+      }
+      if (closestStop !== activeStopIndexRef.current) {
+        setActiveStopIndex(closestStop);
+      }
 
       if (carRef.current) {
         const pt = path.getPointAtLength(newDist);
@@ -639,7 +656,7 @@ export default function ExplorePage() {
 
             const stopIndex = getStopIndex(index);
             const isLeft = stopIndex % 2 === 0;
-            const isActive = currentStopIndex === stopIndex && !isMoving;
+            const isActive = activeStopIndex === stopIndex && !isMoving;
             const isHovered = hoveredIndex === stopIndex;
             const showTitle = isActive || isHovered;
 
