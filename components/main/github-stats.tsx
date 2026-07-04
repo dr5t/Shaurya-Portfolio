@@ -14,41 +14,38 @@ export const GithubStats = () => {
       </h1>
 
       <div className="w-full max-w-[1000px] mt-10 px-10 flex flex-col xl:flex-row gap-10 items-center justify-center">
-        {/* GitHub Stats Card */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="moving-border-container rounded-[20px] overflow-hidden w-full xl:w-1/2"
+          className="flex flex-col gap-10 justify-center items-center w-full max-w-[1000px]"
         >
-          <div className="moving-border-gradient opacity-50" />
-          <div className="moving-border-content bg-[#030014]/90 backdrop-blur-xl p-4 md:p-8 flex justify-center items-center h-full rounded-[20px]">
-            {/* Using standard img tag because it's a dynamic SVG that changes frequently */}
-            <img 
-              src="https://github-readme-stats.vercel.app/api?username=dr5t&show_icons=true&theme=radical&bg_color=030014&hide_border=true&title_color=b49bff&text_color=e2e8f0&icon_color=00c2ff" 
-              alt="GitHub Stats" 
-              className="w-full object-contain filter drop-shadow-[0_0_15px_rgba(112,66,248,0.3)]"
-            />
+          
+          {/* GitHub Activity Graph */}
+          <div className="w-full flex flex-col items-center">
+            <div className="bg-[#0f0b29]/50 border border-[#7042f830] rounded-xl p-4 hover:border-[#7042f880] transition-all w-full shadow-[0_0_15px_rgba(112,66,248,0.1)]">
+              <h3 className="text-gray-300 font-semibold mb-4 text-center">Contribution Graph</h3>
+              <img 
+                src="https://github-readme-activity-graph.vercel.app/graph?username=dr5t&bg_color=030014&color=00c2ff&line=b49bff&point=ffffff&area=true&hide_border=true" 
+                alt="GitHub Activity Graph" 
+                className="w-full object-contain"
+              />
+            </div>
           </div>
-        </motion.div>
 
-        {/* GitHub Top Languages Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="moving-border-container rounded-[20px] overflow-hidden w-full xl:w-1/2"
-        >
-          <div className="moving-border-gradient opacity-50" />
-          <div className="moving-border-content bg-[#030014]/90 backdrop-blur-xl p-4 md:p-8 flex justify-center items-center h-full rounded-[20px]">
-            <img 
-              src="https://github-readme-stats.vercel.app/api/top-langs/?username=dr5t&layout=compact&theme=radical&bg_color=030014&hide_border=true&title_color=b49bff&text_color=e2e8f0" 
-              alt="Top Languages" 
-              className="w-full object-contain filter drop-shadow-[0_0_15px_rgba(0,194,255,0.3)]"
-            />
+          {/* GitHub Streak Stats */}
+          <div className="w-full md:w-2/3 flex flex-col items-center">
+            <div className="bg-[#0f0b29]/50 border border-[#7042f830] rounded-xl p-4 hover:border-[#7042f880] transition-all w-full shadow-[0_0_15px_rgba(112,66,248,0.1)]">
+              <h3 className="text-gray-300 font-semibold mb-4 text-center">Contribution Streak</h3>
+              <img 
+                src="https://streak-stats.demolab.com/?user=dr5t&theme=radical&background=030014&border=00000000" 
+                alt="GitHub Streak" 
+                className="w-full object-contain"
+              />
+            </div>
           </div>
+
         </motion.div>
       </div>
     </section>
