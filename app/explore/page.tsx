@@ -79,6 +79,23 @@ export default function ExplorePage() {
   const [isMoving, setIsMoving] = useState(false);
   const [carPos, setCarPos] = useState({ x: 0, y: 0, rotation: 180 });
 
+  const [isAutoTouring, setIsAutoTouring] = useState(false);
+
+  // Auto Tour Logic
+  useEffect(() => {
+    let timeout: NodeJS.Timeout;
+    if (isAutoTouring && !isMoving) {
+      if (currentStopIndex >= coords.length - 1) {
+        setIsAutoTouring(false);
+      } else {
+        timeout = setTimeout(() => {
+          handleNextStop();
+        }, 5000);
+      }
+    }
+    return () => clearTimeout(timeout);
+  }, [isAutoTouring, isMoving, currentStopIndex, coords.length]);
+
   // Gather coordinates of every bus stop pole
   useEffect(() => {
     const updateCoords = () => {
@@ -176,17 +193,38 @@ export default function ExplorePage() {
         <p className="text-cyan-400 font-bold bg-[#030014]/80 px-4 py-2 rounded-full border border-cyan-400/30 backdrop-blur-md">
           Stop {Math.max(0, currentStopIndex + 1)} of {STOPS.length}
         </p>
-        <button 
-          onClick={handleNextStop}
-          disabled={isMoving || currentStopIndex >= coords.length - 1}
-          className={`px-8 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-3 backdrop-blur-md ${
-            isMoving || currentStopIndex >= coords.length - 1 
-            ? "bg-gray-800 text-gray-500 border border-gray-600 cursor-not-allowed" 
-            : "bg-gradient-to-r from-cyan-500 to-purple-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.8)] border border-white/20 cursor-pointer"
-          }`}
-        >
-          {isMoving ? "Driving..." : currentStopIndex >= coords.length - 1 ? "End of Journey" : "Next Stop 🏁"}
-        </button>
+        <div className="flex gap-4">
+          <button 
+            onClick={handleNextStop}
+            disabled={isMoving || currentStopIndex >= coords.length - 1 || isAutoTouring}
+            className={`px-6 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-2 backdrop-blur-md ${
+              isMoving || currentStopIndex >= coords.length - 1 || isAutoTouring
+              ? "bg-gray-800 text-gray-500 border border-gray-600 cursor-not-allowed" 
+              : "bg-gradient-to-r from-cyan-500 to-purple-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.8)] border border-white/20 cursor-pointer"
+            }`}
+          >
+            {currentStopIndex >= coords.length - 1 ? "End" : "Next Stop 🏁"}
+          </button>
+          
+          <button 
+            onClick={() => {
+              setIsAutoTouring(!isAutoTouring);
+              if (!isAutoTouring && !isMoving && currentStopIndex < coords.length - 1) {
+                handleNextStop();
+              }
+            }}
+            disabled={currentStopIndex >= coords.length - 1}
+            className={`px-6 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-2 backdrop-blur-md ${
+              currentStopIndex >= coords.length - 1
+              ? "bg-gray-800 text-gray-500 border border-gray-600 cursor-not-allowed" 
+              : isAutoTouring
+                ? "bg-gradient-to-r from-red-500 to-pink-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(239,68,68,0.8)] border border-white/20 cursor-pointer animate-pulse"
+                : "bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(16,185,129,0.8)] border border-white/20 cursor-pointer"
+            }`}
+          >
+            {isAutoTouring ? "Stop Auto 🛑" : "Auto Tour 🚀"}
+          </button>
+        </div>
       </div>
 
       {/* Main Container */}
@@ -207,7 +245,7 @@ export default function ExplorePage() {
             className="absolute z-50 flex items-center justify-center filter drop-shadow-[0_0_15px_rgba(112,66,248,0.8)]"
             initial={false}
             animate={{
-              x: carPos.x - 60, // Center the 120px width container
+              x: carPos.x - 73, // Shifted slightly left to perfectly straddle the crack
               y: carPos.y - 60, // Center the 120px height container
               rotate: carPos.rotation
             }}
@@ -219,7 +257,7 @@ export default function ExplorePage() {
             style={{ originX: 0.5, originY: 0.5 }}
           >
             {/* Highly Realistic Generated 3D Formula 1 Car */}
-            <div className="w-[120px] h-[120px] relative pointer-events-none drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]" style={{ mixBlendMode: 'screen' }}>
+            <div className="w-[120px] h-[120px] relative pointer-events-none drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]">
               <Image 
                 src="/formula.png-removebg-preview.png" 
                 alt="Formula 1 Car" 
