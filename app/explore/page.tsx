@@ -265,7 +265,7 @@ export default function ExplorePage() {
           </motion.div>
         )}
 
-        <div className="flex flex-col gap-24 py-10 relative z-10">
+        <div className="flex flex-col gap-24 pt-10 pb-96 relative z-10">
           {TIMELINE_DATA.map((item, index) => {
             if (item.isHeader) {
               return (
