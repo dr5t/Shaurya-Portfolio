@@ -426,7 +426,7 @@ export const AMBASSADOR_ROLES = [
   {
     title: "Google Gemini Campus Ambassador",
     company: "Google",
-    icon: "https://img.icons8.com/color/256/google-logo.png",
+    icon: "/google.png",
     description: "Represented the Google Gemini program within the university by promoting AI technologies, encouraging student participation in AI initiatives, organizing awareness activities, and helping peers explore Google's latest AI tools and resources.",
   },
   {
@@ -444,7 +444,7 @@ export const AMBASSADOR_ROLES = [
   {
     title: "BGMI Campus Ambassador",
     company: "BGMI",
-    icon: "/bgmi.png",
+    icon: "/bgmi.jpg",
     description: "Represented the BGMI community by promoting esports activities, organizing gaming-related engagement, encouraging participation in tournaments, and connecting students with official BGMI campaigns.",
   },
   {
@@ -462,25 +462,25 @@ export const AMBASSADOR_ROLES = [
   {
     title: "AWS Builder Group Lead",
     company: "AWS",
-    icon: "https://img.icons8.com/color/256/amazon-web-services.png",
+    icon: "/aws builder.png",
     description: "Led AWS-focused community initiatives by organizing cloud computing sessions, guiding students in learning AWS services, promoting hands-on cloud projects, and fostering an active cloud developer community.",
   },
   {
     title: "Google Developer Student Club (GDSC) Member",
     company: "GDSC",
-    icon: "/google_club.svg",
+    icon: "/google devs.jpeg",
     description: "Actively participated in developer-focused events, technical workshops, hackathons, and collaborative projects while expanding knowledge of Google technologies and software development practices.",
   },
   {
     title: "Google School Club Member",
     company: "Google",
-    icon: "/google_club.svg",
+    icon: "/google club.jpeg",
     description: "Participated in educational initiatives and technology-focused activities organized through Google's student community, promoting innovation, collaboration, and continuous learning.",
   },
   {
     title: "E-Cell IIT Bombay Campus Ambassador",
     company: "IIT Bombay",
-    icon: "/ecell.png",
+    icon: "/ecell.jpeg",
     description: "Represented IIT Bombay's Entrepreneurship Cell by promoting entrepreneurship programs, startup events, innovation challenges, and encouraging students to participate in entrepreneurial initiatives.",
   },
   {
@@ -495,7 +495,7 @@ export const INTERNSHIPS = [
   {
     title: "AWS Cloud Computing Intern",
     company: "AWS",
-    icon: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg",
+    icon: "/aws cloud.jpeg",
     description: "Worked on cloud computing concepts including AWS services, cloud infrastructure, deployment models, networking, storage solutions, and security fundamentals while gaining practical experience with cloud technologies.",
   },
   {
@@ -507,7 +507,7 @@ export const INTERNSHIPS = [
   {
     title: "Full Stack Development Intern",
     company: "CodeAlpha",
-    icon: "/codealpha.svg",
+    icon: "/code alpha.jpeg",
     description: "Built and maintained web applications using modern web technologies. Worked on frontend interfaces, backend logic, database management, REST APIs, and version control while delivering practical software development solutions.",
   },
 ] as const;
