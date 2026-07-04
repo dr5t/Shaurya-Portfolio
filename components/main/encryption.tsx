@@ -27,7 +27,7 @@ export const Encryption = () => {
   };
 
   return (
-    <div className="flex flex-row relative items-center justify-center min-h-screen w-full h-full z-[30]">
+    <div className="flex flex-row relative items-center justify-center h-[450px] w-full z-[30]">
       {/* Confirmation Modal */}
       <AnimatePresence>
         {showConfirm && (
