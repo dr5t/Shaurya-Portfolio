@@ -189,29 +189,42 @@ export default function ExplorePage() {
       </div>
 
       <div className="fixed bottom-10 right-6 z-[100] flex flex-col items-end gap-4">
-        <p className="text-cyan-400 font-bold bg-[#030014]/80 px-4 py-2 rounded-full border border-cyan-400/30 backdrop-blur-md">
-          Stop {Math.max(0, currentStopIndex + 1)} of {STOPS.length}
-        </p>
+        {/* Racing Dashboard */}
+        <div className="flex items-center gap-4 bg-[#030014]/90 p-3 px-6 rounded-2xl border border-gray-800 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+          <div className="flex flex-col items-center">
+            <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Progress</span>
+            <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">
+              {Math.max(0, currentStopIndex + 1)}<span className="text-lg text-gray-600">/{STOPS.length}</span>
+            </span>
+          </div>
+          <div className="h-12 w-[1px] bg-gray-800 mx-2" />
+          <div className="flex flex-col items-center w-[80px]">
+            <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Speed</span>
+            <span className={`text-3xl font-black ${isMoving ? "text-red-500 animate-pulse" : "text-gray-600"}`}>
+              {isMoving ? "280" : "0"}<span className="text-sm text-gray-700 ml-1">km/h</span>
+            </span>
+          </div>
+        </div>
         
         {currentStopIndex >= coords.length - 1 && coords.length > 0 ? (
           <button 
             onClick={handleRestart}
-            className="px-8 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all flex items-center gap-2 backdrop-blur-md bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(16,185,129,0.8)] border border-white/20 cursor-pointer"
+            className="px-8 py-4 rounded-xl font-black text-xl italic tracking-wider uppercase transition-all flex items-center gap-2 bg-emerald-600 text-white hover:bg-emerald-500 border-b-4 border-emerald-900 active:border-b-0 active:translate-y-1 hover:shadow-[0_0_40px_rgba(16,185,129,0.6)] cursor-pointer"
           >
-            Restart Tour
+            Restart Race
           </button>
         ) : (
           <div className="flex gap-4">
             <button 
               onClick={handleNextStop}
               disabled={isMoving || isAutoTouring}
-              className={`px-6 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-2 backdrop-blur-md ${
+              className={`relative overflow-hidden px-10 py-4 rounded-xl font-black text-2xl italic tracking-wider uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
                 isMoving || isAutoTouring
-                ? "bg-gray-800 text-gray-500 border border-gray-600 cursor-not-allowed" 
-                : "bg-gradient-to-r from-cyan-500 to-purple-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.8)] border border-white/20 cursor-pointer"
+                ? "bg-gray-900 text-gray-700 border-b-4 border-gray-950 cursor-not-allowed translate-y-1" 
+                : "bg-red-600 text-white hover:bg-red-500 border-b-4 border-red-900 active:border-b-0 active:translate-y-1 hover:shadow-[0_0_40px_rgba(220,38,38,0.6)] cursor-pointer"
               }`}
             >
-              Next Stop
+              Accelerate
             </button>
             
             <button 
@@ -221,20 +234,25 @@ export default function ExplorePage() {
                   handleNextStop();
                 }
               }}
-              className={`px-6 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-2 backdrop-blur-md ${
+              className={`relative overflow-hidden w-[160px] py-4 rounded-xl font-bold text-sm tracking-widest uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
                 isAutoTouring
-                  ? "bg-gradient-to-r from-red-500 to-pink-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(239,68,68,0.8)] border border-white/20 cursor-pointer animate-pulse"
-                  : "bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(16,185,129,0.8)] border border-white/20 cursor-pointer"
+                  ? "bg-purple-600 text-white border-b-4 border-purple-900 shadow-[0_0_40px_rgba(147,51,234,0.8)] animate-pulse"
+                  : "bg-gray-800 text-gray-400 border-b-4 border-gray-950 hover:bg-gray-700 cursor-pointer active:border-b-0 active:translate-y-1"
               }`}
             >
-              {isAutoTouring ? "Stop Auto" : "Auto Tour"}
+              {isAutoTouring ? "Autopilot ON" : "Autopilot"}
             </button>
           </div>
         )}
       </div>
 
-      {/* Main Container */}
-      <div className="max-w-4xl mx-auto px-6 relative mt-32" ref={containerRef}>
+      {/* Main Container with Camera Shake during movement */}
+      <motion.div 
+        className="max-w-4xl mx-auto px-6 relative mt-32" 
+        ref={containerRef}
+        animate={isMoving ? { x: [-2, 2, -2, 2, 0], y: [-1, 1, -2, 2, 0] } : {}}
+        transition={{ repeat: isMoving ? Infinity : 0, duration: 0.1 }}
+      >
         
         {/* Dynamic Snake Road SVG */}
         {coords.length > 0 && (
@@ -366,7 +384,7 @@ export default function ExplorePage() {
             );
           })}
         </div>
-      </div>
+      </motion.div>
     </main>
   );
 }
