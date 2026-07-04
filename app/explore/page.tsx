@@ -469,14 +469,31 @@ export default function ExplorePage() {
                setIsAutoTouring(false); 
             }
           }}
-          className={`w-24 h-24 rounded-full font-black text-xl flex flex-col items-center justify-center transition-all border-4 shadow-[0_0_20px_rgba(0,0,0,0.5)] ${
-             isEngineOn 
-               ? "bg-red-600 text-white border-red-900 hover:bg-red-500 shadow-[0_0_30px_rgba(220,38,38,0.8)]"
-               : "bg-emerald-600 text-white border-emerald-900 hover:bg-emerald-500 shadow-[0_0_30px_rgba(16,185,129,0.8)]"
-          }`}
+          className={`relative w-24 h-24 rounded-full flex flex-col items-center justify-center transition-all duration-300 border-2 border-[#111] bg-gradient-to-b from-[#2a2a2a] to-[#0a0a0a] active:scale-95 group`}
+          style={{
+            boxShadow: isEngineOn 
+              ? '0 0 50px 15px rgba(239, 68, 68, 0.5), inset 0 0 20px rgba(0,0,0,1)'
+              : '0 0 30px 5px rgba(16, 185, 129, 0.3), inset 0 0 20px rgba(0,0,0,1)'
+          }}
         >
-          <span className="uppercase tracking-widest">{isEngineOn ? "STOP" : "START"}</span>
-          <span className="text-[10px] text-white/70 uppercase">ENGINE</span>
+          <div className="relative z-10 flex flex-col items-center gap-1">
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              fill="none" 
+              viewBox="0 0 24 24" 
+              strokeWidth={3} 
+              stroke={isEngineOn ? "#ef4444" : "#10b981"} 
+              className={`w-10 h-10 transition-colors duration-300`}
+              style={{
+                filter: isEngineOn 
+                  ? 'drop-shadow(0 0 8px rgba(239,68,68,1))' 
+                  : 'drop-shadow(0 0 8px rgba(16,185,129,0.8))'
+              }}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9" />
+            </svg>
+          </div>
+          <div className="absolute inset-1 rounded-full border border-white/5 pointer-events-none" />
         </button>
       </div>
 
