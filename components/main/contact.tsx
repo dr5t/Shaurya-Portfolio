@@ -90,9 +90,9 @@ export const Contact = () => {
             >
               <div className="moving-border-container rounded-[20px] overflow-hidden w-full">
                 <div className="moving-border-gradient opacity-50" />
-                <div className="moving-border-content bg-[#030014]/95 backdrop-blur-xl p-8 rounded-[20px] w-full shadow-[0_0_30px_rgba(112,66,248,0.15)] max-h-[85vh] overflow-y-auto scrollbar-hidden">
+                <div className="moving-border-content !flex-col !items-stretch !justify-start bg-[#030014]/95 backdrop-blur-xl p-8 rounded-[20px] w-full shadow-[0_0_30px_rgba(112,66,248,0.15)] max-h-[85vh] overflow-y-auto scrollbar-hidden">
                   
-                  <div className="flex justify-between items-center mb-6">
+                  <div className="flex justify-between items-center mb-6 w-full">
                     <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
                       Send a Message
                     </h2>
@@ -107,7 +107,7 @@ export const Contact = () => {
                   </div>
 
                   {status === "success" ? (
-                    <div className="flex flex-col items-center justify-center h-[350px] gap-4">
+                    <div className="flex flex-col items-center justify-center h-[350px] gap-4 w-full">
                       <div className="w-20 h-20 rounded-full bg-green-500/20 flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(34,197,94,0.3)]">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-10 h-10 text-green-400">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -119,14 +119,14 @@ export const Contact = () => {
                       </p>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                    <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full">
                       <div className="flex flex-col gap-2">
                         <label htmlFor="name" className="text-sm font-medium text-gray-300">Name</label>
                         <input
                           type="text"
                           id="name"
                           required
-                          placeholder="John Doe"
+                          placeholder="Rahul Kumar"
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                         />
                       </div>
@@ -137,7 +137,7 @@ export const Contact = () => {
                           type="email"
                           id="email"
                           required
-                          placeholder="john@example.com"
+                          placeholder="rahul@example.com"
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                         />
                       </div>
@@ -148,7 +148,7 @@ export const Contact = () => {
                           type="tel"
                           id="whatsapp"
                           required
-                          placeholder="+1 234 567 8900"
+                          placeholder="+91 98765 43210"
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                         />
                       </div>
