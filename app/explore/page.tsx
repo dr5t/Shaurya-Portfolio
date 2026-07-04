@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect, useLayoutEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 import Image from "next/image";
 import Link from "next/link";
 import confetti from "canvas-confetti";
@@ -167,6 +168,8 @@ export default function ExplorePage() {
   const isBrakingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isBrakingPedalRef = useRef(false);
   const autoTouringResumeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const { ref: skillsRef, inView: skillsInView } = useInView({ threshold: 0.1 });
 
   useEffect(() => {
     if (countdown === null) return;
@@ -498,21 +501,30 @@ export default function ExplorePage() {
   return (
     <main className="min-h-screen w-full bg-[#030014] relative overflow-hidden py-10">
 
-      <div className="fixed top-24 left-6 z-[100]">
-        <Link 
-          href="/#experience" 
-          className="inline-flex items-center gap-2 text-white hover:text-cyan-400 transition-colors py-3 px-6 rounded-full bg-[#030014]/80 hover:bg-white/10 border border-cyan-400/30 shadow-[0_0_20px_rgba(6,182,212,0.2)] backdrop-blur-md font-bold"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
-          </svg>
-          Back
-        </Link>
-      </div>
+      <AnimatePresence>
+        {!skillsInView && (
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            exit={{ opacity: 0 }}
+            className="fixed top-24 left-6 z-[100]"
+          >
+            <Link 
+              href="/#experience" 
+              className="inline-flex items-center gap-2 text-white hover:text-cyan-400 transition-colors py-3 px-6 rounded-full bg-[#030014]/80 hover:bg-white/10 border border-cyan-400/30 shadow-[0_0_20px_rgba(6,182,212,0.2)] backdrop-blur-md font-bold"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+              </svg>
+              Back
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      <div className="fixed top-24 right-6 z-[100]">
-        <AnimatePresence>
-          {(currentStopIndex >= coords.length - 1 && coords.length > 0) && (
+      <AnimatePresence>
+        {!skillsInView && currentStopIndex >= coords.length - 1 && coords.length > 0 && (
+          <motion.div className="fixed top-24 right-6 z-[100]">
             <motion.button 
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -533,12 +545,19 @@ export default function ExplorePage() {
                 RESTART
               </span>
             </motion.button>
-          )}
-        </AnimatePresence>
-      </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      <div className="fixed bottom-10 left-6 z-[100] flex flex-col items-start gap-4">
-        <button
+      <AnimatePresence>
+        {!skillsInView && (
+          <motion.div 
+            initial={{ opacity: 0, y: 50 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            exit={{ opacity: 0, y: 50 }}
+            className="fixed bottom-10 left-6 z-[100] flex flex-col items-start gap-4"
+          >
+            <button
           onClick={() => {
             const nextState = !isEngineOn;
             setIsEngineOn(nextState);
@@ -576,10 +595,19 @@ export default function ExplorePage() {
           <div className="absolute inset-1 rounded-full border border-white/5 pointer-events-none" />
         </button>
       </div>
+        )}
+      </AnimatePresence>
 
-      <div className="fixed bottom-10 right-6 z-[100] flex flex-col items-end gap-4">
+      <AnimatePresence>
+        {!skillsInView && (
+          <motion.div 
+            initial={{ opacity: 0, y: 50 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            exit={{ opacity: 0, y: 50 }}
+            className="fixed bottom-10 right-6 z-[100] flex flex-col items-end gap-4"
+          >
 
-        <div className="flex items-end gap-6 bg-gradient-to-t from-gray-900 to-gray-950 p-4 pr-6 rounded-[2rem] border-2 border-gray-800 shadow-[0_10px_40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+            <div className="flex items-end gap-6 bg-gradient-to-t from-gray-900 to-gray-950 p-4 pr-6 rounded-[2rem] border-2 border-gray-800 shadow-[0_10px_40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <div className="flex flex-col gap-4 self-center pr-4">
             <div className="bg-black/50 p-3 rounded-xl border border-gray-800 flex flex-col items-center min-w-[100px] shadow-inner">
               <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-1">Progress</span>
@@ -672,6 +700,9 @@ export default function ExplorePage() {
             </button>
           </div>
         </div>
+      </motion.div>
+        )}
+      </AnimatePresence>
 
       <motion.div 
         className="max-w-4xl mx-auto px-6 relative mt-32" 
@@ -712,21 +743,6 @@ export default function ExplorePage() {
                   animate={{ height: [20, 35, 20], opacity: [0.8, 1, 0.8] }}
                   transition={{ repeat: Infinity, duration: 0.1 }}
                 />
-              )}
-
-              {isBraking && (
-                <div className="absolute top-[20px] left-1/2 -translate-x-1/2 flex gap-10 w-[80px] justify-between">
-                   <motion.div 
-                     className="w-4 h-8 bg-yellow-300 rounded-full blur-[1px]"
-                     animate={{ y: [-10, -40], opacity: [1, 0], scale: [1, 0.2] }}
-                     transition={{ duration: 0.2, repeat: 3 }}
-                   />
-                   <motion.div 
-                     className="w-4 h-8 bg-yellow-300 rounded-full blur-[1px]"
-                     animate={{ y: [-10, -40], opacity: [1, 0], scale: [1, 0.2] }}
-                     transition={{ duration: 0.2, repeat: 3 }}
-                   />
-                </div>
               )}
             </motion.div>
           </div>
@@ -814,7 +830,7 @@ export default function ExplorePage() {
       </motion.div>
 
       
-      <div className="max-w-5xl mx-auto px-6 py-20 relative z-[100] border-t border-white/10">
+      <div ref={skillsRef} className="max-w-5xl mx-auto px-6 py-20 relative z-[100] border-t border-white/10">
         <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 mb-10 text-center uppercase tracking-widest">
           Professional Skills
         </h2>
