@@ -135,6 +135,12 @@ export default function ExplorePage() {
   }, [countdown]);
 
   useEffect(() => {
+    return () => {
+      playBrakeSqueal();
+    };
+  }, []);
+
+  useEffect(() => {
     const updateCoords = () => {
       if (!containerRef.current) return;
       const containerRect = containerRef.current.getBoundingClientRect();
@@ -256,7 +262,12 @@ export default function ExplorePage() {
         velocityRef.current = Math.min(velocityRef.current + acceleration, maxSpeed);
       } else {
         velocityRef.current *= friction;
-        if (velocityRef.current < 0.1) velocityRef.current = 0;
+        if (velocityRef.current < 0.1) {
+          if (velocityRef.current > 0) {
+            velocityRef.current = 0;
+            playBrakeSqueal();
+          }
+        }
       }
 
       let newDist = distanceRef.current + velocityRef.current;
@@ -356,6 +367,7 @@ export default function ExplorePage() {
       distanceRef.current = 0;
       velocityRef.current = 0;
       setIsAutoTouring(false);
+      playBrakeSqueal();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
