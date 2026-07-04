@@ -378,7 +378,7 @@ export default function ExplorePage() {
         
         let angleDiff = Math.abs(angle - prevAngle);
         if (angleDiff > 180) angleDiff = 360 - angleDiff;
-        if (angleDiff > 1.0 && velocityRef.current > 5) {
+        if (angleDiff > 1.0 && Math.abs(velocityRef.current) > 5) {
            velocityRef.current *= 0.96; 
         }
         prevAngle = angle;
@@ -386,8 +386,8 @@ export default function ExplorePage() {
         carRef.current.style.transform = `translate(${pt.x - 60}px, ${pt.y - 60}px) rotate(${angle}deg)`;
 
         
-        if (velocityRef.current > 9 && containerRef.current) {
-          const shakeIntensity = (velocityRef.current - 9) * 0.8;
+        if (Math.abs(velocityRef.current) > 9 && containerRef.current) {
+          const shakeIntensity = (Math.abs(velocityRef.current) - 9) * 0.8;
           const shakeX = (Math.random() - 0.5) * shakeIntensity;
           const shakeY = (Math.random() - 0.5) * shakeIntensity;
           containerRef.current.style.transform = `translate(${shakeX}px, ${shakeY}px)`;
@@ -395,7 +395,7 @@ export default function ExplorePage() {
           containerRef.current.style.transform = `translate(0px, 0px)`;
         }
 
-        if (velocityRef.current > 0.1) {
+        if (Math.abs(velocityRef.current) > 0.1) {
           const targetScroll = containerRef.current!.offsetTop + pt.y - window.innerHeight / 2;
           window.scrollTo(0, window.scrollY + (targetScroll - window.scrollY) * 0.05);
         }
