@@ -279,7 +279,7 @@ export default function ExplorePage() {
                   animate={{ opacity: 1, scale: [1, 1.2, 1] }}
                   exit={{ opacity: 0, scale: 0 }}
                   transition={{ repeat: Infinity, duration: 0.1 }}
-                  className="absolute -top-6 left-1/2 transform -translate-x-1/2 w-4 h-8 bg-gradient-to-t from-orange-500 to-yellow-300 rounded-full blur-[2px]"
+                  className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 w-4 h-8 bg-gradient-to-b from-orange-500 to-yellow-300 rounded-full blur-[2px]"
                 />
               )}
             </AnimatePresence>
