@@ -204,6 +204,7 @@ export default function ExplorePage() {
   };
   const handleGasUp = () => {
     isAcceleratingRef.current = false;
+    playBrakeSqueal();
   };
 
   useEffect(() => {
@@ -272,7 +273,8 @@ export default function ExplorePage() {
             setIsAutoTouring(false);
             setTimeout(() => {
                setIsAutoTouring(true);
-            }, 3000); 
+               playEngineRev();
+            }, 5000); 
           }
 
           setCurrentStopIndex(nextStopIndex);
@@ -402,7 +404,13 @@ export default function ExplorePage() {
             <button 
               onClick={() => {
                 if (countdown !== null) return;
-                setIsAutoTouring(!isAutoTouring);
+                const nextState = !isAutoTouring;
+                setIsAutoTouring(nextState);
+                if (nextState) {
+                  playEngineRev();
+                } else {
+                  playBrakeSqueal();
+                }
               }}
               disabled={countdown !== null}
               className={`relative overflow-hidden w-[160px] py-4 rounded-xl font-bold text-sm tracking-widest uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
