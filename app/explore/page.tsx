@@ -189,6 +189,19 @@ export default function ExplorePage() {
     }, 1500); // 1.5 seconds travel time
   };
 
+  const handleRestart = () => {
+    if (coords.length > 0) {
+      setCurrentStopIndex(-1);
+      setCarPos({
+        x: coords[0].x,
+        y: coords[0].y - 200,
+        rotation: 180
+      });
+      setIsAutoTouring(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <main className="min-h-screen w-full bg-[#030014] relative overflow-hidden py-10">
       
@@ -209,38 +222,45 @@ export default function ExplorePage() {
         <p className="text-cyan-400 font-bold bg-[#030014]/80 px-4 py-2 rounded-full border border-cyan-400/30 backdrop-blur-md">
           Stop {Math.max(0, currentStopIndex + 1)} of {STOPS.length}
         </p>
-        <div className="flex gap-4">
+        
+        {currentStopIndex >= coords.length - 1 && coords.length > 0 ? (
           <button 
-            onClick={handleNextStop}
-            disabled={isMoving || currentStopIndex >= coords.length - 1 || isAutoTouring}
-            className={`px-6 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-2 backdrop-blur-md ${
-              isMoving || currentStopIndex >= coords.length - 1 || isAutoTouring
-              ? "bg-gray-800 text-gray-500 border border-gray-600 cursor-not-allowed" 
-              : "bg-gradient-to-r from-cyan-500 to-purple-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.8)] border border-white/20 cursor-pointer"
-            }`}
+            onClick={handleRestart}
+            className="px-8 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all flex items-center gap-2 backdrop-blur-md bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(16,185,129,0.8)] border border-white/20 cursor-pointer"
           >
-            {currentStopIndex >= coords.length - 1 ? "End" : "Next Stop 🏁"}
+            Restart Tour
           </button>
-          
-          <button 
-            onClick={() => {
-              setIsAutoTouring(!isAutoTouring);
-              if (!isAutoTouring && !isMoving && currentStopIndex < coords.length - 1) {
-                handleNextStop();
-              }
-            }}
-            disabled={currentStopIndex >= coords.length - 1}
-            className={`px-6 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-2 backdrop-blur-md ${
-              currentStopIndex >= coords.length - 1
-              ? "bg-gray-800 text-gray-500 border border-gray-600 cursor-not-allowed" 
-              : isAutoTouring
-                ? "bg-gradient-to-r from-red-500 to-pink-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(239,68,68,0.8)] border border-white/20 cursor-pointer animate-pulse"
-                : "bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(16,185,129,0.8)] border border-white/20 cursor-pointer"
-            }`}
-          >
-            {isAutoTouring ? "Stop Auto 🛑" : "Auto Tour 🚀"}
-          </button>
-        </div>
+        ) : (
+          <div className="flex gap-4">
+            <button 
+              onClick={handleNextStop}
+              disabled={isMoving || isAutoTouring}
+              className={`px-6 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-2 backdrop-blur-md ${
+                isMoving || isAutoTouring
+                ? "bg-gray-800 text-gray-500 border border-gray-600 cursor-not-allowed" 
+                : "bg-gradient-to-r from-cyan-500 to-purple-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.8)] border border-white/20 cursor-pointer"
+              }`}
+            >
+              Next Stop
+            </button>
+            
+            <button 
+              onClick={() => {
+                setIsAutoTouring(!isAutoTouring);
+                if (!isAutoTouring && !isMoving && currentStopIndex < coords.length - 1) {
+                  handleNextStop();
+                }
+              }}
+              className={`px-6 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-2 backdrop-blur-md ${
+                isAutoTouring
+                  ? "bg-gradient-to-r from-red-500 to-pink-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(239,68,68,0.8)] border border-white/20 cursor-pointer animate-pulse"
+                  : "bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(16,185,129,0.8)] border border-white/20 cursor-pointer"
+              }`}
+            >
+              {isAutoTouring ? "Stop Auto" : "Auto Tour"}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Main Container */}
