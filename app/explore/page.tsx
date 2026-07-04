@@ -1,246 +1,347 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import React, { useRef, useState, useEffect, useLayoutEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { AMBASSADOR_ROLES, INTERNSHIPS } from "@/constants";
 
-const TIMELINE_DATA = [
-  { isHeader: true, title: "Community Leadership" },
-  ...AMBASSADOR_ROLES.map(r => ({ ...r, type: "role" })),
-  { isHeader: true, title: "Professional Internships" },
-  ...INTERNSHIPS.map(i => ({ ...i, type: "internship" }))
+const STOPS = [
+  ...AMBASSADOR_ROLES.map(r => ({ ...r, type: "role", category: "Community Leadership" })),
+  ...INTERNSHIPS.map(i => ({ ...i, type: "internship", category: "Professional Internships" }))
 ];
 
-const CarCursor = () => {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [rotation, setRotation] = useState(0);
+const TIMELINE_DATA: any[] = [];
+let currentCategory = "";
+STOPS.forEach(stop => {
+  if (stop.category !== currentCategory) {
+    TIMELINE_DATA.push({ isHeader: true, title: stop.category, isStop: false });
+    currentCategory = stop.category;
+  }
+  TIMELINE_DATA.push({ ...stop, isStop: true });
+});
 
-  useEffect(() => {
-    let lastX = -100;
-    let lastY = -100;
-    
-    const updatePosition = (e: MouseEvent) => {
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      
-      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
-        // Calculate angle (0 degrees is up for emojis usually, so we adjust by +90)
-        let angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-        setRotation(angle);
-      }
-      
-      setPosition({ x: e.clientX, y: e.clientY });
-      lastX = e.clientX;
-      lastY = e.clientY;
-    };
-
-    window.addEventListener("mousemove", updatePosition);
-    return () => window.removeEventListener("mousemove", updatePosition);
-  }, []);
-
-  return (
-    <motion.div
-      className="fixed top-0 left-0 z-[9999] pointer-events-none text-5xl filter drop-shadow-[0_0_10px_rgba(6,182,212,0.8)] hidden md:block"
-      animate={{ 
-        x: position.x - 24, // center the emoji 
-        y: position.y - 24, 
-        rotate: rotation 
-      }}
-      transition={{ type: "spring", stiffness: 500, damping: 28, mass: 0.1 }}
-    >
-      🏎️
-    </motion.div>
-  );
+// Real index in the STOPS array for the items that are actually stops
+const getStopIndex = (indexInTimeline: number) => {
+  return TIMELINE_DATA.slice(0, indexInTimeline).filter(item => item.isStop).length;
 };
 
-const TimelineItem = ({ data, index, isLeft }: { data: any, index: number, isLeft: boolean }) => {
-  const [isHovered, setIsHovered] = useState(false);
+// --- WEB AUDIO API FOR SOUNDS ---
+const playEngineRev = () => {
+  try {
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sawtooth";
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    
+    // Low rumble sweeping up like an accelerating F1 engine
+    osc.frequency.setValueAtTime(80, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 1.5);
+    
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.2);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.5);
+    
+    osc.start();
+    osc.stop(ctx.currentTime + 1.5);
+  } catch (e) { console.error("Audio error", e); }
+};
 
-  if (data.isHeader) {
-    return (
-      <div className="w-full py-16 flex justify-center z-10 relative">
-        <h2 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-center drop-shadow-[0_0_15px_rgba(112,66,248,0.5)] bg-[#030014]/50 backdrop-blur-md px-8 py-4 rounded-full border border-purple-500/20">
-          {data.title}
-        </h2>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className={`w-full flex justify-center md:justify-between items-center relative z-10 px-4 md:px-0 my-8 ${
-        isLeft ? "md:flex-row" : "md:flex-row-reverse"
-      }`}
-    >
-      <div className="hidden md:block md:w-[45%]" />
-
-      {/* Bus Stop Node on the road */}
-      <motion.div 
-        animate={{
-          scale: isHovered ? 1.5 : 1,
-          backgroundColor: isHovered ? "#06b6d4" : "#030014",
-          borderColor: isHovered ? "#a855f7" : "rgba(34, 211, 238, 0.5)"
-        }}
-        className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full border-4 items-center justify-center shadow-[0_0_15px_rgba(0,255,255,0.5)] z-20 transition-colors duration-300"
-      >
-        {/* Bus Stop Icon */}
-        <span className="text-[10px]">🚏</span>
-      </motion.div>
-
-      <motion.div
-        animate={{
-          scale: isHovered ? 1.05 : 1,
-          opacity: isHovered ? 1 : 0.8,
-          x: isHovered ? 0 : (isLeft ? -10 : 10),
-          filter: isHovered ? "drop-shadow(0 0 30px rgba(6, 182, 212, 0.4))" : "drop-shadow(0 0 0px rgba(0,0,0,0))"
-        }}
-        transition={{ duration: 0.3, type: "spring" }}
-        className={`w-full md:w-[45%] moving-border-container rounded-[20px] overflow-hidden cursor-none ${
-          isLeft ? "md:mr-auto" : "md:ml-auto"
-        }`}
-      >
-        <div className="moving-border-gradient opacity-30" />
-        <div className="moving-border-content bg-[#030014]/90 backdrop-blur-xl p-8 rounded-[20px] flex flex-col gap-4 h-full transition-all duration-300 border border-white/5">
-          <div className="flex items-center gap-5">
-            <div className="w-16 h-16 rounded-full overflow-hidden bg-white/10 p-3 flex shrink-0 items-center justify-center border border-cyan-400/30">
-              <Image src={data.icon} alt={data.title} width={40} height={40} className="object-contain" />
-            </div>
-            <div className="flex flex-col">
-              <h3 className="text-xl md:text-2xl font-bold text-white leading-tight">{data.title}</h3>
-              <p className="text-cyan-400 font-bold text-sm uppercase tracking-widest mt-2">
-                {data.company}
-              </p>
-            </div>
-          </div>
-          
-          <motion.div
-            animate={{
-              height: isHovered ? "auto" : 0,
-              opacity: isHovered ? 1 : 0,
-              marginTop: isHovered ? "1rem" : 0
-            }}
-            initial={{ height: 0, opacity: 0, marginTop: 0 }}
-            className="overflow-hidden"
-          >
-            <p className="text-gray-300 leading-relaxed text-sm md:text-base border-t border-white/10 pt-4">
-              {data.description}
-            </p>
-          </motion.div>
-        </div>
-      </motion.div>
-    </div>
-  );
+const playBrakeSqueal = () => {
+  try {
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    
+    // High pitch sweeping down sharply for brakes
+    osc.frequency.setValueAtTime(1500, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(500, ctx.currentTime + 0.5);
+    
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.1, ctx.currentTime + 0.1);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
+    
+    osc.start();
+    osc.stop(ctx.currentTime + 0.5);
+  } catch (e) { console.error("Audio error", e); }
 };
 
 export default function ExplorePage() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end end"]
-  });
+  const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [coords, setCoords] = useState<{x: number, y: number}[]>([]);
+  const [currentStopIndex, setCurrentStopIndex] = useState(-1); // -1 is the start line
+  const [isMoving, setIsMoving] = useState(false);
+  const [carPos, setCarPos] = useState({ x: 0, y: 0, rotation: 180 });
 
-  const pathLength = useSpring(scrollYProgress, {
-    stiffness: 50,
-    damping: 20,
-    restDelta: 0.001
-  });
+  // Gather coordinates of every bus stop pole
+  useEffect(() => {
+    const updateCoords = () => {
+      if (!containerRef.current) return;
+      const containerRect = containerRef.current.getBoundingClientRect();
+      
+      const newCoords = stopRefs.current
+        .filter(Boolean)
+        .map(ref => {
+           const rect = ref!.getBoundingClientRect();
+           return {
+             x: (rect.left - containerRect.left) + rect.width / 2,
+             y: (rect.top - containerRect.top) + rect.height / 2
+           };
+        });
+      
+      setCoords(newCoords);
+      
+      // Initialize car at start line (above the first stop)
+      if (currentStopIndex === -1 && newCoords.length > 0) {
+        setCarPos({
+          x: newCoords[0].x,
+          y: newCoords[0].y - 200, // 200px above first stop
+          rotation: 180 // pointing down
+        });
+      }
+    };
+    
+    // Small delay to ensure DOM is fully rendered
+    setTimeout(updateCoords, 100);
+    window.addEventListener('resize', updateCoords);
+    return () => window.removeEventListener('resize', updateCoords);
+  }, []);
+
+  // Generate the snake road SVG path perfectly through the coordinates
+  const roadPath = coords.length > 0 ? coords.reduce((acc, curr, i) => {
+    if (i === 0) return `M ${curr.x} ${curr.y - 200} L ${curr.x} ${curr.y}`;
+    const prev = coords[i-1];
+    const midY = (prev.y + curr.y) / 2;
+    return `${acc} C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
+  }, "") : "";
+
+  const handleNextStop = () => {
+    if (isMoving || currentStopIndex >= coords.length - 1 || coords.length === 0) return;
+    
+    setIsMoving(true);
+    playEngineRev();
+    
+    const targetIndex = currentStopIndex + 1;
+    const target = coords[targetIndex];
+    const current = currentStopIndex === -1 ? { x: coords[0].x, y: coords[0].y - 200 } : coords[currentStopIndex];
+    
+    // Calculate rotation angle facing target
+    const dx = target.x - current.x;
+    const dy = target.y - current.y;
+    // We add 90 because our SVG car is natively pointing UP, we need it to point DOWN so +90 or -90 based on orientation
+    // Wait, if car points up (0 deg), then down is 180 deg.
+    let angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+
+    setCarPos({ x: target.x, y: target.y, rotation: angle });
+    
+    // Wait for driving animation to finish
+    setTimeout(() => {
+      playBrakeSqueal();
+      setCurrentStopIndex(targetIndex);
+      // Face downwards again after parking
+      setCarPos(prev => ({ ...prev, rotation: 180 }));
+      setIsMoving(false);
+      
+      // Auto-scroll the page so the car stays somewhat centered
+      window.scrollTo({
+        top: containerRef.current!.offsetTop + target.y - window.innerHeight / 2,
+        behavior: "smooth"
+      });
+    }, 1500); // 1.5 seconds travel time
+  };
 
   return (
-    <main className="min-h-screen w-full bg-[#030014] relative overflow-hidden py-24 md:cursor-none">
-      <CarCursor />
-
-      <div className="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-purple-500/20 blur-[120px] pointer-events-none" />
-      <div className="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-cyan-500/20 blur-[120px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="mb-8 relative z-50 sticky top-10 w-fit"
+    <main className="min-h-screen w-full bg-[#030014] relative overflow-hidden py-10">
+      
+      {/* HUD Navigation */}
+      <div className="fixed top-24 left-6 z-[100]">
+        <Link 
+          href="/#experience" 
+          className="inline-flex items-center gap-2 text-white hover:text-cyan-400 transition-colors py-3 px-6 rounded-full bg-[#030014]/80 hover:bg-white/10 border border-cyan-400/30 shadow-[0_0_20px_rgba(6,182,212,0.2)] backdrop-blur-md font-bold"
         >
-          <Link 
-            href="/#experience" 
-            className="inline-flex items-center gap-2 text-white hover:text-cyan-400 transition-colors py-3 px-6 rounded-full bg-[#030014]/80 hover:bg-white/10 border border-cyan-400/30 shadow-[0_0_20px_rgba(6,182,212,0.2)] backdrop-blur-md font-bold md:cursor-none"
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+          </svg>
+          Back
+        </Link>
+      </div>
+
+      <div className="fixed bottom-10 right-6 z-[100] flex flex-col items-end gap-4">
+        <p className="text-cyan-400 font-bold bg-[#030014]/80 px-4 py-2 rounded-full border border-cyan-400/30 backdrop-blur-md">
+          Stop {Math.max(0, currentStopIndex + 1)} of {STOPS.length}
+        </p>
+        <button 
+          onClick={handleNextStop}
+          disabled={isMoving || currentStopIndex >= coords.length - 1}
+          className={`px-8 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all flex items-center gap-3 backdrop-blur-md ${
+            isMoving || currentStopIndex >= coords.length - 1 
+            ? "bg-gray-800 text-gray-500 border border-gray-600 cursor-not-allowed" 
+            : "bg-gradient-to-r from-cyan-500 to-purple-600 text-white hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.8)] border border-white/20 cursor-pointer"
+          }`}
+        >
+          {isMoving ? "Driving..." : currentStopIndex >= coords.length - 1 ? "End of Journey" : "Next Stop 🏁"}
+        </button>
+      </div>
+
+      {/* Main Container */}
+      <div className="max-w-4xl mx-auto px-6 relative mt-32" ref={containerRef}>
+        
+        {/* Dynamic Snake Road SVG */}
+        {coords.length > 0 && (
+          <svg className="absolute top-0 left-0 w-full h-full pointer-events-none z-0" style={{ minHeight: "2000px" }}>
+            <path d={roadPath} stroke="#1f2937" strokeWidth="30" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={roadPath} stroke="rgba(6, 182, 212, 0.3)" strokeWidth="34" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={roadPath} stroke="#facc15" strokeWidth="4" strokeDasharray="15 15" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )}
+
+        {/* The Formula 1 Car */}
+        {coords.length > 0 && (
+          <motion.div
+            className="absolute z-50 flex items-center justify-center filter drop-shadow-[0_0_15px_rgba(112,66,248,0.8)]"
+            initial={false}
+            animate={{
+              x: carPos.x - 20, // Center the 40px width car
+              y: carPos.y - 40, // Center the 80px height car
+              rotate: carPos.rotation
+            }}
+            transition={{
+              x: { duration: 1.5, ease: "easeInOut" },
+              y: { duration: 1.5, ease: "easeInOut" },
+              rotate: { duration: 0.5 }
+            }}
+            style={{ originX: 0.5, originY: 0.5 }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+            {/* Real Top-Down Formula 1 Car SVG */}
+            <svg width="40" height="80" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+              <g filter="drop-shadow(0px 5px 5px rgba(0,0,0,0.5))">
+                {/* Rear Wing */}
+                <rect x="15" y="170" width="70" height="20" fill="#222" rx="3" />
+                <rect x="25" y="165" width="50" height="25" fill="#000" rx="2" />
+                {/* Wheels Rear */}
+                <rect x="5" y="130" width="18" height="40" fill="#111" rx="4" />
+                <rect x="77" y="130" width="18" height="40" fill="#111" rx="4" />
+                {/* Wheels Front */}
+                <rect x="10" y="30" width="15" height="35" fill="#111" rx="4" />
+                <rect x="75" y="30" width="15" height="35" fill="#111" rx="4" />
+                {/* Chassis Main */}
+                <path d="M 35 30 L 65 30 L 70 170 L 30 170 Z" fill="url(#car-grad)" />
+                {/* Sidepods */}
+                <path d="M 28 80 C 25 80, 25 140, 28 140 Z" fill="#06b6d4" />
+                <path d="M 72 80 C 75 80, 75 140, 72 140 Z" fill="#06b6d4" />
+                {/* Cockpit / Driver */}
+                <ellipse cx="50" cy="110" rx="12" ry="18" fill="#000" />
+                <circle cx="50" cy="105" r="7" fill="#fff" /> {/* Helmet */}
+                {/* Front Wing */}
+                <rect x="15" y="10" width="70" height="15" fill="#a855f7" rx="3" />
+                <path d="M 45 10 L 55 10 L 60 30 L 40 30 Z" fill="#222" />
+              </g>
+              <defs>
+                <linearGradient id="car-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#06b6d4" />
+                  <stop offset="100%" stopColor="#a855f7" />
+                </linearGradient>
+              </defs>
             </svg>
-            Back to Timeline
-          </Link>
-        </motion.div>
+            
+            {/* Exhaust Flame when moving */}
+            <AnimatePresence>
+              {isMoving && (
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: [1, 1.2, 1] }}
+                  exit={{ opacity: 0, scale: 0 }}
+                  transition={{ repeat: Infinity, duration: 0.1 }}
+                  className="absolute -top-6 left-1/2 transform -translate-x-1/2 w-4 h-8 bg-gradient-to-t from-orange-500 to-yellow-300 rounded-full blur-[2px]"
+                />
+              )}
+            </AnimatePresence>
+          </motion.div>
+        )}
 
-        <div className="relative mt-20" ref={containerRef}>
-          {/* Snake Road Background */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 h-full z-0 hidden md:block w-[300px]">
-            <svg className="w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 300 2000">
-              {/* Thick dark road */}
-              <path 
-                d="M 150 0 C 250 200, 50 400, 150 600 C 250 800, 50 1000, 150 1200 C 250 1400, 50 1600, 150 1800 C 250 2000, 150 2000, 150 2000" 
-                stroke="#1f2937" 
-                strokeWidth="40" 
-                fill="none" 
-                vectorEffect="non-scaling-stroke"
-              />
-              {/* Glowing borders of road */}
-              <path 
-                d="M 150 0 C 250 200, 50 400, 150 600 C 250 800, 50 1000, 150 1200 C 250 1400, 50 1600, 150 1800 C 250 2000, 150 2000, 150 2000" 
-                stroke="rgba(6, 182, 212, 0.3)" 
-                strokeWidth="44" 
-                fill="none" 
-                vectorEffect="non-scaling-stroke"
-              />
-              {/* Dashed center line */}
-              <path 
-                d="M 150 0 C 250 200, 50 400, 150 600 C 250 800, 50 1000, 150 1200 C 250 1400, 50 1600, 150 1800 C 250 2000, 150 2000, 150 2000" 
-                stroke="#facc15" 
-                strokeWidth="2" 
-                strokeDasharray="15 15"
-                fill="none" 
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-          </div>
-
-          <div className="flex flex-col gap-10 py-32 relative z-10">
-            {TIMELINE_DATA.map((item, index) => {
-              const isLeft = index % 2 === 0;
+        <div className="flex flex-col gap-24 py-10 relative z-10">
+          {TIMELINE_DATA.map((item, index) => {
+            if (item.isHeader) {
               return (
-                <TimelineItem key={index} data={item} index={index} isLeft={isLeft} />
+                <div key={index} className="w-full flex justify-center py-10">
+                  <h2 className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-center drop-shadow-[0_0_15px_rgba(112,66,248,0.5)] bg-[#030014]/80 backdrop-blur-md px-8 py-4 rounded-full border border-purple-500/20">
+                    {item.title}
+                  </h2>
+                </div>
               );
-            })}
-          </div>
+            }
 
-          {/* Suggested Skills Section */}
-          <div className="w-full flex flex-col items-center justify-center mt-32 mb-20 relative z-10">
-            <h2 className="text-3xl font-bold text-white mb-10 flex items-center gap-4 bg-[#030014] p-4 rounded-full border border-purple-500/20">
-              <span className="w-10 h-1.5 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full shadow-[0_0_10px_rgba(112,66,248,0.5)]" />
-              Core Competencies
-              <span className="w-10 h-1.5 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
-            </h2>
-            <div className="flex flex-wrap justify-center gap-4 max-w-4xl">
-              {[
-                "Community Leadership", "Technical Mentorship", "Public Speaking", 
-                "Event Management", "Cloud Computing (AWS)", "Full Stack Development", 
-                "Software Development", "Web Development", "Technical Documentation", 
-                "Team Collaboration", "Project Management", "Problem Solving"
-              ].map((skill, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="px-6 py-3 rounded-full bg-[#030014]/80 border border-white/10 text-gray-300 font-medium hover:border-cyan-400/50 hover:text-cyan-400 hover:shadow-[0_0_15px_rgba(6,182,212,0.2)] transition-all md:cursor-none backdrop-blur-sm"
+            const stopIndex = getStopIndex(index);
+            const isLeft = stopIndex % 2 === 0;
+            const isActive = currentStopIndex === stopIndex;
+
+            return (
+              <div 
+                key={index} 
+                className={`w-full flex ${isLeft ? "justify-start" : "justify-end"} relative h-24`} // Fixed height to not break SVG
+              >
+                {/* The Physical Bus Stop Position (Reference point) */}
+                <div 
+                  ref={(el) => { stopRefs.current[stopIndex] = el }}
+                  className={`absolute top-0 ${isLeft ? "left-1/4" : "right-1/4"} w-10 h-10 -translate-x-1/2 flex items-center justify-center z-10`}
                 >
-                  {skill}
+                  <div className="w-2 h-20 bg-gradient-to-b from-gray-400 to-gray-700 rounded-full shadow-[0_0_10px_rgba(0,0,0,0.8)]" />
+                </div>
+
+                {/* The Expandable Card positioned near the stop */}
+                <motion.div 
+                  className={`absolute top-0 ${isLeft ? "left-[30%]" : "right-[30%]"} z-20`}
+                  animate={{ 
+                    width: isActive ? 400 : 80,
+                    height: isActive ? "auto" : 80,
+                    zIndex: isActive ? 40 : 20
+                  }}
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                >
+                  <div className={`w-full bg-[#030014]/90 backdrop-blur-xl rounded-[20px] overflow-hidden border transition-colors duration-500 shadow-[0_0_20px_rgba(0,0,0,0.5)] ${
+                    isActive ? "border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.4)]" : "border-white/10"
+                  }`}>
+                    
+                    {/* Header (Always Visible) */}
+                    <div className="flex items-center gap-4 p-4">
+                      <div className="w-12 h-12 rounded-full bg-white/10 p-2 shrink-0 flex items-center justify-center border border-cyan-400/30">
+                        <Image src={item.icon} alt={item.title} width={30} height={30} className="object-contain" />
+                      </div>
+                      <div className="whitespace-nowrap overflow-hidden opacity-0" style={{ opacity: isActive ? 1 : 0, transition: "opacity 0.3s 0.2s" }}>
+                        <h3 className="text-lg font-bold text-white truncate w-[280px]">{item.title}</h3>
+                        <p className="text-cyan-400 font-bold text-xs uppercase">{item.company}</p>
+                      </div>
+                    </div>
+
+                    {/* Expandable Details */}
+                    <AnimatePresence>
+                      {isActive && (
+                        <motion.div 
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="px-6 pb-6 overflow-hidden"
+                        >
+                          <div className="border-t border-white/10 pt-4 mt-2">
+                            <p className="text-gray-300 text-sm leading-relaxed">
+                              {item.description}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                  </div>
                 </motion.div>
-              ))}
-            </div>
-          </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </main>
