@@ -676,8 +676,6 @@ export default function ExplorePage() {
       <motion.div 
         className="max-w-4xl mx-auto px-6 relative mt-32" 
         ref={containerRef}
-        animate={isMoving ? { x: [-2, 2, -2, 2, 0], y: [-1, 1, -2, 2, 0] } : {}}
-        transition={{ repeat: isMoving ? Infinity : 0, duration: 0.1 }}
       >
 
         {coords.length > 0 && (
@@ -695,7 +693,11 @@ export default function ExplorePage() {
             style={{ transformOrigin: 'center' }}
           >
 
-            <div className="w-[120px] h-[120px] relative pointer-events-none drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]">
+            <motion.div 
+              className="w-[120px] h-[120px] relative pointer-events-none drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]"
+              animate={isMoving ? { y: [-1, 1, 0], x: [-0.5, 0.5, 0] } : {}}
+              transition={{ repeat: isMoving ? Infinity : 0, duration: 0.2 }}
+            >
               <Image 
                 src="/formula.png-removebg-preview.png" 
                 alt="Formula 1 Car" 
@@ -726,7 +728,7 @@ export default function ExplorePage() {
                    />
                 </div>
               )}
-            </div>
+            </motion.div>
           </div>
         )}
 
