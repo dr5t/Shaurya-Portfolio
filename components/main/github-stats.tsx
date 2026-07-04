@@ -17,7 +17,7 @@ export const GithubStats = () => {
 
     const fetchData = async () => {
       try {
-        // Force a 3-second wait for the animation as requested
+        
         const minWait = new Promise(resolve => setTimeout(resolve, 3000));
         
         const fetchGithub = async () => {
@@ -79,7 +79,7 @@ export const GithubStats = () => {
         setLangs(data.sortedLangs);
       } catch (err) {
         console.error("Error fetching github data");
-        // Fallback data if rate limited
+        
         setStats({ stars: 45, repos: 34, followers: 14, following: 4 });
         setLangs([
           { name: "TypeScript", count: 12, color: "#3178c6", percentage: "45.0" },
@@ -112,7 +112,7 @@ export const GithubStats = () => {
 
       <div className="w-full max-w-[1000px] mt-2 px-4 md:px-10 flex flex-col md:flex-row gap-10 items-stretch justify-center perspective-[1000px]">
         
-        {/* GitHub Stats Box (Flippable) */}
+        
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -182,7 +182,7 @@ export const GithubStats = () => {
                   </div>
                   
                   <div className="w-full bg-[#030014]/50 rounded-xl p-2 border border-white/10 overflow-hidden flex items-center justify-center flex-1">
-                    {/* Using a widely adopted public API to render github contribution graphs */}
+                    
                     <img 
                       src="https://ghchart.rshah.org/7042f8/dr5t" 
                       alt="dr5t's Github chart" 
@@ -197,7 +197,7 @@ export const GithubStats = () => {
           </div>
         </motion.div>
 
-        {/* Top Languages Box */}
+        
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}

@@ -26,17 +26,17 @@ export const Terminal = () => {
 
   const [hasInteracted, setHasInteracted] = useState(false);
 
-  // Scroll to bottom of terminal ONLY when a new command is entered
+  
   useEffect(() => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = scrollContainerRef.current.scrollHeight;
     }
   }, [history]);
 
-  // Safely auto-focus input only AFTER the user has interacted, without scrolling the page
+  
   useEffect(() => {
     if (hasInteracted && !isTyping) {
-      // Small timeout ensures the input is mounted before focusing
+      
       setTimeout(() => {
         inputRef.current?.focus({ preventScroll: true });
       }, 50);
@@ -87,7 +87,7 @@ export const Terminal = () => {
     if (currentOutput.length < fullOutput.length) {
       timeout = setTimeout(() => {
         setCurrentOutput(fullOutput.slice(0, currentOutput.length + 1));
-      }, 15); // Typing speed
+      }, 15); 
     } else {
       setIsTyping(false);
       setHistory((prev) => {
@@ -120,10 +120,10 @@ export const Terminal = () => {
           inputRef.current?.focus({ preventScroll: true });
         }}
       >
-        {/* Steady, professional glassmorphic container without moving borders */}
+        
         <div className="bg-[#0f0b29]/80 backdrop-blur-xl w-full h-[450px] flex flex-col rounded-xl border border-[#7042f850] shadow-[0_0_40px_rgba(112,66,248,0.15)] overflow-hidden">
           
-          {/* Terminal Header */}
+          
           <div className="flex items-center px-4 py-3 bg-[#030014] border-b border-[#7042f830] shrink-0">
             <div className="flex gap-2">
               <div className="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_5px_rgba(239,68,68,0.5)]" />
@@ -135,7 +135,7 @@ export const Terminal = () => {
             </div>
           </div>
 
-          {/* Terminal Body */}
+          
           <div ref={scrollContainerRef} className="flex-1 p-6 overflow-y-auto scrollbar-hidden font-mono text-sm md:text-[15px] flex flex-col gap-4">
             
             {history.map((item, i) => {
@@ -164,7 +164,7 @@ export const Terminal = () => {
               );
             })}
             
-            {/* Input Line */}
+            
             {!isTyping && (
               <form onSubmit={handleCommand} className="flex gap-2 items-center mt-2 pb-4">
                 <span className="text-green-400 font-bold shrink-0">visitor@shaurya:~$</span>

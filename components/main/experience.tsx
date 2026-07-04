@@ -29,10 +29,10 @@ export const Experience = () => {
       </h1>
 
       <div ref={containerRef} className="w-full max-w-[1000px] mt-10 flex flex-col items-center justify-center relative">
-        {/* Animated Snake Line */}
+        
         <div className="absolute left-1/2 transform -translate-x-1/2 h-full z-0 hidden md:block w-[100px]">
           <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 1000">
-            {/* Background faint line */}
+            
             <path 
               d="M 50 0 C 90 125, 10 250, 50 375 C 90 500, 10 625, 50 750 C 90 875, 10 1000, 50 1125" 
               stroke="rgba(112,66,248,0.2)" 
@@ -40,7 +40,7 @@ export const Experience = () => {
               fill="none" 
               vectorEffect="non-scaling-stroke" 
             />
-            {/* Animated bright line */}
+            
             <motion.path 
               d="M 50 0 C 90 125, 10 250, 50 375 C 90 500, 10 625, 50 750 C 90 875, 10 1000, 50 1125" 
               stroke="url(#gradient)" 
@@ -63,12 +63,12 @@ export const Experience = () => {
         {EXPERIENCE.map((exp, index) => (
           <div key={index} className={`flex w-full mb-12 justify-center md:justify-between items-center relative z-10 px-4 md:px-0 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
             
-            {/* Timeline Dot (Desktop only) */}
+            
             <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-[#030014] border-2 border-cyan-400 items-center justify-center shadow-[0_0_15px_rgba(0,255,255,0.5)] z-20">
               <div className="w-3 h-3 bg-purple-500 rounded-full" />
             </div>
 
-            {/* Content Box */}
+            
             <motion.div
               initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -105,9 +105,9 @@ export const Experience = () => {
           </div>
         ))}
 
-        {/* Explore All Experiences Button (Connected to Timeline) */}
+        
         <div className="w-full flex justify-center mt-12 z-20 relative px-4 md:px-0 pb-10">
-          {/* Timeline Dot (Desktop only) */}
+          
           <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 -top-6 w-10 h-10 rounded-full bg-[#030014] border-2 border-cyan-400 items-center justify-center shadow-[0_0_15px_rgba(0,255,255,0.5)] z-20">
             <div className="w-3 h-3 bg-purple-500 rounded-full" />
           </div>

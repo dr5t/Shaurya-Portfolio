@@ -9,20 +9,20 @@ export const Cursor = () => {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  // Smooth out the movement using useSpring for the trailing effect
+  
   const springConfig = { damping: 25, stiffness: 400, mass: 0.2 };
   const smoothX = useSpring(cursorX, springConfig);
   const smoothY = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    // Disable on mobile/touch devices
+    
     if (typeof window !== "undefined" && window.matchMedia("(hover: none)").matches) {
       setIsMobile(true);
       return;
     }
 
     const moveCursor = (e: MouseEvent) => {
-      cursorX.set(e.clientX - 10); // Center the 20x20 cursor
+      cursorX.set(e.clientX - 10); 
       cursorY.set(e.clientY - 10);
     };
 
@@ -46,7 +46,7 @@ export const Cursor = () => {
 
   return (
     <>
-      {/* Main Cursor Dot */}
+      
       <motion.div
         className="fixed top-0 left-0 w-5 h-5 rounded-full bg-[#7042f8] pointer-events-none z-[9999] mix-blend-screen shadow-[0_0_15px_#7042f8]"
         style={{
@@ -54,7 +54,7 @@ export const Cursor = () => {
           y: cursorY,
         }}
       />
-      {/* Trailing Space Glow */}
+      
       <motion.div
         className="fixed top-0 left-0 w-16 h-16 -ml-[22px] -mt-[22px] rounded-full bg-[#7042f8] opacity-30 blur-[12px] pointer-events-none z-[9998]"
         style={{

@@ -81,7 +81,7 @@ const HeroContent = () => {
         variants={slideInFromRight(0.8)}
         className="w-full h-full flex justify-center items-center relative"
       >
-        {/* Sublte Rotating Background Glow/Circle */}
+        
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
@@ -93,7 +93,7 @@ const HeroContent = () => {
           }}
         />
 
-        {/* Stable Native Background Image */}
+        
         <Image
           src="/hero-bg.svg"
           alt="work icons"
@@ -104,7 +104,7 @@ const HeroContent = () => {
         />
       </motion.div>
 
-      {/* Genie Effect Overlay */}
+      
       {mounted && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none">
           <motion.div
@@ -142,7 +142,7 @@ const HeroContent = () => {
           >
             <div className="moving-border-gradient transition-opacity duration-500" />
             <div className="moving-border-content rounded-[30px] p-10 bg-[#030014]/30 backdrop-blur-2xl relative z-10 w-full h-full">
-            {/* Close Button */}
+            
             <button 
               onClick={() => setIsOpen(false)}
               aria-label="Close"
@@ -154,13 +154,13 @@ const HeroContent = () => {
             </button>
 
             <div className="flex flex-col gap-8">
-              {/* Header */}
+              
               <div>
                 <h2 className="text-4xl font-black text-white mb-2 leading-tight">About Me</h2>
                 <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm uppercase tracking-wider">Shaurya Tiwari • Software Developer</p>
               </div>
 
-              {/* Content */}
+              
               <div className="flex flex-col gap-4 text-gray-200 text-[15px] leading-relaxed">
                 <p>
                   I am a passionate <span className="text-purple-400 font-semibold">Full Stack Developer</span> and Software Developer with a deep obsession for building high-performance, visually stunning digital experiences. My journey is driven by the mission to bridge the gap between complex backend architecture and seamless, intuitive user interfaces.
@@ -173,7 +173,7 @@ const HeroContent = () => {
                 </p>
               </div>
 
-              {/* Resume Button */}
+              
               <div className="flex pt-4 border-t border-[#7042f830] w-full">
                 <a 
                   href="/resume.pdf"

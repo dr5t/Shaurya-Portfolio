@@ -28,11 +28,11 @@ export const Encryption = () => {
 
   return (
     <div className="flex flex-col relative items-center justify-center min-h-[450px] py-10 gap-8 w-full z-[30] overflow-hidden">
-      {/* Confirmation Modal */}
+      
       <AnimatePresence>
         {showConfirm && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-            {/* Liquid Background Layer (Semi-transparent overlay) */}
+            
             <div className="absolute inset-0 bg-black/20" />
             
             <motion.div
@@ -44,7 +44,7 @@ export const Encryption = () => {
                 background: "linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%)",
               }}
             >
-              {/* Shimmer Effect */}
+              
               <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.05] to-transparent pointer-events-none" />
               <div className="p-3 rounded-full bg-[#7042f810] border border-[#7042f830]">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6 text-purple-400">
@@ -122,7 +122,7 @@ export const Encryption = () => {
           </div>
         </div>
 
-        {/* Social Medias Reveal */}
+        
         <AnimatePresence>
           {isUnlocked && (
             <motion.div

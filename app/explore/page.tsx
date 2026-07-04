@@ -328,17 +328,17 @@ export default function ExplorePage() {
           angle = Math.atan2(nextPt.y - pt.y, nextPt.x - pt.x) * (180 / Math.PI) + 90;
         }
 
-        // Cornering drag physics
+        
         let angleDiff = Math.abs(angle - prevAngle);
         if (angleDiff > 180) angleDiff = 360 - angleDiff;
         if (angleDiff > 1.0 && velocityRef.current > 5) {
-           velocityRef.current *= 0.96; // Apply drag on sharp curves
+           velocityRef.current *= 0.96; 
         }
         prevAngle = angle;
 
         carRef.current.style.transform = `translate(${pt.x - 60}px, ${pt.y - 60}px) rotate(${angle}deg)`;
 
-        // Velocity Camera Shake
+        
         if (velocityRef.current > 9 && containerRef.current) {
           const shakeIntensity = (velocityRef.current - 9) * 0.8;
           const shakeX = (Math.random() - 0.5) * shakeIntensity;
@@ -590,7 +590,7 @@ export default function ExplorePage() {
         </div>
       </motion.div>
 
-      {/* Suggested Skills Section */}
+      
       <div className="max-w-5xl mx-auto px-6 py-32 relative z-[100] mt-32 border-t border-white/10">
         <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 mb-10 text-center uppercase tracking-widest">
           Professional Skills

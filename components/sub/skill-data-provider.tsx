@@ -59,7 +59,7 @@ export const SkillDataProvider = ({
           <span className="text-[14px] text-white font-black tracking-widest uppercase">
             {name}
           </span>
-          {/* Tooltip Arrow */}
+          
           <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#030014] border-r border-b border-[#7042f8] rotate-45" />
         </div>
       </div>

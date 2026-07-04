@@ -9,7 +9,7 @@ export const Contact = () => {
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
 
   useEffect(() => {
-    // Show message after 4 seconds to grab attention
+    
     const timer = setTimeout(() => {
       setShowMessage(true);
     }, 4000);
@@ -21,7 +21,7 @@ export const Contact = () => {
     e.preventDefault();
     setStatus("submitting");
     
-    // Simulate network request
+    
     setTimeout(() => {
       setStatus("success");
       setTimeout(() => {
@@ -34,7 +34,7 @@ export const Contact = () => {
   return (
     <>
       <div className="fixed bottom-8 right-8 z-[100] flex flex-col items-end gap-4">
-        {/* Animated Message Bubble */}
+        
         <AnimatePresence>
           {showMessage && !isOpen && (
             <motion.div
@@ -51,7 +51,7 @@ export const Contact = () => {
           )}
         </AnimatePresence>
 
-        {/* Floating Action Button */}
+        
         <button 
           onClick={() => {
             setIsOpen(true);
