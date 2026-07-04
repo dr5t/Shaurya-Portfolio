@@ -163,7 +163,7 @@ export const Encryption = () => {
           muted
           autoPlay
           playsInline
-          preload="false"
+          preload="auto"
           className="w-full h-full object-cover"
         >
           <source src="/videos/encryption-bg.webm" type="video/webm" />
