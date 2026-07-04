@@ -113,6 +113,9 @@ export default function ExplorePage() {
   const [isBraking, setIsBraking] = useState(false);
   const [speedDisplay, setSpeedDisplay] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [gear, setGear] = useState<"R" | "N" | "D">("N");
+  const gearRef = useRef(gear);
+  useEffect(() => { gearRef.current = gear; }, [gear]);
 
   const [isAutoTouring, setIsAutoTouring] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(3);
@@ -123,6 +126,7 @@ export default function ExplorePage() {
   const stopDistancesRef = useRef<number[]>([]);
   const requestRef = useRef<number | null>(null);
   const isBrakingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isBrakingPedalRef = useRef(false);
 
   useEffect(() => {
     if (countdown === null) return;
@@ -211,18 +215,32 @@ export default function ExplorePage() {
   };
   const handleGasUp = () => {
     isAcceleratingRef.current = false;
+    if (!isBrakingPedalRef.current) playBrakeSqueal();
+  };
+
+  const handleBrakeDown = () => {
+    if (countdown !== null) return;
+    isBrakingPedalRef.current = true;
     playBrakeSqueal();
+  };
+  const handleBrakeUp = () => {
+    isBrakingPedalRef.current = false;
   };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.code === "Space") {
+      if (e.code === "Space" || e.code === "KeyW") {
         e.preventDefault(); 
         handleGasDown();
       }
+      if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyS") {
+        e.preventDefault();
+        handleBrakeDown();
+      }
     };
     const handleKeyUp = (e: KeyboardEvent) => {
-      if (e.code === "Space") handleGasUp();
+      if (e.code === "Space" || e.code === "KeyW") handleGasUp();
+      if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyS") handleBrakeUp();
     };
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("keyup", handleKeyUp);
