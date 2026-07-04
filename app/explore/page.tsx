@@ -58,14 +58,25 @@ const playBrakeSqueal = () => {
 export default function ExplorePage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pathRef = useRef<SVGPathElement>(null);
+  const carRef = useRef<HTMLDivElement>(null);
+  
   const [coords, setCoords] = useState<{x: number, y: number}[]>([]);
-  const [currentStopIndex, setCurrentStopIndex] = useState(-1); // -1 is the start line
+  const [currentStopIndex, setCurrentStopIndex] = useState(-1);
   const [isMoving, setIsMoving] = useState(false);
   const [isBraking, setIsBraking] = useState(false);
-  const [carPos, setCarPos] = useState({ x: 0, y: 0, rotation: 180 });
-
+  const [speedDisplay, setSpeedDisplay] = useState(0);
+  
   const [isAutoTouring, setIsAutoTouring] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(3);
+  
+  // Physics Refs
+  const distanceRef = useRef(0);
+  const velocityRef = useRef(0);
+  const isAcceleratingRef = useRef(false);
+  const stopDistancesRef = useRef<number[]>([]);
+  const requestRef = useRef<number>();
+  const isBrakingTimeoutRef = useRef<NodeJS.Timeout>();
 
   // Racing Start Sequence Logic
   useEffect(() => {
@@ -77,21 +88,6 @@ export default function ExplorePage() {
     const t = setTimeout(() => setCountdown(prev => prev! - 1), 1000);
     return () => clearTimeout(t);
   }, [countdown]);
-
-  // Auto Tour Logic
-  useEffect(() => {
-    let timeout: NodeJS.Timeout;
-    if (isAutoTouring && !isMoving) {
-      if (currentStopIndex >= coords.length - 1) {
-        setIsAutoTouring(false);
-      } else {
-        timeout = setTimeout(() => {
-          handleNextStop();
-        }, 5000);
-      }
-    }
-    return () => clearTimeout(timeout);
-  }, [isAutoTouring, isMoving, currentStopIndex, coords.length]);
 
   // Gather coordinates of every bus stop pole
   useEffect(() => {
@@ -110,18 +106,8 @@ export default function ExplorePage() {
         });
       
       setCoords(newCoords);
-      
-      // Initialize car at start line (above the first stop)
-      if (currentStopIndex === -1 && newCoords.length > 0) {
-        setCarPos({
-          x: newCoords[0].x,
-          y: newCoords[0].y - 200, // 200px above first stop
-          rotation: 180 // pointing down
-        });
-      }
     };
     
-    // Small delay to ensure DOM is fully rendered
     setTimeout(updateCoords, 100);
     window.addEventListener('resize', updateCoords);
     return () => window.removeEventListener('resize', updateCoords);
@@ -131,57 +117,171 @@ export default function ExplorePage() {
     if (i === 0) return `M ${curr.x} ${curr.y - 200} L ${curr.x} ${curr.y}`;
     const prev = coords[i-1];
     const dy = curr.y - prev.y;
-    // Shallower control points for a gentler, more "diagonal" sweeping S-curve
     const ctrl1Y = prev.y + dy * 0.25;
     const ctrl2Y = curr.y - dy * 0.25;
     return `${acc} C ${prev.x} ${ctrl1Y}, ${curr.x} ${ctrl2Y}, ${curr.x} ${curr.y}`;
   }, "") : "";
 
-  const handleNextStop = () => {
-    if (isMoving || currentStopIndex >= coords.length - 1 || coords.length === 0) return;
+  // Calculate stop distances
+  useEffect(() => {
+    if (!pathRef.current || coords.length === 0) return;
+    const path = pathRef.current;
+    const totalLength = path.getTotalLength();
+    const distances: number[] = [];
+    let currentIdx = 0;
     
-    setIsMoving(true);
-    playEngineRev();
+    for (let d = 0; d <= totalLength; d += 5) {
+      const pt = path.getPointAtLength(d);
+      if (currentIdx < coords.length) {
+        if (pt.y >= coords[currentIdx].y - 5) { 
+          distances.push(d);
+          currentIdx++;
+        }
+      }
+    }
+    while (distances.length < coords.length) {
+      distances.push(totalLength);
+    }
+    stopDistancesRef.current = distances;
     
-    const targetIndex = currentStopIndex + 1;
-    const target = coords[targetIndex];
-    const current = currentStopIndex === -1 ? { x: coords[0].x, y: coords[0].y - 200 } : coords[currentStopIndex];
-    
-    // Calculate rotation angle facing target
-    const dx = target.x - current.x;
-    const dy = target.y - current.y;
-    // We add 90 because our SVG car is natively pointing UP, we need it to point DOWN so +90 or -90 based on orientation
-    // Wait, if car points up (0 deg), then down is 180 deg.
-    let angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+    // Initialize car position
+    if (currentStopIndex === -1 && distanceRef.current === 0) {
+      const startPt = path.getPointAtLength(0);
+      if (carRef.current) {
+        carRef.current.style.transform = `translate(${startPt.x - 60}px, ${startPt.y - 60}px) rotate(180deg)`;
+      }
+    }
+  }, [coords, roadPath, currentStopIndex]);
 
-    setCarPos({ x: target.x, y: target.y, rotation: angle });
-    
-    // Wait for driving animation to finish
-    setTimeout(() => {
-      playBrakeSqueal();
-      setCurrentStopIndex(targetIndex);
-      // Face downwards again after parking
-      setCarPos(prev => ({ ...prev, rotation: 180 }));
-      setIsMoving(false);
-      setIsBraking(true);
-      setTimeout(() => setIsBraking(false), 800);
-      
-      // Auto-scroll the page so the car stays somewhat centered
-      window.scrollTo({
-        top: containerRef.current!.offsetTop + target.y - window.innerHeight / 2,
-        behavior: "smooth"
-      });
-    }, 1500); // 1.5 seconds travel time
+  // Controls
+  const handleGasDown = () => {
+    if (countdown !== null) return;
+    isAcceleratingRef.current = true;
+    initCarAudio();
+    if (carAudio && carAudio.paused) {
+      carAudio.play().catch(e => console.error(e));
+    }
   };
+  const handleGasUp = () => {
+    isAcceleratingRef.current = false;
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.code === "Space") {
+        e.preventDefault(); // Prevent page scroll
+        handleGasDown();
+      }
+    };
+    const handleKeyUp = (e: KeyboardEvent) => {
+      if (e.code === "Space") handleGasUp();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keyup", handleKeyUp);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
+    };
+  }, [countdown]);
+
+  // Physics Loop
+  const currentStopIndexRef = useRef(currentStopIndex);
+  useEffect(() => { currentStopIndexRef.current = currentStopIndex; }, [currentStopIndex]);
+  const isAutoTouringRef = useRef(isAutoTouring);
+  useEffect(() => { isAutoTouringRef.current = isAutoTouring; }, [isAutoTouring]);
+  
+  useEffect(() => {
+    const updatePhysics = () => {
+      if (!pathRef.current || coords.length === 0) {
+        requestRef.current = requestAnimationFrame(updatePhysics);
+        return;
+      }
+      const path = pathRef.current;
+      const totalLength = path.getTotalLength();
+      
+      const maxSpeed = 12;
+      const acceleration = 0.4;
+      const friction = 0.92;
+      
+      let accelerating = isAcceleratingRef.current;
+      
+      if (isAutoTouringRef.current && countdown === null) {
+        accelerating = true;
+      }
+      
+      if (accelerating) {
+        velocityRef.current = Math.min(velocityRef.current + acceleration, maxSpeed);
+      } else {
+        velocityRef.current *= friction;
+        if (velocityRef.current < 0.1) velocityRef.current = 0;
+      }
+      
+      let newDist = distanceRef.current + velocityRef.current;
+      
+      // Checkpoint Logic
+      const nextStopIndex = currentStopIndexRef.current + 1;
+      if (nextStopIndex < coords.length) {
+        const nextStopDist = stopDistancesRef.current[nextStopIndex];
+        if (newDist >= nextStopDist && distanceRef.current < nextStopDist) {
+          newDist = nextStopDist;
+          velocityRef.current = 0;
+          isAcceleratingRef.current = false; 
+          
+          if (isAutoTouringRef.current) {
+            isAutoTouringRef.current = false;
+            setIsAutoTouring(false);
+            setTimeout(() => {
+               setIsAutoTouring(true);
+            }, 3000); 
+          }
+          
+          setCurrentStopIndex(nextStopIndex);
+          setIsBraking(true);
+          playBrakeSqueal();
+          if (isBrakingTimeoutRef.current) clearTimeout(isBrakingTimeoutRef.current);
+          isBrakingTimeoutRef.current = setTimeout(() => setIsBraking(false), 800);
+        }
+      }
+      
+      if (newDist > totalLength) newDist = totalLength;
+      distanceRef.current = newDist;
+      
+      if (carAudio) {
+        carAudio.volume = Math.min(1, Math.max(0.1, velocityRef.current / maxSpeed));
+      }
+      
+      const speedKmH = Math.round((velocityRef.current / maxSpeed) * 320);
+      setSpeedDisplay(speedKmH);
+      setIsMoving(velocityRef.current > 0.5);
+      
+      if (carRef.current) {
+        const pt = path.getPointAtLength(newDist);
+        let angle = 180;
+        if (newDist + 5 <= totalLength) {
+          const nextPt = path.getPointAtLength(newDist + 5);
+          angle = Math.atan2(nextPt.y - pt.y, nextPt.x - pt.x) * (180 / Math.PI) + 90;
+        }
+        carRef.current.style.transform = `translate(${pt.x - 60}px, ${pt.y - 60}px) rotate(${angle}deg)`;
+        
+        // Auto scroll camera smoothly
+        if (velocityRef.current > 0.1) {
+          const targetScroll = containerRef.current!.offsetTop + pt.y - window.innerHeight / 2;
+          window.scrollTo(0, window.scrollY + (targetScroll - window.scrollY) * 0.05);
+        }
+      }
+      
+      requestRef.current = requestAnimationFrame(updatePhysics);
+    };
+    
+    requestRef.current = requestAnimationFrame(updatePhysics);
+    return () => cancelAnimationFrame(requestRef.current!);
+  }, [coords.length, countdown]);
 
   const handleRestart = () => {
     if (coords.length > 0) {
       setCurrentStopIndex(-1);
-      setCarPos({
-        x: coords[0].x,
-        y: coords[0].y - 200,
-        rotation: 180
-      });
+      distanceRef.current = 0;
+      velocityRef.current = 0;
       setIsAutoTouring(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -216,7 +316,7 @@ export default function ExplorePage() {
           <div className="flex flex-col items-center w-[80px]">
             <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Speed</span>
             <span className={`text-3xl font-black ${isMoving ? "text-red-500 animate-pulse" : "text-gray-600"}`}>
-              {isMoving ? "280" : "0"}<span className="text-sm text-gray-700 ml-1">km/h</span>
+              {speedDisplay}<span className="text-sm text-gray-700 ml-1">km/h</span>
             </span>
           </div>
         </div>
@@ -231,10 +331,14 @@ export default function ExplorePage() {
         ) : (
           <div className="flex gap-4">
             <button 
-              onClick={handleNextStop}
-              disabled={isMoving || isAutoTouring || countdown !== null}
-              className={`relative overflow-hidden px-10 py-4 rounded-xl font-black text-2xl italic tracking-wider uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
-                isMoving || isAutoTouring || countdown !== null
+              onMouseDown={handleGasDown}
+              onMouseUp={handleGasUp}
+              onMouseLeave={handleGasUp}
+              onTouchStart={handleGasDown}
+              onTouchEnd={handleGasUp}
+              disabled={countdown !== null}
+              className={`relative overflow-hidden px-10 py-4 rounded-xl font-black text-2xl italic tracking-wider uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md select-none ${
+                countdown !== null
                 ? "bg-gray-900 text-gray-700 border-b-4 border-gray-950 cursor-not-allowed translate-y-1" 
                 : "bg-red-600 text-white hover:bg-red-500 border-b-4 border-red-900 active:border-b-0 active:translate-y-1 hover:shadow-[0_0_40px_rgba(220,38,38,0.6)] cursor-pointer"
               }`}
@@ -246,9 +350,6 @@ export default function ExplorePage() {
               onClick={() => {
                 if (countdown !== null) return;
                 setIsAutoTouring(!isAutoTouring);
-                if (!isAutoTouring && !isMoving && currentStopIndex < coords.length - 1) {
-                  handleNextStop();
-                }
               }}
               disabled={countdown !== null}
               className={`relative overflow-hidden w-[160px] py-4 rounded-xl font-bold text-sm tracking-widest uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
@@ -276,7 +377,7 @@ export default function ExplorePage() {
         {/* Dynamic Snake Road SVG */}
         {coords.length > 0 && (
           <svg className="absolute top-0 left-0 w-full h-full pointer-events-none z-0" style={{ minHeight: "2000px" }}>
-            <path d={roadPath} stroke="#1f2937" strokeWidth="60" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path ref={pathRef} d={roadPath} stroke="#1f2937" strokeWidth="60" fill="none" strokeLinecap="round" strokeLinejoin="round" />
             <path d={roadPath} stroke="rgba(6, 182, 212, 0.3)" strokeWidth="68" fill="none" strokeLinecap="round" strokeLinejoin="round" />
             <path d={roadPath} stroke="#facc15" strokeWidth="6" strokeDasharray="25 25" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -284,20 +385,10 @@ export default function ExplorePage() {
 
         {/* The Formula 1 Car */}
         {coords.length > 0 && (
-          <motion.div
-            className="absolute z-50 flex items-center justify-center filter drop-shadow-[0_0_15px_rgba(112,66,248,0.8)]"
-            initial={false}
-            animate={{
-              x: carPos.x - 73, // Shifted slightly left to perfectly straddle the crack
-              y: carPos.y - 60, // Center the 120px height container
-              rotate: carPos.rotation
-            }}
-            transition={{
-              x: { duration: 1.5, ease: "easeInOut" },
-              y: { duration: 1.5, ease: "easeInOut" },
-              rotate: { duration: 0.5 }
-            }}
-            style={{ originX: 0.5, originY: 0.5 }}
+          <div
+            ref={carRef}
+            className="absolute z-50 flex items-center justify-center filter drop-shadow-[0_0_15px_rgba(112,66,248,0.8)] top-0 left-0"
+            style={{ transformOrigin: 'center' }}
           >
             {/* Highly Realistic Generated 3D Formula 1 Car */}
             <div className="w-[120px] h-[120px] relative pointer-events-none drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]">
@@ -334,7 +425,7 @@ export default function ExplorePage() {
                 </div>
               )}
             </div>
-          </motion.div>
+          </div>
         )}
 
         <div className="flex flex-col gap-24 pt-10 pb-96 relative z-10">
