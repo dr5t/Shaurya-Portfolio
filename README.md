@@ -100,6 +100,16 @@ dr5t-portfolio/
 
 ![Showcase your projects](/.github/images/img4.png "Showcase your projects")
 
+## :car: Interactive Driving Experience (New!)
+
+Experience a unique way to explore my timeline! The new `/explore` page features a fully interactive driving simulation:
+
+- **Manual Driving**: Take control with a virtual gas pedal, brake, and gearbox (Drive, Neutral, Reverse). The car features custom physics with acceleration, friction, and braking dynamics.
+- **Autopilot Mode**: Sit back and relax! The Autopilot will automatically drive you through the timeline, pausing at each checkpoint for 6 seconds to display detailed information about my experiences before continuing.
+- **Dynamic Sound Engine**: Immersive audio that reacts to your driving! Hear the engine roar on startup, the RPMs climb as you accelerate, and brakes squeal when you stop.
+- **Checkpoint System**: As you drive along the track, passing checkpoints will unlock descriptions of my roles, education, and achievements.
+- **Finish Line Fireworks**: A massive 3D confetti explosion awaits you at the end of the journey!
+
 ## :gear: Tech Stack
 
 [![React JS](https://skillicons.dev/icons?i=react "React JS")](https://react.dev/ "React JS") [![Next JS](https://skillicons.dev/icons?i=next "Next JS")](https://nextjs.org/ "Next JS") [![Typescript](https://skillicons.dev/icons?i=ts "Typescript")](https://www.typescriptlang.org/ "Typescript") [![Tailwind CSS](https://skillicons.dev/icons?i=tailwind "Tailwind CSS")](https://tailwindcss.com/ "Tailwind CSS") [![Netlify](https://skillicons.dev/icons?i=netlify "Netlify")](https://netlify.app/ "Netlify") [![Three.js](https://skillicons.dev/icons?i=threejs "Three.js")](https://threejs.org/ "Three.js")
