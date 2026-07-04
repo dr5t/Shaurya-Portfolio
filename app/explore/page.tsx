@@ -594,7 +594,7 @@ export default function ExplorePage() {
           </div>
           <div className="absolute inset-1 rounded-full border border-white/5 pointer-events-none" />
         </button>
-      </div>
+          </motion.div>
         )}
       </AnimatePresence>
 
