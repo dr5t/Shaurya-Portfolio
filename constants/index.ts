@@ -427,56 +427,67 @@ export const AMBASSADOR_ROLES = [
     title: "Google Gemini Campus Ambassador",
     company: "Google",
     icon: "https://img.icons8.com/color/256/google-bard.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "Microsoft Student Ambassador",
     company: "Microsoft",
     icon: "https://img.icons8.com/color/256/microsoft.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "Paytm Campus Ambassador",
     company: "Paytm",
     icon: "https://img.icons8.com/color/256/paytm.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "BGMI Campus Ambassador",
     company: "BGMI",
     icon: "https://img.icons8.com/color/256/controller.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "OnePlus Student Ambassador",
     company: "OnePlus",
     icon: "https://img.icons8.com/color/256/oneplus.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "GeeksforGeeks Campus Ambassador",
     company: "GeeksforGeeks",
     icon: "https://img.icons8.com/color/256/code.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "AWS Builder Group Lead",
     company: "AWS",
     icon: "https://img.icons8.com/color/256/amazon-web-services.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "Google Developer Club (GDSC) Member",
     company: "GDSC",
     icon: "https://img.icons8.com/color/256/google-logo.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "Google School Club Member",
     company: "Google",
     icon: "https://img.icons8.com/color/256/google-logo.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "E-Cell IIT Bombay Campus Ambassador",
     company: "IIT Bombay",
     icon: "https://img.icons8.com/color/256/university.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "Techfest IIT Bombay Campus Ambassador",
     company: "IIT Bombay",
     icon: "https://img.icons8.com/color/256/university.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
 ] as const;
 
@@ -485,15 +496,18 @@ export const INTERNSHIPS = [
     title: "AWS Cloud Computing Intern",
     company: "AWS",
     icon: "https://img.icons8.com/color/256/amazon-web-services.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "Full Stack Development Intern",
     company: "Oasis Infobyte",
     icon: "https://img.icons8.com/color/256/web.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
   {
     title: "Full Stack Development Intern",
     company: "CodeAlpha",
     icon: "https://img.icons8.com/color/256/source-code.png",
+    description: "Your description here. Tell us what you achieved, your responsibilities, and the impact you made.",
   },
 ] as const;
