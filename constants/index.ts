@@ -426,7 +426,7 @@ export const AMBASSADOR_ROLES = [
   {
     title: "Google Gemini Campus Ambassador",
     company: "Google",
-    icon: "/google.png",
+    icon: "/google_student_ambassadors_india_official_logo.jpeg",
     description: "Represented the Google Gemini program within the university by promoting AI technologies, encouraging student participation in AI initiatives, organizing awareness activities, and helping peers explore Google's latest AI tools and resources.",
   },
   {
