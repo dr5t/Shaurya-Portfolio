@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect, useLayoutEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import confetti from "canvas-confetti";
 import { AMBASSADOR_ROLES, INTERNSHIPS } from "@/constants";
 
 const STOPS = [
@@ -51,6 +52,26 @@ const playBrakeSqueal = () => {
       carAudio.currentTime = 0; 
     }
   } catch (e) { console.error("Audio pause error", e); }
+};
+
+const fireConfetti = () => {
+  const duration = 3 * 1000;
+  const animationEnd = Date.now() + duration;
+  const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+
+  const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
+
+  const interval: any = setInterval(function() {
+    const timeLeft = animationEnd - Date.now();
+
+    if (timeLeft <= 0) {
+      return clearInterval(interval);
+    }
+
+    const particleCount = 50 * (timeLeft / duration);
+    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+  }, 250);
 };
 
 const AnalogueSpeedometer = ({ speed }: { speed: number }) => {
@@ -347,11 +368,13 @@ export default function ExplorePage() {
         newDist = totalLength;
         if (velocityRef.current > 0.5) {
           velocityRef.current = 0;
-          isAcceleratingRef.current = false;
+          setIsAutoTouring(false);
+          isAutoTouringRef.current = false;
           setIsBraking(true);
           playBrakeSqueal();
           if (isBrakingTimeoutRef.current) clearTimeout(isBrakingTimeoutRef.current);
           isBrakingTimeoutRef.current = setTimeout(() => setIsBraking(false), 800);
+          fireConfetti();
         }
       }
 
@@ -368,14 +391,20 @@ export default function ExplorePage() {
       }
       distanceRef.current = newDist;
 
+      const moving = Math.abs(velocityRef.current) > 0.5;
+      setIsMoving(moving);
+
       if (carAudio) {
-        carAudio.volume = Math.min(1, Math.max(0.1, Math.abs(velocityRef.current) / maxSpeed));
+        if (!moving && !accelerating) {
+          if (!carAudio.paused) carAudio.pause();
+        } else {
+          if (carAudio.paused) carAudio.play().catch(e => console.error(e));
+          carAudio.volume = Math.min(1, Math.max(0.1, Math.abs(velocityRef.current) / maxSpeed));
+        }
       }
 
       const speedKmH = Math.round((Math.abs(velocityRef.current) / maxSpeed) * 320);
       setSpeedDisplay(speedKmH);
-      const moving = Math.abs(velocityRef.current) > 0.5;
-      setIsMoving(moving);
 
       let closestStop = -1;
       if (!moving) {
