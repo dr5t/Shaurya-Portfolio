@@ -195,9 +195,9 @@ export default function ExplorePage() {
         {/* Dynamic Snake Road SVG */}
         {coords.length > 0 && (
           <svg className="absolute top-0 left-0 w-full h-full pointer-events-none z-0" style={{ minHeight: "2000px" }}>
-            <path d={roadPath} stroke="#1f2937" strokeWidth="140" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={roadPath} stroke="rgba(6, 182, 212, 0.3)" strokeWidth="144" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={roadPath} stroke="#facc15" strokeWidth="4" strokeDasharray="25 25" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={roadPath} stroke="#1f2937" strokeWidth="30" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={roadPath} stroke="rgba(6, 182, 212, 0.3)" strokeWidth="34" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={roadPath} stroke="#facc15" strokeWidth="4" strokeDasharray="15 15" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         )}
 
@@ -219,13 +219,13 @@ export default function ExplorePage() {
             style={{ originX: 0.5, originY: 0.5 }}
           >
             {/* Highly Realistic Generated 3D Formula 1 Car */}
-            <div className="w-[120px] h-[120px] relative pointer-events-none flex justify-center items-center">
-              <div className="absolute w-[80px] h-[100px] rounded-full bg-cyan-400/40 blur-[20px]" />
-              <img 
+            <div className="w-[120px] h-[120px] relative pointer-events-none drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]" style={{ mixBlendMode: 'screen' }}>
+              <Image 
                 src="/f1-car-realistic.png" 
                 alt="Formula 1 Car" 
-                className="w-full h-full object-contain relative z-10"
-                style={{ mixBlendMode: 'screen', filter: 'contrast(1.2)' }}
+                fill 
+                className="object-contain"
+                priority
               />
             </div>
             
