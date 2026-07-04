@@ -207,8 +207,8 @@ export default function ExplorePage() {
             className="absolute z-50 flex items-center justify-center filter drop-shadow-[0_0_15px_rgba(112,66,248,0.8)]"
             initial={false}
             animate={{
-              x: carPos.x - 20, // Center the 40px width car
-              y: carPos.y - 40, // Center the 80px height car
+              x: carPos.x - 60, // Center the 120px width container
+              y: carPos.y - 60, // Center the 120px height container
               rotate: carPos.rotation
             }}
             transition={{
@@ -218,55 +218,16 @@ export default function ExplorePage() {
             }}
             style={{ originX: 0.5, originY: 0.5 }}
           >
-            {/* Highly Detailed Real Top-Down Formula 1 Car SVG */}
-            <svg width="50" height="120" viewBox="0 0 100 250" xmlns="http://www.w3.org/2000/svg">
-              <g filter="drop-shadow(0px 10px 10px rgba(0,0,0,0.6))">
-                {/* Rear Tires */}
-                <rect x="5" y="190" width="22" height="45" fill="#111" rx="4" />
-                <rect x="73" y="190" width="22" height="45" fill="#111" rx="4" />
-                {/* Front Tires */}
-                <rect x="8" y="35" width="20" height="40" fill="#111" rx="4" />
-                <rect x="72" y="35" width="20" height="40" fill="#111" rx="4" />
-                
-                {/* Floor / Diffuser */}
-                <path d="M 20 180 L 80 180 L 85 220 L 15 220 Z" fill="#1a1a1a" />
-                
-                {/* Rear Wing */}
-                <path d="M 10 215 L 90 215 L 90 235 L 10 235 Z" fill="#0f0f0f" />
-                <path d="M 15 210 L 85 210 L 85 240 L 15 240 Z" fill="#06b6d4" />
-                <path d="M 35 200 L 65 200 L 65 240 L 35 240 Z" fill="#000" />
-
-                {/* Main Chassis / Sidepods */}
-                <path d="M 45 15 C 45 15, 50 5, 55 15 L 60 70 C 80 80, 85 100, 80 160 L 70 190 L 30 190 L 20 160 C 15 100, 20 80, 40 70 Z" fill="url(#f1-body)" />
-                
-                {/* Engine Cover (Shark Fin) */}
-                <path d="M 47 130 L 53 130 L 51 210 L 49 210 Z" fill="#fff" />
-                
-                {/* Sidepod intakes */}
-                <path d="M 20 85 L 35 85 L 35 75 Z" fill="#000" />
-                <path d="M 80 85 L 65 85 L 65 75 Z" fill="#000" />
-
-                {/* Nose / Front Wing assembly */}
-                <path d="M 47 15 L 53 15 L 56 30 L 44 30 Z" fill="#fff" />
-                <path d="M 10 15 L 90 15 L 85 30 L 15 30 Z" fill="#1a1a1a" />
-                <path d="M 15 10 L 85 10 L 85 25 L 15 25 Z" fill="#06b6d4" />
-                <path d="M 35 5 L 65 5 L 60 30 L 40 30 Z" fill="#a855f7" />
-                
-                {/* Cockpit & Driver */}
-                <path d="M 40 100 L 60 100 L 55 140 L 45 140 Z" fill="#000" />
-                <circle cx="50" cy="115" r="8" fill="#eab308" /> {/* Driver Helmet */}
-                
-                {/* Halo */}
-                <path d="M 45 105 C 45 95, 55 95, 55 105 L 60 120 L 57 120 L 53 105 C 53 100, 47 100, 47 105 L 43 120 L 40 120 Z" fill="#1a1a1a" />
-              </g>
-              <defs>
-                <linearGradient id="f1-body" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#06b6d4" />
-                  <stop offset="50%" stopColor="#a855f7" />
-                  <stop offset="100%" stopColor="#1e1b4b" />
-                </linearGradient>
-              </defs>
-            </svg>
+            {/* Highly Realistic Generated 3D Formula 1 Car */}
+            <div className="w-[120px] h-[120px] relative pointer-events-none drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]" style={{ mixBlendMode: 'screen' }}>
+              <Image 
+                src="/f1-car-realistic.png" 
+                alt="Formula 1 Car" 
+                fill 
+                className="object-contain"
+                priority
+              />
+            </div>
             
             {/* Exhaust Flame when moving */}
             <AnimatePresence>
@@ -329,7 +290,7 @@ export default function ExplorePage() {
                     {/* Header (Always Visible) */}
                     <div className="flex items-center gap-4 p-4">
                       <div className="w-12 h-12 rounded-full bg-white/10 p-2 shrink-0 flex items-center justify-center border border-cyan-400/30">
-                        <Image src={item.icon} alt={item.title} width={30} height={30} className="object-contain" />
+                        <img src={item.icon} alt={item.title} width="30" height="30" className="object-contain" />
                       </div>
                       <div className="whitespace-nowrap overflow-hidden opacity-0" style={{ opacity: isActive ? 1 : 0, transition: "opacity 0.3s 0.2s" }}>
                         <h3 className="text-lg font-bold text-white truncate w-[280px]">{item.title}</h3>
