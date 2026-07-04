@@ -114,12 +114,14 @@ export default function ExplorePage() {
     return () => window.removeEventListener('resize', updateCoords);
   }, []);
 
-  // Generate the snake road SVG path perfectly through the coordinates
   const roadPath = coords.length > 0 ? coords.reduce((acc, curr, i) => {
     if (i === 0) return `M ${curr.x} ${curr.y - 200} L ${curr.x} ${curr.y}`;
     const prev = coords[i-1];
-    const midY = (prev.y + curr.y) / 2;
-    return `${acc} C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
+    const dy = curr.y - prev.y;
+    // Shallower control points for a gentler, more "diagonal" sweeping S-curve
+    const ctrl1Y = prev.y + dy * 0.25;
+    const ctrl2Y = curr.y - dy * 0.25;
+    return `${acc} C ${prev.x} ${ctrl1Y}, ${curr.x} ${ctrl2Y}, ${curr.x} ${curr.y}`;
   }, "") : "";
 
   const handleNextStop = () => {
@@ -237,9 +239,9 @@ export default function ExplorePage() {
         {/* Dynamic Snake Road SVG */}
         {coords.length > 0 && (
           <svg className="absolute top-0 left-0 w-full h-full pointer-events-none z-0" style={{ minHeight: "2000px" }}>
-            <path d={roadPath} stroke="#1f2937" strokeWidth="30" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={roadPath} stroke="rgba(6, 182, 212, 0.3)" strokeWidth="34" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={roadPath} stroke="#facc15" strokeWidth="4" strokeDasharray="15 15" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={roadPath} stroke="#1f2937" strokeWidth="60" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={roadPath} stroke="rgba(6, 182, 212, 0.3)" strokeWidth="68" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={roadPath} stroke="#facc15" strokeWidth="6" strokeDasharray="25 25" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         )}
 
