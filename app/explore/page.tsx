@@ -270,6 +270,11 @@ export default function ExplorePage() {
       const acceleration = 0.4;
       const friction = 0.92;
 
+      let accelerating = isAcceleratingRef.current;
+      if (isAutoTouringRef.current && countdown === null) {
+        accelerating = true;
+      }
+      
       const currentGear = gearRef.current;
       const isBrakingPedal = isBrakingPedalRef.current;
 
