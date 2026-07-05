@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { submitContactForm } from "@/app/actions/contact";
 
 export const Contact = () => {
   const [showMessage, setShowMessage] = useState(false);
@@ -23,10 +22,16 @@ export const Contact = () => {
     setStatus("submitting");
     
     const formData = new FormData(e.currentTarget);
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "";
+    formData.append("access_key", accessKey);
     
     try {
-      // Call the secure server action. No API keys are exposed to the browser.
-      const data = await submitContactForm(formData);
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      
+      const data = await response.json();
       
       if (data.success) {
         setStatus("success");
@@ -37,7 +42,7 @@ export const Contact = () => {
       } else {
         console.error("Error:", data);
         setStatus("idle");
-        alert("Something went wrong. Please try again.");
+        alert("Error: " + (data.message || "Something went wrong. Please try again."));
       }
     } catch (error) {
       console.error("Error submitting form", error);
