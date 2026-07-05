@@ -48,6 +48,7 @@ Here is the folder structure of this app.
 ```bash
 dr5t-portfolio/
   |- app/
+    |-- actions/
     |-- explore/
     |-- globals.css
     |-- icon.png
@@ -147,6 +148,7 @@ Useful resources and dependencies that are used in Portfolio.
 - [react-dom](https://www.npmjs.com/package/react-dom): 19.2.5
 - [react-icons](https://www.npmjs.com/package/react-icons): ^5.6.0
 - [react-intersection-observer](https://www.npmjs.com/package/react-intersection-observer): ^10.0.3
+- [resend](https://www.npmjs.com/package/resend): ^6.17.1
 - [tailwind-merge](https://www.npmjs.com/package/tailwind-merge): ^3.5.0
 - [tailwindcss](https://www.npmjs.com/package/tailwindcss): ^3.3.0
 - [three](https://www.npmjs.com/package/three): ^0.184.0
