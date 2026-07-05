@@ -30,19 +30,28 @@ export const Navbar = () => {
 
         
         <div className="hidden md:flex w-[500px] h-full flex-row items-center justify-between md:mr-20">
-          <div className="moving-border-container w-full h-auto rounded-full p-[1px]">
-            <div className="moving-border-gradient navbar-special-gradient" />
-            <div className="moving-border-content flex items-center justify-center gap-10 w-full h-auto bg-[rgba(3,0,20,0.85)] px-[40px] py-[10px] rounded-full text-gray-200 backdrop-blur-md">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.title}
-                  href={link.link}
-                  className="cursor-pointer hover:text-white transition-colors duration-300 text-sm font-medium"
-                >
-                  {link.title}
-                </Link>
-              ))}
+          <div className="relative w-full rounded-full flex items-center justify-center gap-10 px-[40px] py-[10px] text-gray-200 bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+            {/* The animated border mask */}
+            <div 
+              className="absolute inset-0 rounded-full pointer-events-none p-[2px] overflow-hidden"
+              style={{
+                WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                WebkitMaskComposite: "xor",
+                maskComposite: "exclude",
+              }}
+            >
+              <div className="moving-border-gradient navbar-special-gradient absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
             </div>
+
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.title}
+                href={link.link}
+                className="cursor-pointer hover:text-white transition-colors duration-300 text-sm font-medium relative z-10"
+              >
+                {link.title}
+              </Link>
+            ))}
           </div>
         </div>
 
