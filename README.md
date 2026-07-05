@@ -61,6 +61,8 @@ dr5t-portfolio/
   |- config/
     |-- index.ts
   |- constants/
+    |-- countryCodes.json
+    |-- countryCodes.ts
     |-- index.ts
   |- lib/
     |-- motion.ts
