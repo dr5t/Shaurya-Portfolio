@@ -72,7 +72,7 @@ let firecrackerAudio: HTMLAudioElement | null = null;
 const playFirecracker = () => {
   try {
     if (typeof window !== 'undefined' && !firecrackerAudio) {
-      firecrackerAudio = new Audio('/firecracker.wav');
+      firecrackerAudio = new Audio('/firecracker.mp3');
     }
     if (firecrackerAudio) {
       firecrackerAudio.currentTime = 0;
@@ -506,7 +506,10 @@ export default function ExplorePage() {
 
         if (Math.abs(velocityRef.current) > 0.1) {
           const rect = containerRef.current!.getBoundingClientRect();
-          window.scrollTo(0, window.scrollY + rect.top + pt.y - window.innerHeight / 2);
+          window.scrollTo({
+            top: window.scrollY + rect.top + pt.y - window.innerHeight / 2,
+            behavior: 'auto'
+          });
         }
       }
 
