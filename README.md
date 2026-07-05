@@ -48,7 +48,6 @@ Here is the folder structure of this app.
 ```bash
 dr5t-portfolio/
   |- app/
-    |-- actions/
     |-- explore/
     |-- globals.css
     |-- icon.png
