@@ -23,7 +23,35 @@ export const Contact = () => {
     setStatus("submitting");
     
     const formData = new FormData(e.currentTarget);
-    
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const whatsapp = formData.get("whatsapp") as string;
+    const subject = formData.get("subject") as string;
+    const message = formData.get("message") as string;
+
+    // Validation: Phone must start with + and have 10-15 digits (ignoring spaces)
+    const phoneRegex = /^\+[0-9]{10,15}$/;
+    if (!phoneRegex.test(whatsapp.replace(/\s+/g, ''))) {
+      alert("Please enter a valid WhatsApp number with country code (e.g., +919876543210)");
+      setStatus("idle");
+      return;
+    }
+
+    // Validation: Prevent purely numeric local parts like 1234@gmail.com
+    const dummyEmailRegex = /^[0-9]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (dummyEmailRegex.test(email)) {
+      alert("Please enter a proper email address, not a dummy numeric one.");
+      setStatus("idle");
+      return;
+    }
+
+    // Validation: Enforce message length
+    if (message.length > 100) {
+      alert("Message cannot exceed 100 characters.");
+      setStatus("idle");
+      return;
+    }
+
     try {
       const data = await submitContactForm(formData);
       
@@ -165,6 +193,8 @@ export const Contact = () => {
                           id="whatsapp"
                           name="whatsapp"
                           required
+                          pattern="^\+?[0-9\s]{10,20}$"
+                          title="Please include your country code (e.g. +91 98765 43210)"
                           placeholder="+91 98765 43210"
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                         />
@@ -188,8 +218,9 @@ export const Contact = () => {
                           id="message"
                           name="message"
                           required
+                          maxLength={100}
                           rows={4}
-                          placeholder="Tell me about your project..."
+                          placeholder="Tell me about your project... (max 100 characters)"
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"
                         />
                       </div>
