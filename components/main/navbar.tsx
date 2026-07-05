@@ -9,7 +9,7 @@ export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="w-full h-[65px] fixed top-0 shadow-lg shadow-[#2A0E61]/50 bg-[#03001427] backdrop-blur-md z-50 px-10">
+    <div className="w-full h-[65px] fixed top-0 bg-[#030014]/40 backdrop-blur-2xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-50 px-10 transition-all duration-300">
       
       <div className="w-full h-full flex items-center justify-between m-auto px-[10px]">
         
@@ -30,7 +30,7 @@ export const Navbar = () => {
 
         
         <div className="hidden md:flex w-[500px] h-full flex-row items-center justify-between md:mr-20">
-          <div className="relative w-full rounded-full flex items-center justify-center gap-10 px-[40px] py-[10px] text-gray-200 bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+          <div className="relative w-full rounded-full flex items-center justify-center gap-10 px-[40px] py-[10px] text-gray-200 bg-[#030014]/30 backdrop-blur-3xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.37)]">
             {/* The animated border mask */}
             <div 
               className="absolute inset-0 rounded-full pointer-events-none p-[2px] overflow-hidden"
