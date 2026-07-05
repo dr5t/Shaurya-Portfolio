@@ -10,11 +10,19 @@ export async function submitContactForm(formData: FormData) {
       return { success: false, message: "Server configuration error" };
     }
 
-    formData.append("access_key", accessKey);
+    // Convert read-only FormData into a plain object
+    const object = Object.fromEntries(formData);
+    // Add the access key securely
+    object.access_key = accessKey;
+    const json = JSON.stringify(object);
 
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      body: formData,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: json,
     });
 
     const data = await response.json();

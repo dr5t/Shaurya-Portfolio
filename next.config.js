@@ -1,6 +1,10 @@
 const nextConfig = {
   images: {
-    domains: ["cdn.iconscout.com", "img.icons8.com", "upload.wikimedia.org"],
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.iconscout.com" },
+      { protocol: "https", hostname: "img.icons8.com" },
+      { protocol: "https", hostname: "upload.wikimedia.org" },
+    ],
   },
 }
 
