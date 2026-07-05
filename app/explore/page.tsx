@@ -169,6 +169,15 @@ export default function ExplorePage() {
   const isBrakingPedalRef = useRef(false);
   const autoTouringResumeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const showToast = (msg: string, duration: number = 3000) => {
+    setToastMessage(msg);
+    if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
+    toastTimeoutRef.current = setTimeout(() => setToastMessage(null), duration);
+  };
+
   const { ref: skillsRef, inView: skillsInView } = useInView({ threshold: 0.1 });
 
   useEffect(() => {
@@ -250,7 +259,10 @@ export default function ExplorePage() {
 
   const handleGasDown = () => {
     if (countdown !== null) return;
-    if (!isEngineOnRef.current) return;
+    if (!isEngineOnRef.current) {
+      showToast("First start the engine to go!", 3000);
+      return;
+    }
     if (isAutoTouringRef.current) setIsAutoTouring(false);
     if (autoTouringResumeTimeoutRef.current) {
       clearTimeout(autoTouringResumeTimeoutRef.current);
@@ -499,7 +511,26 @@ export default function ExplorePage() {
   };
 
   return (
-    <main className="min-h-screen w-full bg-[#030014] relative overflow-hidden py-10">
+    <main 
+      className="min-h-screen w-full bg-[#030014] relative overflow-hidden py-10"
+      onClick={() => {
+        if (countdown === null && !isEngineOnRef.current) {
+          showToast("First start the engine to go!", 3000);
+        }
+      }}
+    >
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -50 }}
+            className="fixed top-24 left-1/2 -translate-x-1/2 z-[200] bg-gray-900/90 border border-gray-700 text-white px-6 py-3 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.2)] backdrop-blur-md font-bold tracking-wider uppercase text-sm pointer-events-none"
+          >
+            {toastMessage}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {!skillsInView && (
@@ -558,7 +589,8 @@ export default function ExplorePage() {
             className="fixed bottom-10 left-6 z-[100] flex flex-col items-start gap-4"
           >
             <button
-          onClick={() => {
+          onClick={(e) => {
+            e.stopPropagation();
             const nextState = !isEngineOn;
             setIsEngineOn(nextState);
             if (nextState) {
@@ -622,14 +654,20 @@ export default function ExplorePage() {
         <div className="flex gap-4 items-end">
             {/* Autopilot Button */}
             <button 
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 if (countdown !== null) return;
                 const nextState = !isAutoTouring;
                 setIsAutoTouring(nextState);
                 if (nextState) {
+                  if (!isEngineOn) {
+                    setIsEngineOn(true);
+                    playStartupSound();
+                  }
                   playEngineRev();
                 } else {
                   playBrakeSqueal();
+                  showToast("Driver holds the steering", 3000);
                 }
               }}
               disabled={countdown !== null}
