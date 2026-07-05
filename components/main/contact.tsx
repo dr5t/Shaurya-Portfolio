@@ -22,8 +22,9 @@ export const Contact = () => {
     setStatus("submitting");
     
     const formData = new FormData(e.currentTarget);
-    // Replace this with your actual Web3Forms access key
-    formData.append("access_key", "YOUR_WEB3FORMS_ACCESS_KEY_HERE");
+    // Securely pull the access key from environment variables
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "";
+    formData.append("access_key", accessKey);
     
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
