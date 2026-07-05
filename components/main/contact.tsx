@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { submitContactForm } from "@/app/actions/contact";
+import { countryCodes } from "@/constants/countryCodes";
 
 export const Contact = () => {
   const [showMessage, setShowMessage] = useState(false);
@@ -25,9 +26,13 @@ export const Contact = () => {
     const formData = new FormData(e.currentTarget);
     const name = formData.get("name") as string;
     const email = formData.get("email") as string;
-    const whatsapp = formData.get("whatsapp") as string;
+    const rawWhatsapp = formData.get("whatsapp") as string;
+    const countryCode = formData.get("countryCode") as string;
     const subject = formData.get("subject") as string;
     const message = formData.get("message") as string;
+
+    const whatsapp = countryCode + rawWhatsapp;
+    formData.set("whatsapp", whatsapp);
 
     // Validation: Phone must start with + and have 10-15 digits (ignoring spaces)
     const phoneRegex = /^\+[0-9]{10,15}$/;
@@ -188,16 +193,29 @@ export const Contact = () => {
 
                       <div className="flex flex-col gap-2">
                         <label htmlFor="whatsapp" className="text-sm font-medium text-gray-300">WhatsApp Number</label>
-                        <input
-                          type="tel"
-                          id="whatsapp"
-                          name="whatsapp"
-                          required
-                          pattern="^\+?[0-9\s]{10,20}$"
-                          title="Please include your country code (e.g. +91 98765 43210)"
-                          placeholder="+91 98765 43210"
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
-                        />
+                        <div className="flex gap-2">
+                          <select
+                            name="countryCode"
+                            defaultValue="+91"
+                            className="bg-white/5 border border-white/10 rounded-lg px-2 py-3 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all w-[120px]"
+                          >
+                            {countryCodes.map((c, i) => (
+                              <option key={i} value={c.code} className="bg-[#0f0b29] text-white">
+                                {c.code} ({c.name})
+                              </option>
+                            ))}
+                          </select>
+                          <input
+                            type="tel"
+                            id="whatsapp"
+                            name="whatsapp"
+                            required
+                            pattern="^[0-9\s]{5,15}$"
+                            title="Please enter a valid phone number (digits only)"
+                            placeholder="98765 43210"
+                            className="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+                          />
+                        </div>
                       </div>
 
                       <div className="flex flex-col gap-2">
