@@ -72,7 +72,7 @@ let firecrackerAudio: HTMLAudioElement | null = null;
 const playFirecracker = () => {
   try {
     if (typeof window !== 'undefined' && !firecrackerAudio) {
-      firecrackerAudio = new Audio('/firecracker.mp3');
+      firecrackerAudio = new Audio('/firecracker.wav');
     }
     if (firecrackerAudio) {
       firecrackerAudio.currentTime = 0;
