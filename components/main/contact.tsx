@@ -182,6 +182,18 @@ export const Contact = () => {
                         />
                       </div>
 
+                      <div className="flex flex-col gap-2">
+                        <label htmlFor="message" className="text-sm font-medium text-gray-300">Your Message</label>
+                        <textarea
+                          id="message"
+                          name="message"
+                          required
+                          rows={4}
+                          placeholder="Tell me about your project..."
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"
+                        />
+                      </div>
+
                       <button
                         type="submit"
                         disabled={status === "submitting"}

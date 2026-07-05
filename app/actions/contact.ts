@@ -15,11 +15,11 @@ export async function submitContactForm(formData: FormData) {
 
     const resend = new Resend(resendApiKey);
 
-    const name = formData.get("name") as string;
-    const email = formData.get("email") as string;
-    const whatsapp = formData.get("whatsapp") as string;
-    const subject = formData.get("subject") as string;
-    const message = formData.get("message") as string;
+    const name = (formData.get("name") as string) || "Not provided";
+    const email = (formData.get("email") as string) || "Not provided";
+    const whatsapp = (formData.get("whatsapp") as string) || "Not provided";
+    const subject = (formData.get("subject") as string) || "No Subject";
+    const message = (formData.get("message") as string) || "No message provided.";
 
     const { data, error } = await resend.emails.send({
       // Resend uses this default testing domain to send emails for free
