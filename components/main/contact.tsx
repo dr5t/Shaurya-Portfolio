@@ -17,18 +17,38 @@ export const Contact = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("submitting");
     
+    const formData = new FormData(e.currentTarget);
+    // Replace this with your actual Web3Forms access key
+    formData.append("access_key", "YOUR_WEB3FORMS_ACCESS_KEY_HERE");
     
-    setTimeout(() => {
-      setStatus("success");
-      setTimeout(() => {
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setStatus("success");
+        setTimeout(() => {
+          setStatus("idle");
+          setIsOpen(false);
+        }, 3000);
+      } else {
+        console.error("Error:", data);
         setStatus("idle");
-        setIsOpen(false);
-      }, 3000);
-    }, 1500);
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error submitting form", error);
+      setStatus("idle");
+      alert("Something went wrong. Please check your connection.");
+    }
   };
 
   return (
@@ -125,6 +145,7 @@ export const Contact = () => {
                         <input
                           type="text"
                           id="name"
+                          name="name"
                           required
                           placeholder="Rahul Kumar"
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
@@ -136,6 +157,7 @@ export const Contact = () => {
                         <input
                           type="email"
                           id="email"
+                          name="email"
                           required
                           placeholder="rahul@example.com"
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
@@ -147,6 +169,7 @@ export const Contact = () => {
                         <input
                           type="tel"
                           id="whatsapp"
+                          name="whatsapp"
                           required
                           placeholder="+91 98765 43210"
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
@@ -158,6 +181,7 @@ export const Contact = () => {
                         <input
                           type="text"
                           id="subject"
+                          name="subject"
                           required
                           placeholder="Project Inquiry"
                           className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
