@@ -43,9 +43,18 @@ export const Contact = () => {
     }
 
     // Validation: Prevent purely numeric local parts like 1234@gmail.com
-    const dummyEmailRegex = /^[0-9]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (dummyEmailRegex.test(email)) {
-      alert("Please enter a proper email address, not a dummy numeric one.");
+    const localPart = email.split('@')[0].toLowerCase();
+    const domainPart = email.split('@')[1]?.toLowerCase();
+    
+    // Check for purely numeric, purely repeating characters (e.g. aaaa@), or common dummy words
+    const isRepeating = /^(.)\\1+$/.test(localPart); // matches 'aaaa', '1111'
+    const isNumeric = /^[0-9]+$/.test(localPart);
+    const dummyWords = ['test', 'dummy', 'fake', 'example', 'asdf', 'qwer', 'zxcv', '1234', 'admin', 'user', 'hello', 'mail', 'email'];
+    const isDummyWord = dummyWords.some(word => localPart === word || localPart.startsWith('test') || localPart.startsWith('dummy'));
+    const dummyDomains = ['example.com', 'test.com', 'dummy.com', 'fake.com'];
+    
+    if (isRepeating || isNumeric || isDummyWord || dummyDomains.includes(domainPart)) {
+      alert("Please enter a real, personal email address. Dummy/test emails are not allowed.");
       setStatus("idle");
       return;
     }
