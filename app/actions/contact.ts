@@ -2,6 +2,15 @@
 
 import { Resend } from 'resend';
 
+const escapeHtml = (unsafe: string) => {
+  return unsafe
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+};
+
 export async function submitContactForm(formData: FormData) {
   try {
     const resendApiKey = process.env.RESEND_API_KEY;
@@ -15,11 +24,12 @@ export async function submitContactForm(formData: FormData) {
 
     const resend = new Resend(resendApiKey);
 
-    const name = (formData.get("name") as string) || "Not provided";
-    const email = (formData.get("email") as string) || "Not provided";
-    const whatsapp = (formData.get("whatsapp") as string) || "Not provided";
-    const subject = (formData.get("subject") as string) || "No Subject";
-    const message = (formData.get("message") as string) || "No message provided.";
+    const name = escapeHtml((formData.get("name") as string) || "Not provided");
+    const email = escapeHtml((formData.get("email") as string) || "Not provided");
+    const whatsapp = escapeHtml((formData.get("whatsapp") as string) || "Not provided");
+    const subject = escapeHtml((formData.get("subject") as string) || "No Subject");
+    const rawMessage = (formData.get("message") as string) || "No message provided.";
+    const message = escapeHtml(rawMessage).replace(/\n/g, '<br />');
 
     const { data, error } = await resend.emails.send({
       // Resend uses this default testing domain to send emails for free
@@ -33,7 +43,7 @@ export async function submitContactForm(formData: FormData) {
         <p><strong>WhatsApp:</strong> ${whatsapp}</p>
         <p><strong>Subject:</strong> ${subject}</p>
         <hr />
-        <p><strong>Message:</strong><br />${message.replace(/\n/g, '<br />')}</p>
+        <p><strong>Message:</strong><br />${message}</p>
       `,
     });
 

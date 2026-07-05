@@ -12,6 +12,8 @@ import "./globals.css";
 
 import { Cursor } from "@/components/main/cursor";
 
+import { DisableDevTools } from "@/components/main/disable-devtools";
+
 const inter = Inter({ 
   subsets: ["latin"],
   variable: "--font-inter", 
@@ -44,6 +46,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
           jetbrainsMono.variable
         )}
       >
+        <DisableDevTools />
         <Cursor />
         <StarsCanvas />
         <Navbar />
