@@ -32,32 +32,41 @@ export const Navbar = () => {
 
         
         <div className="hidden md:flex w-[500px] h-full flex-row items-center justify-between md:mr-20">
-          <div className="moving-border-container w-full h-auto rounded-full p-[1px]">
-            <div className="moving-border-gradient navbar-special-gradient" />
-            <div className="moving-border-content flex items-center justify-center gap-6 w-full h-auto bg-[rgba(3,0,20,0.85)] px-[20px] py-[6px] rounded-full text-gray-200 backdrop-blur-md">
-              {NAV_LINKS.map((link) => {
-                const isActive = activeLink === link.title;
-                return (
-                  <Link
-                    key={link.title}
-                    href={link.link}
-                    onClick={() => setActiveLink(link.title)}
-                    className="relative cursor-pointer transition-colors duration-300 text-sm font-medium z-10 px-4 py-2 rounded-full"
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeNavIndicator"
-                        className="absolute inset-0 bg-white/10 rounded-full z-[-1] shadow-[0_0_10px_rgba(255,255,255,0.1)]"
-                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                      />
-                    )}
-                    <span className={isActive ? "text-white" : "text-gray-400 hover:text-gray-200 transition-colors"}>
-                      {link.title}
-                    </span>
-                  </Link>
-                );
-              })}
+          <div className="relative w-full rounded-full flex items-center justify-center gap-6 px-[20px] py-[6px] text-gray-200 bg-[#030014]/30 backdrop-blur-3xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.37)]">
+            {/* The animated border mask */}
+            <div 
+              className="absolute inset-0 rounded-full pointer-events-none p-[2px] overflow-hidden"
+              style={{
+                WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                WebkitMaskComposite: "xor",
+                maskComposite: "exclude",
+              }}
+            >
+              <div className="moving-border-gradient navbar-special-gradient absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
             </div>
+
+            {NAV_LINKS.map((link) => {
+              const isActive = activeLink === link.title;
+              return (
+                <Link
+                  key={link.title}
+                  href={link.link}
+                  onClick={() => setActiveLink(link.title)}
+                  className="relative cursor-pointer transition-colors duration-300 text-sm font-medium z-10 px-4 py-2 rounded-full"
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeNavIndicator"
+                      className="absolute inset-0 bg-white/20 rounded-full z-[-1] shadow-[0_0_10px_rgba(255,255,255,0.2)]"
+                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                    />
+                  )}
+                  <span className={isActive ? "text-white font-semibold drop-shadow-md" : "text-gray-300 hover:text-white transition-colors"}>
+                    {link.title}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
 
