@@ -68,6 +68,19 @@ const playBrakeSqueal = () => {
   } catch (e) { console.error("Audio pause error", e); }
 };
 
+let firecrackerAudio: HTMLAudioElement | null = null;
+const playFirecracker = () => {
+  try {
+    if (typeof window !== 'undefined' && !firecrackerAudio) {
+      firecrackerAudio = new Audio('/firecracker.mp3');
+    }
+    if (firecrackerAudio) {
+      firecrackerAudio.currentTime = 0;
+      firecrackerAudio.play().catch(e => console.error("Firecracker error", e));
+    }
+  } catch (e) { console.error("Audio error", e); }
+};
+
 const fireConfetti = () => {
   const duration = 3 * 1000;
   const animationEnd = Date.now() + duration;
@@ -263,6 +276,10 @@ export default function ExplorePage() {
       showToast("First start the engine to go!", 3000);
       return;
     }
+    if (gearRef.current === "N") {
+      showToast("Change the gear to move!", 3000);
+      return;
+    }
     if (isAutoTouringRef.current) setIsAutoTouring(false);
     if (autoTouringResumeTimeoutRef.current) {
       clearTimeout(autoTouringResumeTimeoutRef.current);
@@ -414,6 +431,7 @@ export default function ExplorePage() {
           if (isBrakingTimeoutRef.current) clearTimeout(isBrakingTimeoutRef.current);
           isBrakingTimeoutRef.current = setTimeout(() => setIsBraking(false), 800);
           fireConfetti();
+          playFirecracker();
         }
       }
 
@@ -487,8 +505,8 @@ export default function ExplorePage() {
         }
 
         if (Math.abs(velocityRef.current) > 0.1) {
-          const targetScroll = containerRef.current!.offsetTop + pt.y - window.innerHeight / 2;
-          window.scrollTo(0, window.scrollY + (targetScroll - window.scrollY) * 0.05);
+          const rect = containerRef.current!.getBoundingClientRect();
+          window.scrollTo(0, window.scrollY + rect.top + pt.y - window.innerHeight / 2);
         }
       }
 
@@ -652,8 +670,8 @@ export default function ExplorePage() {
         </div>
 
         <div className="flex gap-4 items-end">
-            {/* Autopilot Button */}
-            <button 
+            {/* Autopilot Toggle */}
+            <div 
               onClick={(e) => {
                 e.stopPropagation();
                 if (countdown !== null) return;
@@ -664,30 +682,46 @@ export default function ExplorePage() {
                     setIsEngineOn(true);
                     playStartupSound();
                   }
+                  if (gear === "N") setGear("D");
                   playEngineRev();
                 } else {
                   playBrakeSqueal();
                   showToast("Driver holds the steering", 3000);
                 }
               }}
-              disabled={countdown !== null}
-              className={`relative overflow-hidden h-14 px-6 rounded-xl font-bold text-xs tracking-widest uppercase transition-all flex items-center justify-center gap-2 backdrop-blur-md ${
+              className={`relative flex items-center h-14 px-4 rounded-xl cursor-pointer transition-all border-4 ${
                 countdown !== null 
-                  ? "bg-gray-900 text-gray-700 border-b-4 border-gray-950 cursor-not-allowed translate-y-1"
+                  ? "border-gray-900 opacity-50 cursor-not-allowed"
                   : isAutoTouring
-                  ? "bg-purple-600 text-white border-b-4 border-purple-900 shadow-[0_0_40px_rgba(147,51,234,0.8)] animate-pulse"
-                  : "bg-gray-800 text-gray-400 border-b-4 border-gray-950 hover:bg-gray-700 cursor-pointer active:border-b-0 active:translate-y-1"
+                  ? "border-purple-600 shadow-[0_0_20px_rgba(147,51,234,0.5)] bg-purple-900/30"
+                  : "border-gray-800 bg-gray-900 hover:border-gray-700"
               }`}
             >
-              {isAutoTouring ? "Auto ON" : "Auto"}
-            </button>
+              <span className={`mr-4 font-bold text-xs tracking-widest uppercase ${isAutoTouring ? 'text-purple-400' : 'text-gray-500'}`}>
+                {isAutoTouring ? 'Auto ON' : 'Auto OFF'}
+              </span>
+              <div className={`w-12 h-6 rounded-full relative transition-colors ${isAutoTouring ? 'bg-purple-600' : 'bg-gray-700'}`}>
+                <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-transform ${isAutoTouring ? 'left-1 translate-x-6' : 'left-1'}`} />
+              </div>
+            </div>
 
             {/* Gearbox */}
             <div className="flex flex-col bg-gray-900 p-2 rounded-2xl border-4 border-gray-800 shadow-[0_5px_15px_rgba(0,0,0,0.5)]">
               {(["R", "N", "D"] as const).map(g => (
                 <button
                   key={g}
-                  onClick={() => setGear(g)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setGear(g);
+                    if (g !== "N") {
+                      if (!isEngineOnRef.current) {
+                        showToast("First start the engine to go!", 3000);
+                        return;
+                      }
+                      playEngineRev();
+                      velocityRef.current = g === "D" ? 3 : -2;
+                    }
+                  }}
                   className={`w-10 h-10 rounded-xl font-black text-lg flex items-center justify-center transition-all ${
                     gear === g 
                       ? g === "R" ? "bg-red-500 text-white shadow-[0_0_15px_rgba(239,68,68,0.6)]" 
