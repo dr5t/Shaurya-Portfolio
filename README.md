@@ -68,6 +68,7 @@ dr5t-portfolio/
   |- .eslintrc.json
   |- .gitignore
   |- .markdownlint.json
+  |- create_sound.js
   |- netlify.toml
   |- next.config.js
   |- package-lock.json
