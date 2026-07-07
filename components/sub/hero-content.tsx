@@ -32,7 +32,7 @@ const HeroContent = () => {
       animate="visible"
       className="flex flex-col md:flex-row items-center justify-center px-5 md:px-20 mt-20 w-full z-[20]"
     >
-      <div className="h-full w-full flex flex-col gap-5 justify-center m-auto text-center md:text-start">
+      <div className="w-full flex flex-col gap-5 justify-center m-auto text-center md:text-start">
         <motion.div
           variants={slideInFromTop}
           className="moving-border-container Welcome-box py-[1px] px-[1px] border border-[#7042f88b] opacity-[0.9] rounded-full overflow-hidden"

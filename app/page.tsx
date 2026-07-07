@@ -9,7 +9,7 @@ import { Contact } from "@/components/main/contact";
 
 export default function Home() {
   return (
-    <main className="h-full w-full max-w-[100vw] overflow-x-hidden">
+    <main className="w-full max-w-[100vw] overflow-x-hidden">
       <div className="flex flex-col gap-20">
         <Hero />
         <Skills />
