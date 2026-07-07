@@ -138,15 +138,15 @@ const HeroContent = () => {
               x: { type: "tween", ease: [0.68, -0.6, 0.32, 1.6] as any, duration: 0.6 },
               y: { type: "tween", ease: [0.68, -0.6, 0.32, 1.6] as any, duration: 0.6 }
             }}
-            className="w-[90%] max-w-[500px] h-auto moving-border-container rounded-[30px] pointer-events-auto shadow-[0_0_80px_rgba(112,66,248,0.5)] relative overflow-hidden"
+            className="w-[90%] max-w-[500px] h-auto max-h-[85vh] moving-border-container rounded-[30px] pointer-events-auto shadow-[0_0_80px_rgba(112,66,248,0.5)] relative overflow-hidden flex flex-col"
           >
             <div className="moving-border-gradient transition-opacity duration-500" />
-            <div className="moving-border-content rounded-[30px] p-10 bg-[#030014]/30 backdrop-blur-2xl relative z-10 w-full h-full">
+            <div className="moving-border-content rounded-[30px] p-6 md:p-10 bg-[#030014]/30 backdrop-blur-2xl relative z-10 w-full h-full overflow-y-auto">
             
             <button 
               onClick={() => setIsOpen(false)}
               aria-label="Close"
-              className="absolute top-6 right-6 p-2 rounded-full bg-[#7042f820] text-white hover:bg-[#7042f840] transition-colors z-[101]"
+              className="absolute top-4 right-4 md:top-6 md:right-6 p-2 rounded-full bg-[#7042f820] text-white hover:bg-[#7042f840] transition-colors z-[101]"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className="w-5 h-5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -156,7 +156,7 @@ const HeroContent = () => {
             <div className="flex flex-col gap-8">
               
               <div>
-                <h2 className="text-4xl font-black text-white mb-2 leading-tight">About Me</h2>
+                <h2 className="text-3xl md:text-4xl font-black text-white mb-2 leading-tight pr-8">About Me</h2>
                 <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm uppercase tracking-wider">Shaurya Tiwari • Software Developer</p>
               </div>
 
