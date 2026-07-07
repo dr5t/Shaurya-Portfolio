@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { Github, Linkedin, Youtube, ArrowUpRight } from "lucide-react";
+import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 
 export interface FeedItem {
   id: string;
@@ -33,11 +33,11 @@ interface FeedMarqueeProps {
 const PlatformIcon = ({ platform }: { platform: FeedItem["platform"] }) => {
   switch (platform) {
     case "GitHub":
-      return <Github className="w-4 h-4 text-white" />;
+      return <FaGithub className="w-4 h-4 text-white" />;
     case "LinkedIn":
-      return <Linkedin className="w-4 h-4 text-blue-400" />;
+      return <FaLinkedin className="w-4 h-4 text-blue-400" />;
     case "YouTube":
-      return <Youtube className="w-4 h-4 text-red-500" />;
+      return <FaYoutube className="w-4 h-4 text-red-500" />;
     default:
       return null;
   }
@@ -73,7 +73,7 @@ export const FeedMarquee = ({ items }: FeedMarqueeProps) => {
                 {timeAgo(item.date)}
               </span>
             </div>
-            <ArrowUpRight className="w-4 h-4 text-gray-600 group-hover/item:text-cyan-400 transition-colors" />
+            <FiArrowUpRight className="w-4 h-4 text-gray-600 group-hover/item:text-cyan-400 transition-colors" />
           </a>
         ))}
       </div>
