@@ -59,6 +59,36 @@ async function getRssFeed(url: string, platform: PlatformType): Promise<FeedItem
   }
 }
 
+// Fetch Bluesky feed via their public API
+async function getBlueskyFeed(): Promise<FeedItem[]> {
+  try {
+    const res = await fetch("https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=dr5t.bsky.social&limit=3", {
+      next: { revalidate: 3600 }
+    });
+    
+    if (!res.ok) return [];
+    
+    const data = await res.json();
+    return data.feed.map((item: any) => {
+      // Create a URL from the at-uri
+      const postUri = item.post.uri; // e.g., at://did:plc:.../app.bsky.feed.post/...
+      const postId = postUri.split('/').pop();
+      const url = `https://bsky.app/profile/${item.post.author.handle}/post/${postId}`;
+      
+      return {
+        id: `Bluesky-${postId}`,
+        platform: "Bluesky" as PlatformType,
+        title: item.post.record.text.slice(0, 50) + (item.post.record.text.length > 50 ? "..." : ""),
+        url: url,
+        date: item.post.indexedAt
+      };
+    });
+  } catch (error) {
+    console.error("Error fetching Bluesky feed:", error);
+    return [];
+  }
+}
+
 // Read the local JSON file for LinkedIn/YouTube and others
 function getLocalFeed(): FeedItem[] {
   try {
@@ -66,7 +96,7 @@ function getLocalFeed(): FeedItem[] {
     if (fs.existsSync(filePath)) {
       const fileContents = fs.readFileSync(filePath, "utf8");
       // Filter out automated platforms from the local feed to avoid duplicates
-      const automatedPlatforms = ["GitHub", "Medium", "CodePen", "Mastodon"];
+      const automatedPlatforms = ["GitHub", "Medium", "CodePen", "Mastodon", "Bluesky"];
       const allLocal = JSON.parse(fileContents);
       return allLocal.filter((item: FeedItem) => !automatedPlatforms.includes(item.platform));
     }
@@ -81,12 +111,14 @@ export const RealtimeFeed = async () => {
     githubFeed,
     mediumFeed,
     mastodonFeed,
-    codepenFeed
+    codepenFeed,
+    blueskyFeed
   ] = await Promise.all([
     getGithubFeed(),
     getRssFeed("https://medium.com/feed/@dr5t", "Medium"),
     getRssFeed("https://mastodon.social/@dr5t.rss", "Mastodon"),
-    getRssFeed("https://codepen.io/dr5t/public/feed", "CodePen")
+    getRssFeed("https://codepen.io/dr5t/public/feed", "CodePen"),
+    getBlueskyFeed()
   ]);
 
   const localFeed = getLocalFeed();
@@ -97,6 +129,7 @@ export const RealtimeFeed = async () => {
     ...mediumFeed,
     ...mastodonFeed,
     ...codepenFeed,
+    ...blueskyFeed,
     ...localFeed
   ].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
