@@ -105,7 +105,7 @@ export const Terminal = () => {
 
   return (
     <section id="terminal" className="flex flex-col items-center justify-center py-20 w-full relative z-[20]">
-      <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-10">
+      <h1 className="text-3xl md:text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-10 text-center">
         Interactive Terminal
       </h1>
 
@@ -121,7 +121,7 @@ export const Terminal = () => {
         }}
       >
         
-        <div className="bg-[#0f0b29]/80 backdrop-blur-xl w-full h-[450px] flex flex-col rounded-xl border border-[#7042f850] shadow-[0_0_40px_rgba(112,66,248,0.15)] overflow-hidden">
+        <div className="bg-[#0f0b29]/80 backdrop-blur-xl w-full h-[60vh] min-h-[350px] md:h-[450px] flex flex-col rounded-xl border border-[#7042f850] shadow-[0_0_40px_rgba(112,66,248,0.15)] overflow-hidden">
           
           
           <div className="flex items-center px-4 py-3 bg-[#030014] border-b border-[#7042f830] shrink-0">

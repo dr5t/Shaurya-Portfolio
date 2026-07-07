@@ -607,7 +607,7 @@ export default function ExplorePage() {
             initial={{ opacity: 0, y: 50 }} 
             animate={{ opacity: 1, y: 0 }} 
             exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-10 left-6 z-[100] flex flex-col items-start gap-4"
+            className="fixed bottom-10 left-6 z-[100] flex flex-col items-start gap-4 scale-75 md:scale-100 origin-bottom-left"
           >
             <button
           onClick={(e) => {
@@ -657,7 +657,7 @@ export default function ExplorePage() {
             initial={{ opacity: 0, y: 50 }} 
             animate={{ opacity: 1, y: 0 }} 
             exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-10 right-6 z-[100] flex flex-col items-end gap-4"
+            className="fixed bottom-10 right-6 z-[100] flex flex-col items-end gap-4 scale-75 md:scale-100 origin-bottom-right"
           >
 
             <div className="flex items-end gap-6 bg-gradient-to-t from-gray-900 to-gray-950 p-4 pr-6 rounded-[2rem] border-2 border-gray-800 shadow-[0_10px_40px_rgba(0,0,0,0.9)] backdrop-blur-xl">

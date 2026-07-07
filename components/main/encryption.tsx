@@ -84,7 +84,7 @@ export const Encryption = () => {
           variants={slideInFromTop}
           initial="hidden"
           animate="visible"
-          className="text-[40px] font-medium text-center text-gray-200"
+          className="text-3xl md:text-[40px] font-medium text-center text-gray-200"
         >
           Performance{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
@@ -130,7 +130,7 @@ export const Encryption = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.5, y: 20 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="flex gap-6 mt-4 p-6 bg-[#030014]/80 backdrop-blur-3xl border border-[#7042f850] rounded-[30px] shadow-[0_0_50px_rgba(112,66,248,0.3)] z-[30]"
+              className="flex flex-wrap justify-center gap-6 mt-4 p-6 bg-[#030014]/80 backdrop-blur-3xl border border-[#7042f850] rounded-[30px] shadow-[0_0_50px_rgba(112,66,248,0.3)] z-[30]"
             >
               {SOCIALS.map(({ link, name, icon: Icon }) => (
                 <Link

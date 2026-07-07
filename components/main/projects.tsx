@@ -7,7 +7,7 @@ export const Projects = () => {
       id="projects"
       className="flex flex-col items-center justify-center py-10"
     >
-      <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 pb-10 pt-4">
+      <h1 className="text-3xl md:text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 pb-10 pt-4">
         My Projects
       </h1>
       <div className="h-full w-full flex flex-row overflow-x-auto snap-x snap-mandatory gap-6 px-10 pb-10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">

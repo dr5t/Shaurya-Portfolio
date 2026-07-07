@@ -24,7 +24,7 @@ export const Experience = () => {
       id="experience"
       className="flex flex-col items-center justify-center py-10 pb-20 w-full relative z-[20]"
     >
-      <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 pb-10 pt-4">
+      <h1 className="text-3xl md:text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 pb-10 pt-4 text-center">
         My Experience & Journey
       </h1>
 
