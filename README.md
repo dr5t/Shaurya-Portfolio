@@ -146,6 +146,7 @@ Useful resources and dependencies that are used in Portfolio.
 - [eslint](https://www.npmjs.com/package/eslint): ^9.14.0
 - [eslint-config-next](https://www.npmjs.com/package/eslint-config-next): 16.2.4
 - [framer-motion](https://www.npmjs.com/package/framer-motion): ^12.38.0
+- [lucide-react](https://www.npmjs.com/package/lucide-react): ^1.23.0
 - [next](https://www.npmjs.com/package/next): ^16.2.10
 - [postcss](https://www.npmjs.com/package/postcss): ^8
 - [react](https://www.npmjs.com/package/react): 19.2.5
