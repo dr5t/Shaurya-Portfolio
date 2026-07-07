@@ -1,4 +1,5 @@
 import HeroContent from "@/components/sub/hero-content";
+import { Meteors } from "@/components/sub/meteors";
 
 export const Hero = () => {
   return (
@@ -12,7 +13,7 @@ export const Hero = () => {
       >
         <source src="/videos/blackhole.webm" type="video/webm" />
       </video>
-
+      <Meteors number={20} />
       <HeroContent />
     </div>
   );
