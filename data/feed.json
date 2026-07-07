@@ -1,16 +1,79 @@
 [
   {
-    "id": "linkedin-1",
-    "platform": "LinkedIn",
-    "title": "Thrilled to share my latest full-stack portfolio built with Next.js and Tailwind! 🚀",
-    "url": "https://linkedin.com/in/tiwarishaurya",
-    "date": "2026-07-01T10:00:00Z"
-  },
-  {
     "id": "youtube-1",
     "platform": "YouTube",
     "title": "Check out my latest videos on YouTube!",
     "url": "https://www.youtube.com/@dr.5t/videos",
     "date": "2026-06-25T14:30:00Z"
+  },
+  {
+    "id": "linkedin-1",
+    "platform": "LinkedIn",
+    "title": "Excited to share my new portfolio project!",
+    "url": "https://www.linkedin.com/in/shaurya-tiwari-a5b940380",
+    "date": "2026-06-28T09:15:00Z"
+  },
+  {
+    "id": "medium-1",
+    "platform": "Medium",
+    "title": "Why Next.js is the future of web development",
+    "url": "https://medium.com/",
+    "date": "2026-07-01T10:00:00Z"
+  },
+  {
+    "id": "devpost-1",
+    "platform": "Devpost",
+    "title": "Won 1st place at EduChain Hackathon!",
+    "url": "https://devpost.com/",
+    "date": "2026-07-02T12:00:00Z"
+  },
+  {
+    "id": "bluesky-1",
+    "platform": "Bluesky",
+    "title": "Just joined Bluesky, testing the waters!",
+    "url": "https://bsky.app/",
+    "date": "2026-07-03T15:00:00Z"
+  },
+  {
+    "id": "behance-1",
+    "platform": "Behance",
+    "title": "Published a new UI/UX design case study.",
+    "url": "https://www.behance.net/",
+    "date": "2026-07-04T08:00:00Z"
+  },
+  {
+    "id": "discord-1",
+    "platform": "Discord",
+    "title": "Join my developer community Discord server!",
+    "url": "https://discord.gg/mQMcaJy2Xc",
+    "date": "2026-07-05T18:00:00Z"
+  },
+  {
+    "id": "codepen-1",
+    "platform": "CodePen",
+    "title": "Created a cool CSS-only animated background.",
+    "url": "https://codepen.io/",
+    "date": "2026-07-06T11:00:00Z"
+  },
+  {
+    "id": "mastodon-1",
+    "platform": "Mastodon",
+    "title": "Exploring decentralized social media.",
+    "url": "https://mastodon.social/",
+    "date": "2026-07-06T14:30:00Z"
+  },
+  {
+    "id": "stackoverflow-1",
+    "platform": "StackOverflow",
+    "title": "Answered a tough question on React Server Components.",
+    "url": "https://stackoverflow.com/",
+    "date": "2026-07-07T09:00:00Z"
+  },
+  {
+    "id": "google-1",
+    "platform": "Google",
+    "title": "Check out my Google Developer Profile!",
+    "url": "https://g.dev/dr5t",
+    "date": "2026-07-07T10:00:00Z"
   }
 ]

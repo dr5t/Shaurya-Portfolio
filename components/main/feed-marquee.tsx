@@ -1,36 +1,64 @@
 "use client";
 
-import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { 
+  FaGithub, 
+  FaLinkedin, 
+  FaYoutube,
+  FaMedium,
+  FaDiscord,
+  FaCodepen,
+  FaMastodon,
+  FaStackOverflow,
+  FaGoogle,
+  FaBehance,
+  FaGitAlt
+} from "react-icons/fa";
+import { SiDevpost, SiBluesky } from "react-icons/si";
 import { FiArrowUpRight } from "react-icons/fi";
+
+export type PlatformType = 
+  | "GitHub" 
+  | "LinkedIn" 
+  | "YouTube" 
+  | "Medium"
+  | "Devpost"
+  | "Git"
+  | "Bluesky"
+  | "Behance"
+  | "Discord"
+  | "CodePen"
+  | "Mastodon"
+  | "StackOverflow"
+  | "Google";
 
 export interface FeedItem {
   id: string;
-  platform: "GitHub" | "LinkedIn" | "YouTube" | "Instagram";
+  platform: PlatformType;
   title: string;
   url: string;
   date: string;
 }
 
-const timeAgo = (date: string) => {
-  const seconds = Math.floor((new Date().getTime() - new Date(date).getTime()) / 1000);
-  let interval = seconds / 31536000;
-  if (interval > 1) return Math.floor(interval) + " years ago";
-  interval = seconds / 2592000;
-  if (interval > 1) return Math.floor(interval) + " months ago";
-  interval = seconds / 86400;
-  if (interval > 1) return Math.floor(interval) + " days ago";
-  interval = seconds / 3600;
-  if (interval > 1) return Math.floor(interval) + " hours ago";
-  interval = seconds / 60;
-  if (interval > 1) return Math.floor(interval) + " minutes ago";
-  return Math.floor(seconds) + " seconds ago";
+const timeAgo = (dateString: string) => {
+  const date = new Date(dateString);
+  const now = new Date();
+  const seconds = Math.round((now.getTime() - date.getTime()) / 1000);
+  
+  if (seconds < 60) return "Just now";
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.round(hours / 24);
+  if (days < 30) return `${days}d ago`;
+  return date.toLocaleDateString();
 };
 
 interface FeedMarqueeProps {
   items: FeedItem[];
 }
 
-const PlatformIcon = ({ platform }: { platform: FeedItem["platform"] }) => {
+const PlatformIcon = ({ platform }: { platform: PlatformType }) => {
   switch (platform) {
     case "GitHub":
       return <FaGithub className="w-4 h-4 text-white" />;
@@ -38,6 +66,26 @@ const PlatformIcon = ({ platform }: { platform: FeedItem["platform"] }) => {
       return <FaLinkedin className="w-4 h-4 text-blue-400" />;
     case "YouTube":
       return <FaYoutube className="w-4 h-4 text-red-500" />;
+    case "Medium":
+      return <FaMedium className="w-4 h-4 text-white" />;
+    case "Devpost":
+      return <SiDevpost className="w-4 h-4 text-blue-600" />;
+    case "Git":
+      return <FaGitAlt className="w-4 h-4 text-orange-500" />;
+    case "Bluesky":
+      return <SiBluesky className="w-4 h-4 text-blue-400" />;
+    case "Behance":
+      return <FaBehance className="w-4 h-4 text-blue-500" />;
+    case "Discord":
+      return <FaDiscord className="w-4 h-4 text-indigo-400" />;
+    case "CodePen":
+      return <FaCodepen className="w-4 h-4 text-white" />;
+    case "Mastodon":
+      return <FaMastodon className="w-4 h-4 text-purple-500" />;
+    case "StackOverflow":
+      return <FaStackOverflow className="w-4 h-4 text-orange-400" />;
+    case "Google":
+      return <FaGoogle className="w-4 h-4 text-white" />;
     default:
       return null;
   }
