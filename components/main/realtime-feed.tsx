@@ -1,7 +1,10 @@
 import React from "react";
-import { FeedMarquee, FeedItem } from "./feed-marquee";
+import { FeedMarquee, FeedItem, PlatformType } from "./feed-marquee";
 import fs from "fs";
 import path from "path";
+import Parser from "rss-parser";
+
+const parser = new Parser();
 
 // Fetch GitHub events directly from the API
 async function getGithubFeed(): Promise<FeedItem[]> {
@@ -21,7 +24,7 @@ async function getGithubFeed(): Promise<FeedItem[]> {
       .slice(0, 5) // Get latest 5
       .map((event: any) => ({
         id: event.id,
-        platform: "GitHub",
+        platform: "GitHub" as PlatformType,
         title: event.type === "PushEvent" 
           ? `Pushed to ${event.repo.name}` 
           : `Created ${event.repo.name}`,
@@ -34,13 +37,38 @@ async function getGithubFeed(): Promise<FeedItem[]> {
   }
 }
 
-// Read the local JSON file for LinkedIn/YouTube
+// Fetch generic RSS feeds
+async function getRssFeed(url: string, platform: PlatformType): Promise<FeedItem[]> {
+  try {
+    const res = await fetch(url, { next: { revalidate: 3600 } });
+    if (!res.ok) return [];
+    
+    const xml = await res.text();
+    const feed = await parser.parseString(xml);
+    
+    return feed.items.slice(0, 3).map(item => ({
+      id: `${platform}-${item.guid || item.link}`,
+      platform,
+      title: item.title || `New update on ${platform}`,
+      url: item.link || "",
+      date: item.isoDate || item.pubDate || new Date().toISOString()
+    }));
+  } catch (error) {
+    console.error(`Error fetching ${platform} RSS:`, error);
+    return [];
+  }
+}
+
+// Read the local JSON file for LinkedIn/YouTube and others
 function getLocalFeed(): FeedItem[] {
   try {
     const filePath = path.join(process.cwd(), "data", "feed.json");
     if (fs.existsSync(filePath)) {
       const fileContents = fs.readFileSync(filePath, "utf8");
-      return JSON.parse(fileContents);
+      // Filter out automated platforms from the local feed to avoid duplicates
+      const automatedPlatforms = ["GitHub", "Medium", "CodePen", "Mastodon"];
+      const allLocal = JSON.parse(fileContents);
+      return allLocal.filter((item: FeedItem) => !automatedPlatforms.includes(item.platform));
     }
   } catch (error) {
     console.error("Error reading local feed:", error);
@@ -49,11 +77,28 @@ function getLocalFeed(): FeedItem[] {
 }
 
 export const RealtimeFeed = async () => {
-  const githubFeed = await getGithubFeed();
+  const [
+    githubFeed,
+    mediumFeed,
+    mastodonFeed,
+    codepenFeed
+  ] = await Promise.all([
+    getGithubFeed(),
+    getRssFeed("https://medium.com/feed/@dr5t", "Medium"),
+    getRssFeed("https://mastodon.social/@dr5t.rss", "Mastodon"),
+    getRssFeed("https://codepen.io/dr5t/public/feed", "CodePen")
+  ]);
+
   const localFeed = getLocalFeed();
 
   // Combine and sort by date descending
-  const allFeeds = [...githubFeed, ...localFeed].sort(
+  const allFeeds = [
+    ...githubFeed, 
+    ...mediumFeed,
+    ...mastodonFeed,
+    ...codepenFeed,
+    ...localFeed
+  ].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
