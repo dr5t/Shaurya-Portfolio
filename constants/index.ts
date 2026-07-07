@@ -311,7 +311,7 @@ export const FOOTER_DATA = [
       {
         name: "YouTube",
         icon: FaYoutube,
-        link: "https://youtube.com",
+        link: "https://www.youtube.com/@dr.5t/videos",
       },
       {
         name: "GitHub",
