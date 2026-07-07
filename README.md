@@ -154,6 +154,7 @@ Useful resources and dependencies that are used in Portfolio.
 - [react-icons](https://www.npmjs.com/package/react-icons): ^5.6.0
 - [react-intersection-observer](https://www.npmjs.com/package/react-intersection-observer): ^10.0.3
 - [resend](https://www.npmjs.com/package/resend): ^6.17.1
+- [rss-parser](https://www.npmjs.com/package/rss-parser): ^3.13.0
 - [tailwind-merge](https://www.npmjs.com/package/tailwind-merge): ^3.5.0
 - [tailwindcss](https://www.npmjs.com/package/tailwindcss): ^3.3.0
 - [three](https://www.npmjs.com/package/three): ^0.184.0
