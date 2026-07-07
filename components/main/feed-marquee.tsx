@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import React from "react";
 import { Github, Linkedin, Youtube, ArrowUpRight } from "lucide-react";
 
 export interface FeedItem {

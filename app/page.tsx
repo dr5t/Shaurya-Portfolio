@@ -7,11 +7,14 @@ import { GithubStats } from "@/components/main/github-stats";
 import { Terminal } from "@/components/main/terminal";
 import { Contact } from "@/components/main/contact";
 
+import { RealtimeFeed } from "@/components/main/realtime-feed";
+
 export default function Home() {
   return (
     <main className="w-full max-w-[100vw] overflow-x-hidden">
       <div className="flex flex-col gap-20">
         <Hero />
+        <RealtimeFeed />
         <Skills />
         <Encryption />
         <Projects />
