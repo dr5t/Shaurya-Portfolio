@@ -20,6 +20,7 @@ const config: Config = {
       },
       animation: {
         meteor: "meteor 5s linear infinite",
+        marquee: "marquee 40s linear infinite",
       },
       keyframes: {
         meteor: {
@@ -29,6 +30,10 @@ const config: Config = {
             transform: "rotate(215deg) translateX(-1000px)",
             opacity: "0",
           },
+        },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(calc(-100% - 1rem))" },
         },
       },
     },

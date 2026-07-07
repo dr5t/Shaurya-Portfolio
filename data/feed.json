@@ -1,0 +1,16 @@
+[
+  {
+    "id": "linkedin-1",
+    "platform": "LinkedIn",
+    "title": "Thrilled to share my latest full-stack portfolio built with Next.js and Tailwind! 🚀",
+    "url": "https://linkedin.com/in/tiwarishaurya",
+    "date": "2026-07-01T10:00:00Z"
+  },
+  {
+    "id": "youtube-1",
+    "platform": "YouTube",
+    "title": "Building a Realtime Social Feed with Next.js",
+    "url": "https://youtube.com/@shaurya_tiwari",
+    "date": "2026-06-25T14:30:00Z"
+  }
+]
