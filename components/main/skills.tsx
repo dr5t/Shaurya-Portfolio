@@ -19,7 +19,7 @@ export default function Skills() {
     >
       <SkillText />
 
-      <div className="flex flex-row justify-center flex-wrap mt-4 gap-5 items-center">
+      <div className="flex flex-row justify-center flex-wrap mt-4 gap-3 md:gap-5 items-center px-4 md:px-0">
         {SKILL_DATA.map((skill, i) => (
           <SkillDataProvider
             key={skill.skill_name}
@@ -32,7 +32,7 @@ export default function Skills() {
         ))}
       </div>
 
-      <div className="flex flex-row justify-center flex-wrap mt-4 gap-5 items-center">
+      <div className="flex flex-row justify-center flex-wrap mt-4 gap-3 md:gap-5 items-center px-4 md:px-0">
         {FRONTEND_SKILL.map((skill, i) => (
           <SkillDataProvider
             key={skill.skill_name}
@@ -45,7 +45,7 @@ export default function Skills() {
         ))}
       </div>
 
-      <div className="flex flex-row justify-center flex-wrap mt-4 gap-5 items-center">
+      <div className="flex flex-row justify-center flex-wrap mt-4 gap-3 md:gap-5 items-center px-4 md:px-0">
         {BACKEND_SKILL.map((skill, i) => (
           <SkillDataProvider
             key={skill.skill_name}
@@ -58,7 +58,7 @@ export default function Skills() {
         ))}
       </div>
 
-      <div className="flex flex-row justify-center flex-wrap mt-4 gap-5 items-center">
+      <div className="flex flex-row justify-center flex-wrap mt-4 gap-3 md:gap-5 items-center px-4 md:px-0">
         {FULLSTACK_SKILL.map((skill, i) => (
           <SkillDataProvider
             key={skill.skill_name}
@@ -71,7 +71,7 @@ export default function Skills() {
         ))}
       </div>
 
-      <div className="flex flex-row justify-center flex-wrap mt-4 gap-5 items-center">
+      <div className="flex flex-row justify-center flex-wrap mt-4 gap-3 md:gap-5 items-center px-4 md:px-0">
         {OTHER_SKILL.map((skill, i) => (
           <SkillDataProvider
             key={skill.skill_name}
