@@ -13,6 +13,7 @@ import "./globals.css";
 import { Cursor } from "@/components/main/cursor";
 
 import { DisableDevTools } from "@/components/main/disable-devtools";
+import { MobileAlert } from "@/components/main/mobile-alert";
 
 const inter = Inter({ 
   subsets: ["latin"],
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
         )}
       >
         <DisableDevTools />
+        <MobileAlert />
         <Cursor />
         <StarsCanvas />
         <Navbar />
