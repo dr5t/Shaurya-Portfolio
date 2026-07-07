@@ -64,6 +64,8 @@ dr5t-portfolio/
     |-- countryCodes.json
     |-- countryCodes.ts
     |-- index.ts
+  |- data/
+    |-- feed.json
   |- lib/
     |-- motion.ts
     |-- utils.ts
