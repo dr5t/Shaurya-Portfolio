@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { EXPERIENCE } from "@/constants";
 import Image from "next/image";
 import Link from "next/link";
+import { CornerButton } from "@/components/sub/corner-button";
 
 export const Experience = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -119,23 +120,26 @@ export const Experience = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="w-full md:w-auto"
           >
-            <Link
+            <CornerButton
+              as={Link}
               href="/explore"
-              className="w-full py-4 px-10 bg-[#030014]/90 border-2 border-cyan-400/50 rounded-full font-bold text-white flex items-center justify-center gap-3 hover:bg-cyan-500/10 hover:border-cyan-400 hover:scale-105 transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] group relative overflow-hidden backdrop-blur-xl"
+              accentColor="#06b6d4"
+              className="w-full font-bold"
+              icon={
+                <svg 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  fill="none" 
+                  viewBox="0 0 24 24" 
+                  strokeWidth={2.5} 
+                  stroke="currentColor" 
+                  className="w-5 h-5 stroke-current fill-none transition-transform group-hover:translate-x-1"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              }
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <span className="relative z-10 text-lg text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Explore All Experiences</span>
-              <svg 
-                xmlns="http://www.w3.org/2000/svg" 
-                fill="none" 
-                viewBox="0 0 24 24" 
-                strokeWidth={2.5} 
-                stroke="currentColor" 
-                className="w-5 h-5 text-cyan-400 group-hover:translate-x-1 transition-transform relative z-10"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </Link>
+              Explore All Experiences
+            </CornerButton>
           </motion.div>
         </div>
       </div>

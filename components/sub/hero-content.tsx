@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { slideInFromLeft, slideInFromRight, slideInFromTop } from "@/lib/motion";
 import Image from "next/image";
 import { LiquidMetalButton } from "./liquid-metal-button";
+import { CornerButton } from "./corner-button";
 
 const HeroContent = () => {
   const [mounted, setMounted] = useState(false);
@@ -177,18 +178,19 @@ const HeroContent = () => {
 
               
               <div className="flex pt-4 border-t border-[#7042f830] w-full">
-                <LiquidMetalButton
+                <CornerButton
+                  as="button"
                   onClick={() => window.open("/resume.pdf", "_blank", "noopener,noreferrer")}
-                  className="w-full"
-                  size="md"
+                  className="w-full font-bold"
+                  accentColor="#a855f7"
                   icon={
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5 stroke-current fill-none">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
                     </svg>
                   }
                 >
                   Download my Resume
-                </LiquidMetalButton>
+                </CornerButton>
               </div>
             </div>
             </div>

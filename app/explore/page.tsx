@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import confetti from "canvas-confetti";
 import { AMBASSADOR_ROLES, INTERNSHIPS } from "@/constants";
+import { AnimatedButton } from "@/components/sub/animated-button";
 
 const STOPS = [
   ...AMBASSADOR_ROLES.map(r => ({ ...r, type: "role", category: "Community Leadership" })),
@@ -914,19 +915,19 @@ export default function ExplorePage() {
         <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 mb-10 text-center uppercase tracking-widest">
           Professional Skills
         </h2>
-        <div className="flex flex-wrap justify-center gap-4">
+        <div className="grid grid-cols-2 gap-2.5 md:flex md:flex-wrap md:justify-center md:gap-4">
           {[
             "Community Leadership", "Technical Mentorship", "Public Speaking",
             "Event Management", "Cloud Computing (AWS)", "Full Stack Development",
             "Software Development", "Web Development", "Technical Documentation",
             "Team Collaboration", "Project Management", "Problem Solving"
           ].map((skill, index) => (
-            <div 
+            <AnimatedButton
               key={index}
-              className="px-6 py-3 rounded-full bg-[#030014]/80 border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-400/10 transition-all hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] shadow-[0_4px_20px_rgba(0,0,0,0.5)] backdrop-blur-md cursor-default"
+              className="w-full md:w-auto px-3 py-2 md:px-6 md:py-3 text-xs md:text-sm rounded-full bg-[#030014]/80 border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-400/10 transition-all hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] shadow-[0_4px_20px_rgba(0,0,0,0.5)] backdrop-blur-md text-gray-300 font-semibold cursor-default"
             >
-              <span className="text-gray-300 font-medium text-sm tracking-wide">{skill}</span>
-            </div>
+              {skill}
+            </AnimatedButton>
           ))}
         </div>
       </div>
