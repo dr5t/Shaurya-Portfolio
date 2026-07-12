@@ -54,8 +54,8 @@ const HeroContent = () => {
           className="moving-border-container Welcome-box py-[1px] px-[1px] border border-[#7042f88b] opacity-[0.9] rounded-full overflow-hidden"
         >
           <div className="moving-border-gradient" />
-          <div className="moving-border-content px-[20px] py-[10px] rounded-full flex items-center justify-center gap-2">
-            <h1 className="Welcome-text text-[13px]">
+          <div className="moving-border-content px-3 py-1.5 md:px-[20px] md:py-[10px] rounded-full flex items-center justify-center gap-2">
+            <h1 className="Welcome-text text-[10px] md:text-[13px]">
               Fullstack Developer Portfolio
             </h1>
           </div>
