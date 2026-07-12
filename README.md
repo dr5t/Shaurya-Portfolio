@@ -134,6 +134,7 @@ Useful resources and dependencies that are used in Portfolio.
 
 <!--- DEPENDENCIES_START --->
 - [@heroicons/react](https://www.npmjs.com/package/@heroicons/react): ^2.2.0
+- [@paper-design/shaders-react](https://www.npmjs.com/package/@paper-design/shaders-react): ^0.0.77
 - [@react-three/drei](https://www.npmjs.com/package/@react-three/drei): ^10.7.7
 - [@react-three/fiber](https://www.npmjs.com/package/@react-three/fiber): ^9.6.1
 - [@types/canvas-confetti](https://www.npmjs.com/package/@types/canvas-confetti): ^1.9.0
