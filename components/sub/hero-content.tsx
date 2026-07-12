@@ -49,31 +49,33 @@ const HeroContent = () => {
       className="flex flex-row items-center justify-center px-4 md:px-20 mt-20 w-full z-[20] gap-2 md:gap-10"
     >
       <div className="w-[58%] md:w-1/2 flex flex-col gap-3 md:gap-5 justify-center m-auto text-start">
-        <motion.div
-          variants={slideInFromTop}
-          className="moving-border-container Welcome-box py-[1px] px-[1px] border border-[#7042f88b] opacity-[0.9] rounded-full overflow-hidden"
-        >
-          <div className="moving-border-gradient" />
-          <div className="moving-border-content px-3 py-1.5 md:px-[20px] md:py-[10px] rounded-full flex items-center justify-center gap-2">
-            <h1 className="Welcome-text text-[10px] md:text-[13px]">
-              Fullstack Developer Portfolio
-            </h1>
-          </div>
-        </motion.div>
-
-        <motion.div
-          variants={slideInFromLeft(0.5)}
-          className="mt-1 max-w-[600px] w-auto h-[96px] md:h-[160px] flex items-center text-start"
-        >
-          <FlipText
-            key={phraseIndex}
-            duration={1.2}
-            loop={false}
-            className="text-xl sm:text-3xl md:text-6xl font-bold text-white leading-tight"
+        <div className="flex flex-col gap-1 items-start w-full">
+          <motion.div
+            variants={slideInFromTop}
+            className="moving-border-container Welcome-box py-[1px] px-[1px] border border-[#7042f88b] opacity-[0.9] rounded-full overflow-hidden"
           >
-            {phrases[phraseIndex]}
-          </FlipText>
-        </motion.div>
+            <div className="moving-border-gradient" />
+            <div className="moving-border-content px-3 py-1.5 md:px-[20px] md:py-[10px] rounded-full flex items-center justify-center gap-2">
+              <h1 className="Welcome-text text-[10px] md:text-[13px]">
+                Fullstack Developer Portfolio
+              </h1>
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={slideInFromLeft(0.5)}
+            className="max-w-[600px] w-auto h-[96px] md:h-[160px] flex items-center text-start"
+          >
+            <FlipText
+              key={phraseIndex}
+              duration={1.2}
+              loop={false}
+              className="text-xl sm:text-3xl md:text-6xl font-bold text-white leading-tight"
+            >
+              {phrases[phraseIndex]}
+            </FlipText>
+          </motion.div>
+        </div>
 
         <motion.p
           variants={slideInFromLeft(0.8)}
