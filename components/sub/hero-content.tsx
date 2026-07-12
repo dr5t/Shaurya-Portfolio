@@ -63,16 +63,16 @@ const HeroContent = () => {
 
         <motion.div
           variants={slideInFromLeft(0.5)}
-          className="flex flex-col gap-6 mt-6 text-3xl sm:text-4xl md:text-6xl font-bold text-white max-w-[600px] w-auto h-auto leading-tight"
+          className="mt-6 max-w-[600px] w-auto h-[96px] md:h-[160px] flex items-center text-start md:text-start"
         >
-          <span>
-            Providing
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-              {" "}
-              the best{" "}
-            </span>
-            project experience.
-          </span>
+          <FlipText
+            key={phraseIndex}
+            duration={1.2}
+            loop={false}
+            className="text-3xl sm:text-4xl md:text-6xl font-bold text-white leading-tight"
+          >
+            {phrases[phraseIndex]}
+          </FlipText>
         </motion.div>
 
         <motion.p
