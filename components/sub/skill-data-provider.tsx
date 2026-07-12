@@ -44,13 +44,15 @@ export const SkillDataProvider = ({
       whileHover={{ scale: 1.3, y: -15, zIndex: 50 }}
       className="relative group flex items-center justify-center cursor-pointer pointer-events-auto"
     >
-      <Image 
-        src={`/skills/${src}`} 
-        width={width} 
-        height={height} 
-        alt={name} 
-        className="drop-shadow-[0_0_10px_rgba(112,66,248,0.3)] group-hover:drop-shadow-[0_0_20px_rgba(112,66,248,0.6)] transition-all duration-300"
-      />
+      <div className="w-[35px] h-[35px] md:w-auto md:h-auto flex items-center justify-center">
+        <Image 
+          src={`/skills/${src}`} 
+          width={width} 
+          height={height} 
+          alt={name} 
+          className="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(112,66,248,0.3)] group-hover:drop-shadow-[0_0_20px_rgba(112,66,248,0.6)] transition-all duration-300"
+        />
+      </div>
       
       <div
         className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none scale-50 group-hover:scale-100"
