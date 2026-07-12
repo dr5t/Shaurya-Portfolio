@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { submitContactForm } from "@/app/actions/contact";
 import { countryCodes } from "@/constants/countryCodes";
+import { LiquidMetalButton } from "@/components/sub/liquid-metal-button";
 
 export const Contact = () => {
   const [showMessage, setShowMessage] = useState(false);
@@ -252,10 +253,11 @@ export const Contact = () => {
                         />
                       </div>
 
-                      <button
+                      <LiquidMetalButton
                         type="submit"
                         disabled={status === "submitting"}
-                        className="w-full py-4 mt-2 button-primary rounded-lg font-bold text-white flex items-center justify-center gap-2 hover:brightness-110 transition-all disabled:opacity-70"
+                        className="w-full mt-2"
+                        size="lg"
                       >
                         {status === "submitting" ? (
                           <span className="flex items-center gap-2">
@@ -268,7 +270,7 @@ export const Contact = () => {
                         ) : (
                           "Send Message"
                         )}
-                      </button>
+                      </LiquidMetalButton>
                     </form>
                   )}
 

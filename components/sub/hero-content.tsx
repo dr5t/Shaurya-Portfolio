@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { slideInFromLeft, slideInFromRight, slideInFromTop } from "@/lib/motion";
 import Image from "next/image";
+import { LiquidMetalButton } from "./liquid-metal-button";
 
 const HeroContent = () => {
   const [mounted, setMounted] = useState(false);
@@ -67,14 +68,16 @@ const HeroContent = () => {
           Mobile, and Software development. Check out my projects and skills.
         </motion.p>
 
-        <motion.button
-          ref={buttonRef}
-          onClick={handleOpen}
-          variants={slideInFromLeft(1)}
-          className="py-2 button-primary text-center text-white cursor-pointer rounded-lg max-w-[200px] px-6 font-bold mx-auto md:mx-0"
-        >
-          Learn more
-        </motion.button>
+        <motion.div variants={slideInFromLeft(1)} className="mx-auto md:mx-0 max-w-[200px] w-full">
+          <LiquidMetalButton
+            ref={buttonRef}
+            onClick={handleOpen}
+            size="sm"
+            className="w-full"
+          >
+            Learn more
+          </LiquidMetalButton>
+        </motion.div>
       </div>
 
       <motion.div
@@ -174,17 +177,18 @@ const HeroContent = () => {
 
               
               <div className="flex pt-4 border-t border-[#7042f830] w-full">
-                <a 
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 button-primary text-center text-white cursor-pointer rounded-lg font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-[0_0_20px_rgba(112,66,248,0.2)]"
+                <LiquidMetalButton
+                  onClick={() => window.open("/resume.pdf", "_blank", "noopener,noreferrer")}
+                  className="w-full"
+                  size="md"
+                  icon={
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                  }
                 >
-                  <span>Download my Resume</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                  </svg>
-                </a>
+                  Download my Resume
+                </LiquidMetalButton>
               </div>
             </div>
             </div>

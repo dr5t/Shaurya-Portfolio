@@ -657,12 +657,13 @@ export default function ExplorePage() {
 
       <AnimatePresence>
         {!skillsInView && (
-          <motion.div 
-            initial={{ opacity: 0, y: 50 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-6 md:bottom-10 right-2 md:right-6 z-[100] flex flex-col items-end gap-3 md:gap-4 scale-[0.5] sm:scale-75 md:scale-100 origin-bottom-right"
-          >
+          <div className="fixed bottom-6 md:bottom-10 right-2 md:right-6 z-[100] scale-[0.5] sm:scale-75 md:scale-100 origin-bottom-right">
+            <motion.div 
+              initial={{ opacity: 0, y: 50 }} 
+              animate={{ opacity: 1, y: 0 }} 
+              exit={{ opacity: 0, y: 50 }}
+              className="flex flex-col items-end gap-3 md:gap-4"
+            >
 
             <div className="flex items-end gap-3 md:gap-6 bg-gradient-to-t from-gray-900 to-gray-950 p-3 md:p-4 pr-4 md:pr-6 rounded-[2rem] border-2 border-gray-800 shadow-[0_10px_40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <div className="flex flex-col gap-4 self-center pr-4">
@@ -777,10 +778,11 @@ export default function ExplorePage() {
                <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(0deg, #000 2px, transparent 2px)', backgroundSize: '100% 8px' }} />
                <span className="text-gray-400 font-black tracking-widest text-xs z-10 rotate-90">GAS</span>
             </button>
-           </div>
-      </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
 
       <motion.div 
         className="max-w-4xl mx-auto px-6 relative mt-32" 
@@ -862,8 +864,8 @@ export default function ExplorePage() {
                 <motion.div 
                   className={`absolute top-0 ${isLeft ? "left-[10%] md:left-[30%]" : "right-[10%] md:right-[30%]"} z-20`}
                   animate={{ 
-                    width: showTitle ? (isMobileDevice ? Math.min(290, window.innerWidth - 32) : 400) : 80,
-                    height: isActive ? "auto" : 80,
+                    width: showTitle ? (isMobileDevice ? Math.min(290, window.innerWidth - 32) : 400) : (isMobileDevice ? 56 : 80),
+                    height: isActive ? "auto" : (isMobileDevice ? 56 : 80),
                     zIndex: showTitle ? 40 : 20
                   }}
                   transition={{ type: "spring", stiffness: 300, damping: 25 }}
@@ -872,9 +874,9 @@ export default function ExplorePage() {
                     isActive ? "border-cyan-400 shadow-[0_0_30px_rgba(6,182,212,0.4)]" : showTitle ? "border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.3)]" : "border-white/10"
                   }`}>
 
-                    <div className="flex items-center gap-4 p-4 cursor-pointer">
-                      <div className={`w-12 h-12 rounded-full p-2 shrink-0 flex items-center justify-center border transition-colors ${showTitle ? 'bg-white/20 border-cyan-400/50' : 'bg-white/10 border-cyan-400/30'}`}>
-                        <img src={item.icon} alt={item.title} width="30" height="30" className="object-contain" />
+                    <div className="flex items-center gap-2 md:gap-4 p-2 md:p-4 cursor-pointer">
+                      <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full p-1.5 md:p-2 shrink-0 flex items-center justify-center border transition-colors ${showTitle ? 'bg-white/20 border-cyan-400/50' : 'bg-white/10 border-cyan-400/30'}`}>
+                        <img src={item.icon} alt={item.title} width={isMobileDevice ? "24" : "30"} height={isMobileDevice ? "24" : "30"} className="object-contain" />
                       </div>
                       <div className="whitespace-nowrap overflow-hidden opacity-0" style={{ opacity: showTitle ? 1 : 0, transition: "opacity 0.3s 0.2s" }}>
                         <h3 className="text-base md:text-lg font-bold text-white truncate w-[180px] md:w-[280px]">{item.title}</h3>
