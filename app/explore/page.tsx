@@ -155,6 +155,7 @@ export default function ExplorePage() {
   const pathRef = useRef<SVGPathElement>(null);
   const carRef = useRef<HTMLDivElement>(null);
 
+  const [isMobileDevice, setIsMobileDevice] = useState(false);
   const [coords, setCoords] = useState<{x: number, y: number}[]>([]);
   const [currentStopIndex, setCurrentStopIndex] = useState(-1);
   const [isMoving, setIsMoving] = useState(false);
@@ -212,6 +213,7 @@ export default function ExplorePage() {
   useEffect(() => {
     const updateCoords = () => {
       if (!containerRef.current) return;
+      setIsMobileDevice(window.innerWidth < 768);
       const containerRect = containerRef.current.getBoundingClientRect();
 
       const newCoords = stopRefs.current
@@ -603,51 +605,53 @@ export default function ExplorePage() {
 
       <AnimatePresence>
         {!skillsInView && (
-          <motion.div 
-            initial={{ opacity: 0, y: 50 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-10 left-6 z-[100] flex flex-col items-start gap-4 scale-50 sm:scale-75 md:scale-100 origin-bottom-left"
-          >
-            <button
-          onClick={(e) => {
-            e.stopPropagation();
-            const nextState = !isEngineOn;
-            setIsEngineOn(nextState);
-            if (nextState) {
-               playStartupSound();
-            } else {
-               playBrakeSqueal();
-               setIsAutoTouring(false); 
-            }
-          }}
-          className={`relative w-24 h-24 rounded-full flex flex-col items-center justify-center transition-all duration-300 border-2 border-[#111] bg-gradient-to-b from-[#2a2a2a] to-[#0a0a0a] active:scale-95 group`}
-          style={{
-            boxShadow: isEngineOn 
-              ? '0 0 50px 15px rgba(239, 68, 68, 0.5), inset 0 0 20px rgba(0,0,0,1)'
-              : '0 0 50px 15px rgba(16, 185, 129, 0.5), inset 0 0 20px rgba(0,0,0,1)'
-          }}
-        >
-          <div className="relative z-10 flex flex-col items-center gap-1">
-            <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              fill="none" 
-              viewBox="0 0 24 24" 
-              strokeWidth={3} 
-              stroke={isEngineOn ? "#ef4444" : "#10b981"} 
-              className={`w-10 h-10 transition-colors duration-300`}
-              style={{
-                filter: isEngineOn 
-                  ? 'drop-shadow(0 0 8px rgba(239,68,68,1))' 
-                  : 'drop-shadow(0 0 8px rgba(16,185,129,0.8))'
-              }}
+          <div className="fixed bottom-6 md:bottom-10 left-2 md:left-6 z-[100] scale-[0.5] sm:scale-75 md:scale-100 origin-bottom-left">
+            <motion.div 
+              initial={{ opacity: 0, y: 50 }} 
+              animate={{ opacity: 1, y: 0 }} 
+              exit={{ opacity: 0, y: 50 }}
+              className="flex flex-col items-start gap-4"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9" />
-            </svg>
+              <button
+            onClick={(e) => {
+              e.stopPropagation();
+              const nextState = !isEngineOn;
+              setIsEngineOn(nextState);
+              if (nextState) {
+                 playStartupSound();
+              } else {
+                 playBrakeSqueal();
+                 setIsAutoTouring(false); 
+              }
+            }}
+            className={`relative w-24 h-24 rounded-full flex flex-col items-center justify-center transition-all duration-300 border-2 border-[#111] bg-gradient-to-b from-[#2a2a2a] to-[#0a0a0a] active:scale-95 group`}
+            style={{
+              boxShadow: isEngineOn 
+                ? '0 0 50px 15px rgba(239, 68, 68, 0.5), inset 0 0 20px rgba(0,0,0,1)'
+                : '0 0 50px 15px rgba(16, 185, 129, 0.5), inset 0 0 20px rgba(0,0,0,1)'
+            }}
+          >
+            <div className="relative z-10 flex flex-col items-center gap-1">
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                fill="none" 
+                viewBox="0 0 24 24" 
+                strokeWidth={3} 
+                stroke={isEngineOn ? "#ef4444" : "#10b981"} 
+                className={`w-10 h-10 transition-colors duration-300`}
+                style={{
+                  filter: isEngineOn 
+                    ? 'drop-shadow(0 0 8px rgba(239,68,68,1))' 
+                    : 'drop-shadow(0 0 8px rgba(16,185,129,0.8))'
+                }}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9" />
+              </svg>
+            </div>
+            <div className="absolute inset-1 rounded-full border border-white/5 pointer-events-none" />
+          </button>
+            </motion.div>
           </div>
-          <div className="absolute inset-1 rounded-full border border-white/5 pointer-events-none" />
-        </button>
-          </motion.div>
         )}
       </AnimatePresence>
 
@@ -657,10 +661,10 @@ export default function ExplorePage() {
             initial={{ opacity: 0, y: 50 }} 
             animate={{ opacity: 1, y: 0 }} 
             exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-10 right-2 sm:right-6 z-[100] flex flex-col items-end gap-4 scale-[0.65] sm:scale-75 md:scale-100 origin-bottom-right"
+            className="fixed bottom-6 md:bottom-10 right-2 md:right-6 z-[100] flex flex-col items-end gap-3 md:gap-4 scale-[0.5] sm:scale-75 md:scale-100 origin-bottom-right"
           >
 
-            <div className="flex items-end gap-6 bg-gradient-to-t from-gray-900 to-gray-950 p-4 pr-6 rounded-[2rem] border-2 border-gray-800 shadow-[0_10px_40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+            <div className="flex items-end gap-3 md:gap-6 bg-gradient-to-t from-gray-900 to-gray-950 p-3 md:p-4 pr-4 md:pr-6 rounded-[2rem] border-2 border-gray-800 shadow-[0_10px_40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <div className="flex flex-col gap-4 self-center pr-4">
             <div className="bg-black/50 p-3 rounded-xl border border-gray-800 flex flex-col items-center min-w-[100px] shadow-inner">
               <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-1">Progress</span>
@@ -672,7 +676,7 @@ export default function ExplorePage() {
           <AnalogueSpeedometer speed={speedDisplay} />
         </div>
 
-        <div className="flex gap-4 items-end">
+        <div className="flex gap-2 md:gap-4 items-end">
             {/* Autopilot Toggle */}
             <div 
               onClick={(e) => {
@@ -827,7 +831,7 @@ export default function ExplorePage() {
             if (item.isHeader) {
               return (
                 <div key={index} className="w-full flex justify-center py-10 relative z-[60]">
-                  <h2 className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-center drop-shadow-[0_0_15px_rgba(112,66,248,0.5)] bg-[#030014]/80 backdrop-blur-md px-8 py-4 rounded-full border border-purple-500/20">
+                  <h2 className="text-xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-center drop-shadow-[0_0_15px_rgba(112,66,248,0.5)] bg-[#030014]/80 backdrop-blur-md px-5 py-2.5 md:px-8 md:py-4 rounded-full border border-purple-500/20">
                     {item.title}
                   </h2>
                 </div>
@@ -856,9 +860,9 @@ export default function ExplorePage() {
                 </div>
 
                 <motion.div 
-                  className={`absolute top-0 ${isLeft ? "left-[30%]" : "right-[30%]"} z-20`}
+                  className={`absolute top-0 ${isLeft ? "left-[10%] md:left-[30%]" : "right-[10%] md:right-[30%]"} z-20`}
                   animate={{ 
-                    width: showTitle ? 400 : 80,
+                    width: showTitle ? (isMobileDevice ? Math.min(290, window.innerWidth - 32) : 400) : 80,
                     height: isActive ? "auto" : 80,
                     zIndex: showTitle ? 40 : 20
                   }}
@@ -873,7 +877,7 @@ export default function ExplorePage() {
                         <img src={item.icon} alt={item.title} width="30" height="30" className="object-contain" />
                       </div>
                       <div className="whitespace-nowrap overflow-hidden opacity-0" style={{ opacity: showTitle ? 1 : 0, transition: "opacity 0.3s 0.2s" }}>
-                        <h3 className="text-lg font-bold text-white truncate w-[280px]">{item.title}</h3>
+                        <h3 className="text-base md:text-lg font-bold text-white truncate w-[180px] md:w-[280px]">{item.title}</h3>
                         <p className="text-cyan-400 font-bold text-xs uppercase">{item.company}</p>
                       </div>
                     </div>
