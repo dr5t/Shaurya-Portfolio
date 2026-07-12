@@ -97,13 +97,13 @@ const HeroContent = () => {
 
       <motion.div
         variants={slideInFromRight(0.8)}
-        className="w-[42%] md:w-1/2 h-full flex justify-center items-center relative"
+        className="w-[42%] md:w-1/2 h-full flex justify-end md:justify-center items-center relative"
       >
         
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute w-[150px] h-[150px] sm:w-[350px] sm:h-[350px] md:w-[550px] md:h-[550px] rounded-full border-[1px] border-[#7042f840] opacity-20 pointer-events-none"
+          className="absolute w-[140px] h-[140px] sm:w-[350px] sm:h-[350px] md:w-[550px] md:h-[550px] rounded-full border-[1px] border-[#7042f840] opacity-20 pointer-events-none"
           style={{
             background: "conic-gradient(from 0deg, transparent 0%, rgba(112,66,248,0.3) 50%, transparent 100%)",
             maskImage: "radial-gradient(circle, transparent 40%, black 100%)",
@@ -117,7 +117,7 @@ const HeroContent = () => {
           alt="work icons"
           height={650}
           width={650}
-          className="select-none relative z-10 w-full h-auto max-w-[500px] md:max-w-[650px] object-contain"
+          className="select-none relative z-10 w-full h-auto max-w-[140px] sm:max-w-[500px] md:max-w-[650px] object-contain"
         />
       </motion.div>
 
