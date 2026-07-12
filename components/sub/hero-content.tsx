@@ -6,6 +6,7 @@ import { slideInFromLeft, slideInFromRight, slideInFromTop } from "@/lib/motion"
 import Image from "next/image";
 import { LiquidMetalButton } from "./liquid-metal-button";
 import { CornerButton } from "./corner-button";
+import { FlipText } from "./flip-text";
 
 const HeroContent = () => {
   const [mounted, setMounted] = useState(false);
@@ -13,8 +14,21 @@ const HeroContent = () => {
   const [origin, setOrigin] = useState({ x: 0, y: 0 });
   const buttonRef = useRef<HTMLButtonElement>(null);
 
+  // Cycling phrases state
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const phrases = [
+    "Providing the best project experience.",
+    "Providing the fastest project experience.",
+    "Providing the cleanest project experience.",
+    "Providing the coolest project experience."
+  ];
+
   useEffect(() => {
     setMounted(true);
+    const interval = setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % phrases.length);
+    }, 4000);
+    return () => clearInterval(interval);
   }, []);
 
   const handleOpen = () => {

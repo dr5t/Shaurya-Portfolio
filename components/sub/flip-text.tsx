@@ -76,6 +76,8 @@ export function FlipText({
         >
             {words.map((word, wordIndex) => {
                 const chars = word.split("");
+                const cleanWord = word.toLowerCase().replace(/[^a-z]/g, "");
+                const isGradient = ["best", "fastest", "cleanest", "coolest"].includes(cleanWord);
 
                 return (
                     <span
@@ -97,7 +99,10 @@ export function FlipText({
                             return (
                                 <span
                                     key={charIndex}
-                                    className="flip-char inline-block relative"
+                                    className={cn(
+                                        "flip-char inline-block relative",
+                                        isGradient && "text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500"
+                                    )}
                                     data-char={char}
                                     style={
                                         {

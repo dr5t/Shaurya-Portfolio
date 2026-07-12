@@ -144,3 +144,23 @@ html {
   align-items: center;
   justify-content: center;
 }
+
+@keyframes flip-text-anim {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+.flip-char {
+  display: inline-block;
+  transform-style: preserve-3d;
+  animation: flip-text-anim var(--flip-duration) var(--flip-delay) var(--flip-iteration) cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
