@@ -161,6 +161,11 @@ html {
 .flip-char {
   display: inline-block;
   transform-style: preserve-3d;
-  animation: flip-text-anim var(--flip-duration) var(--flip-delay) var(--flip-iteration) cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  animation-name: flip-text-anim;
+  animation-duration: var(--flip-duration);
+  animation-delay: var(--flip-delay);
+  animation-iteration-count: var(--flip-iteration);
+  animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation-fill-mode: both;
 }
 

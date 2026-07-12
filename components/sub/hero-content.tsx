@@ -46,9 +46,9 @@ const HeroContent = () => {
     <motion.div
       initial="hidden"
       animate="visible"
-      className="flex flex-col md:flex-row items-center justify-center px-5 md:px-20 mt-20 w-full z-[20]"
+      className="flex flex-row items-center justify-center px-4 md:px-20 mt-20 w-full z-[20] gap-2 md:gap-10"
     >
-      <div className="w-full flex flex-col gap-5 justify-center m-auto text-center md:text-start">
+      <div className="w-[58%] md:w-1/2 flex flex-col gap-3 md:gap-5 justify-center m-auto text-start">
         <motion.div
           variants={slideInFromTop}
           className="moving-border-container Welcome-box py-[1px] px-[1px] border border-[#7042f88b] opacity-[0.9] rounded-full overflow-hidden"
@@ -63,13 +63,13 @@ const HeroContent = () => {
 
         <motion.div
           variants={slideInFromLeft(0.5)}
-          className="mt-6 max-w-[600px] w-auto h-[96px] md:h-[160px] flex items-center text-start md:text-start"
+          className="mt-6 max-w-[600px] w-auto h-[96px] md:h-[160px] flex items-center text-start"
         >
           <FlipText
             key={phraseIndex}
             duration={1.2}
             loop={false}
-            className="text-3xl sm:text-4xl md:text-6xl font-bold text-white leading-tight"
+            className="text-xl sm:text-3xl md:text-6xl font-bold text-white leading-tight"
           >
             {phrases[phraseIndex]}
           </FlipText>
@@ -77,13 +77,13 @@ const HeroContent = () => {
 
         <motion.p
           variants={slideInFromLeft(0.8)}
-          className="text-lg text-gray-400 my-5 max-w-[600px]"
+          className="text-xs sm:text-sm md:text-lg text-gray-400 my-2 md:my-5 max-w-[600px]"
         >
           I&apos;m a Full Stack Software Developer with experience in Website,
           Mobile, and Software development. Check out my projects and skills.
         </motion.p>
 
-        <motion.div variants={slideInFromLeft(1)} className="mx-auto md:mx-0 max-w-[200px] w-full">
+        <motion.div variants={slideInFromLeft(1)} className="mx-0 max-w-[120px] sm:max-w-[200px] w-full">
           <LiquidMetalButton
             ref={buttonRef}
             onClick={handleOpen}
@@ -97,13 +97,13 @@ const HeroContent = () => {
 
       <motion.div
         variants={slideInFromRight(0.8)}
-        className="w-full h-full flex justify-center items-center relative"
+        className="w-[42%] md:w-1/2 h-full flex justify-center items-center relative"
       >
         
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute w-[350px] h-[350px] md:w-[550px] md:h-[550px] rounded-full border-[1px] border-[#7042f840] opacity-20 pointer-events-none"
+          className="absolute w-[150px] h-[150px] sm:w-[350px] sm:h-[350px] md:w-[550px] md:h-[550px] rounded-full border-[1px] border-[#7042f840] opacity-20 pointer-events-none"
           style={{
             background: "conic-gradient(from 0deg, transparent 0%, rgba(112,66,248,0.3) 50%, transparent 100%)",
             maskImage: "radial-gradient(circle, transparent 40%, black 100%)",
