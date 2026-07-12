@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { LiquidMetal } from "@/components/sub/liquid-metal-button";
+import SocialFlipButton from "@/components/sub/social-flip-button";
 
 import { LINKS, NAV_LINKS, SOCIALS } from "@/constants";
 
@@ -73,17 +74,8 @@ export const Navbar = () => {
         </div>
 
         
-        <div className="hidden md:flex flex-row gap-5">
-          {SOCIALS.map(({ link, name, icon: Icon }) => (
-            <Link
-              href={link}
-              target="_blank"
-              rel="noreferrer noopener"
-              key={name}
-            >
-              <Icon className="h-6 w-6 text-white" />
-            </Link>
-          ))}
+        <div className="hidden md:flex items-center">
+          <SocialFlipButton className="p-0" />
         </div>
 
         
