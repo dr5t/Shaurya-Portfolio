@@ -221,7 +221,7 @@ portfolio-template/
 - [lucide-react](https://www.npmjs.com/package/lucide-react): ^1.23.0
 - [next](https://www.npmjs.com/package/next): ^16.2.10
 - [postcss](https://www.npmjs.com/package/postcss): ^8
-- [react](https://www.npmjs.com/package/react): 19.2.5
+- [react](https://www.npmjs.com/package/react): 19.2.6
 - [react-dom](https://www.npmjs.com/package/react-dom): 19.2.6
 - [react-icons](https://www.npmjs.com/package/react-icons): ^5.6.0
 - [react-intersection-observer](https://www.npmjs.com/package/react-intersection-observer): ^10.0.3
