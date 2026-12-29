@@ -207,11 +207,11 @@ portfolio-template/
 - [@paper-design/shaders-react](https://www.npmjs.com/package/@paper-design/shaders-react): ^0.0.77
 - [@react-three/drei](https://www.npmjs.com/package/@react-three/drei): ^10.7.7
 - [@react-three/fiber](https://www.npmjs.com/package/@react-three/fiber): ^9.6.1
+- [@tailwindcss/postcss](https://www.npmjs.com/package/@tailwindcss/postcss): ^4.3.5
 - [@types/canvas-confetti](https://www.npmjs.com/package/@types/canvas-confetti): ^1.9.0
 - [@types/node](https://www.npmjs.com/package/@types/node): ^25
 - [@types/react](https://www.npmjs.com/package/@types/react): 19.2.14
 - [@types/react-dom](https://www.npmjs.com/package/@types/react-dom): 19.2.3
-- [autoprefixer](https://www.npmjs.com/package/autoprefixer): ^10.5.0
 - [canvas-confetti](https://www.npmjs.com/package/canvas-confetti): ^1.9.4
 - [clsx](https://www.npmjs.com/package/clsx): ^2.1.1
 - [eslint](https://www.npmjs.com/package/eslint): ^9.14.0
@@ -227,7 +227,7 @@ portfolio-template/
 - [resend](https://www.npmjs.com/package/resend): ^6.17.1
 - [rss-parser](https://www.npmjs.com/package/rss-parser): ^3.13.0
 - [tailwind-merge](https://www.npmjs.com/package/tailwind-merge): ^3.5.0
-- [tailwindcss](https://www.npmjs.com/package/tailwindcss): ^3.3.0
+- [tailwindcss](https://www.npmjs.com/package/tailwindcss): ^4.3.5
 - [three](https://www.npmjs.com/package/three): ^0.184.0
 - [typescript](https://www.npmjs.com/package/typescript): ^6.0.0
 
