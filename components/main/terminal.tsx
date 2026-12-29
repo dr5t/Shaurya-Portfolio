@@ -155,7 +155,7 @@ export const Terminal = () => {
                       <pre className="whitespace-pre-wrap font-mono text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 font-medium">
                         {textToShow}
                         {isLast && isTyping && (
-                          <span className="animate-pulse bg-cyan-400 w-2 h-4 inline-block align-middle ml-1 rounded-sm" />
+                          <span className="animate-pulse bg-cyan-400 w-2 h-4 inline-block align-middle ml-1 rounded-xs" />
                         )}
                       </pre>
                     </div>
@@ -173,7 +173,7 @@ export const Terminal = () => {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  className="flex-1 bg-transparent outline-none text-gray-200 border-none focus:ring-0 p-0 m-0 caret-cyan-400"
+                  className="flex-1 bg-transparent outline-hidden text-gray-200 border-none focus:ring-0 p-0 m-0 caret-cyan-400"
                   autoComplete="off"
                   spellCheck="false"
                   disabled={isTyping}

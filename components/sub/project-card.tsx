@@ -33,7 +33,7 @@ export const ProjectCard = ({
           />
         </div>
 
-        <div className="p-4 bg-[#030014] w-full flex-grow flex flex-col gap-2">
+        <div className="p-4 bg-[#030014] w-full grow flex flex-col gap-2">
           <h1 className="text-2xl font-semibold text-white group-hover:text-[#b49bff] transition-colors">{title}</h1>
           <p className="text-gray-300 text-sm leading-relaxed">{description}</p>
         </div>

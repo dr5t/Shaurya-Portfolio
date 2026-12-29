@@ -103,7 +103,7 @@ const SocialFlipNode = ({
                 {/* Front - Letter */}
                 <div
                     className={cn(
-                        "absolute inset-0 flex items-center justify-center rounded-lg bg-neutral-100 text-lg font-bold text-neutral-800 shadow-sm dark:bg-neutral-900 dark:text-neutral-200",
+                        "absolute inset-0 flex items-center justify-center rounded-lg bg-neutral-100 text-lg font-bold text-neutral-800 shadow-xs dark:bg-neutral-900 dark:text-neutral-200",
                         frontClassName
                     )}
                     style={{ backfaceVisibility: "hidden" }}
@@ -154,7 +154,7 @@ export default function SocialFlipButton({
     return (
         <div className={cn("flex items-center justify-center gap-4", className)}>
             <div
-                className="group relative flex items-center justify-center gap-2 rounded-2xl glass-border bg-white/5 p-2 shadow-sm dark:bg-black/20"
+                className="group relative flex items-center justify-center gap-2 rounded-2xl glass-border bg-white/5 p-2 shadow-xs dark:bg-black/20"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => {
                     setIsHovered(false);

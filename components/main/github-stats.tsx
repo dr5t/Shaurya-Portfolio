@@ -159,19 +159,19 @@ export const GithubStats = () => {
                   ) : (
                     <div className="flex flex-col gap-6 flex-1 justify-center">
                       <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition-colors">
+                        <div className="bg-white/5 backdrop-blur-xs rounded-xl p-4 border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition-colors">
                           <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">{stats.stars}</span>
                           <span className="text-gray-400 text-xs font-medium mt-1 uppercase tracking-wider text-center">Total Stars</span>
                         </div>
-                        <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition-colors">
+                        <div className="bg-white/5 backdrop-blur-xs rounded-xl p-4 border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition-colors">
                           <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">{stats.repos}</span>
                           <span className="text-gray-400 text-xs font-medium mt-1 uppercase tracking-wider text-center">Repositories</span>
                         </div>
-                        <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition-colors">
+                        <div className="bg-white/5 backdrop-blur-xs rounded-xl p-4 border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition-colors">
                           <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">{stats.followers}</span>
                           <span className="text-gray-400 text-xs font-medium mt-1 uppercase tracking-wider text-center">Followers</span>
                         </div>
-                        <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition-colors">
+                        <div className="bg-white/5 backdrop-blur-xs rounded-xl p-4 border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition-colors">
                           <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">{stats.following}</span>
                           <span className="text-gray-400 text-xs font-medium mt-1 uppercase tracking-wider text-center">Following</span>
                         </div>
