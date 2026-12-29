@@ -1,35 +1,146 @@
+<div align="center">
+
 <a name="readme-top"></a>
 
-# Modern Space Theme Portfolio Template (Next.js & Three.js)
+<img src=".github/assets/banner.svg" alt="Space Theme Portfolio Template" width="100%" />
 
-<!-- Add your own hero screenshot here, e.g. ![Portfolio Preview](.github/images/img_main.png) -->
+<br />
+<br />
 
-A customizable space-themed developer portfolio built with Next.js, TypeScript, Tailwind CSS, Framer Motion, and Three.js. All personal details, project images, links, and credentials have been replaced with generic placeholders so you can make it your own.
+[![Next.js](https://img.shields.io/badge/Next.js-16-030014?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.184-7042F8?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge)](LICENSE)
+[![Sponsor](https://img.shields.io/badge/Sponsor-dr5t-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/dr5t)
 
-<!-- Table of Contents -->
-<details>
+<p align="center">
+  A customizable, space-themed developer portfolio template built with Next.js App Router, Three.js, Framer Motion, and Liquid Metal WebGL shaders.<br />
+  Personal data, images, and credentials have been replaced with clean placeholders so you can ship your own portfolio in minutes.
+</p>
 
-<summary>
+<p align="center">
+  <a href="#preview">Preview</a> &nbsp;·&nbsp;
+  <a href="#features">Features</a> &nbsp;·&nbsp;
+  <a href="#getting-started">Getting Started</a> &nbsp;·&nbsp;
+  <a href="#customization-guide">Customization</a> &nbsp;·&nbsp;
+  <a href="#project-structure">Structure</a> &nbsp;·&nbsp;
+  <a href="#support-this-project">Sponsor</a>
+</p>
 
-# :notebook_with_decorative_cover: Table of Contents
+</div>
 
-</summary>
+---
 
-- [Folder Structure](#bangbang-folder-structure)
-- [Getting Started](#toolbox-getting-started)
-- [Customization Checklist](#wrench-customization-checklist)
-- [Interactive Driving Experience](#car-interactive-driving-experience)
-- [Tech Stack](#gear-tech-stack)
-- [Contribute](#raised_hands-contribute)
-- [Acknowledgements](#gem-acknowledgements)
-- [Learn More](#books-learn-more)
-- [Deploy on Vercel](#page_with_curl-deploy-on-vercel)
+<h2 id="preview">
+  <img src=".github/assets/icons/monitor.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Preview
+</h2>
 
-</details>
+<p align="center">
+  <img src=".github/images/home.png" alt="Home page preview of the Space Theme Portfolio template" width="100%" />
+</p>
 
-## :bangbang: Folder Structure
+---
 
-Here is the folder structure of this app.
+<h2 id="features">
+  <img src=".github/assets/icons/sparkles.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Features
+</h2>
+
+| Area | Highlights |
+| :--- | :--- |
+| <img src=".github/assets/icons/sparkles.svg" width="15" height="15" align="absmiddle" alt="" /> **Hero & Space Canvas** | Interactive Three.js starfield, animated meteors, cycling `FlipText` headline, and WebGL Liquid Metal buttons. |
+| <img src=".github/assets/icons/compass.svg" width="15" height="15" align="absmiddle" alt="" /> **Driving Timeline (`/explore`)** | Interactive road-trip experience with manual controls (gas, brake, R/N/D gearbox), autopilot tour, engine audio, and finish confetti. |
+| <img src=".github/assets/icons/layers.svg" width="15" height="15" align="absmiddle" alt="" /> **Skills & Encryption Lock** | Animated tech stack rows plus an interactive lock reveal panel for social links. |
+| <img src=".github/assets/icons/monitor.svg" width="15" height="15" align="absmiddle" alt="" /> **Projects Carousel & Terminal** | Horizontal snap-scroll project showcase, interactive bash-style terminal (`help`, `whoami`, `skills`, `projects`, `experience`), and flip-card GitHub stats. |
+| <img src=".github/assets/icons/shield.svg" width="15" height="15" align="absmiddle" alt="" /> **Real-Time Feed & Contact** | Configurable RSS/API marquee feed and a Resend-powered contact modal with validation and server-side HTML escaping. |
+
+---
+
+<h2 id="getting-started">
+  <img src=".github/assets/icons/rocket.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Getting Started
+</h2>
+
+### Prerequisites
+
+- Node.js 18+ and npm (or yarn)
+- Git
+
+### Installation
+
+```bash
+git clone https://github.com/dr5t/Shaurya-Portfolio.git
+cd Shaurya-Portfolio
+npm install --legacy-peer-deps
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the project root if you want to enable the contact form:
+
+```env
+RESEND_API_KEY=your_resend_api_key
+RESEND_TO_EMAIL=your-email@example.com
+```
+
+### Run Locally
+
+```bash
+npm run dev       # Start development server at http://localhost:3000
+npm run build     # Build optimized production bundle
+npm run start     # Serve the production build locally
+npm run lint      # Run ESLint checks
+```
+
+---
+
+<h2 id="customization-guide">
+  <img src=".github/assets/icons/sliders.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Customization Guide
+</h2>
+
+Replace the placeholder values in these files to personalize the template:
+
+| File / Folder | What to Update |
+| :--- | :--- |
+| `config/index.ts` | Site title, meta description, keywords, and author info. |
+| `constants/index.ts` | Social links, projects, experience timeline, community roles, internships, and footer links. |
+| `public/projects/` | Replace `project-1.svg` – `project-4.svg` with your own 16:9 project screenshots. |
+| `public/logo.svg` & `app/icon.svg` | Replace with your brand logo and favicon. |
+| `public/resume.pdf` | Add your resume PDF and update the download handler in `components/sub/hero-content.tsx`. |
+| `components/main/navbar.tsx` & `footer.tsx` | Update your displayed name and copyright line. |
+| `components/main/terminal.tsx` | Customize `PortfolioOS`, prompt hostname, and `whoami` output. |
+| `components/main/github-stats.tsx` | Set `GITHUB_USERNAME` to enable live GitHub stats and the contribution chart. |
+| `components/main/realtime-feed.tsx` | Set `FEED_CONFIG` usernames for GitHub, Medium, Mastodon, CodePen, and Bluesky. |
+| `data/feed.json` | Update static feed entries for YouTube, LinkedIn, and other platforms. |
+| `components/sub/social-flip-button.tsx` | Update the `CONTACT` flip-tile social URLs and email address. |
+| `package.json`, `LICENSE`, `CONTRIBUTING.md` | Update package name, author metadata, and repository links. |
+
+---
+
+<h2 id="interactive-driving-experience">
+  <img src=".github/assets/icons/compass.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Interactive Driving Experience
+</h2>
+
+The `/explore` route turns your roles and internships into an interactive road simulation:
+
+- **Manual Driving:** Control speed with the virtual gas and brake pedals, keyboard shortcuts (`Space` / `W` and `Shift` / `S`), and an `R` / `N` / `D` gearbox.
+- **Autopilot Mode:** Toggle Auto ON to cruise automatically through every checkpoint, pausing for 6 seconds at each stop to reveal details.
+- **Dynamic Audio:** Reacts to engine ignition, acceleration RPM, braking, and finish-line celebration.
+- **Checkpoints & Finale:** Progress HUD, analog speedometer, expandable stop cards, and a confetti celebration at the finish line.
+
+---
+
+<h2 id="project-structure">
+  <img src=".github/assets/icons/folder.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Project Structure
+</h2>
+
+<details open>
+<summary><strong>View directory tree</strong></summary>
 
 <!--- FOLDER_STRUCTURE_START --->
 ```bash
@@ -70,59 +181,27 @@ portfolio-template/
 ```
 <!--- FOLDER_STRUCTURE_END --->
 
-<br />
+</details>
 
-## :toolbox: Getting Started
+---
 
-1. Make sure **Git** and **NodeJS** is installed.
+<h2 id="tech-stack">
+  <img src=".github/assets/icons/layers.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Tech Stack
+</h2>
 
-2. Clone this repository to your local computer.
+<p>
+  <a href="https://nextjs.org/"><img src="https://skillicons.dev/icons?i=nextjs" alt="Next.js" height="44" /></a>
+  <a href="https://react.dev/"><img src="https://skillicons.dev/icons?i=react" alt="React" height="44" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" height="44" /></a>
+  <a href="https://tailwindcss.com/"><img src="https://skillicons.dev/icons?i=tailwind" alt="Tailwind CSS" height="44" /></a>
+  <a href="https://threejs.org/"><img src="https://skillicons.dev/icons?i=threejs" alt="Three.js" height="44" /></a>
+  <a href="https://vercel.com/"><img src="https://skillicons.dev/icons?i=vercel" alt="Vercel" height="44" /></a>
+  <a href="https://www.netlify.com/"><img src="https://skillicons.dev/icons?i=netlify" alt="Netlify" height="44" /></a>
+</p>
 
-3. Open terminal in root directory. Run `npm install --legacy-peer-deps` or `yarn install --legacy-peer-deps`.
-
-4. Configure your environment variables if you want the contact form to work:
-   - `RESEND_API_KEY`
-   - `RESEND_TO_EMAIL`
-
-5. Now app is fully configured and you can start using this app using `npm run dev` or `yarn dev`.
-
-## :wrench: Customization Checklist
-
-Replace the placeholder values with your own details:
-
-- `config/index.ts` — site title, description, and author metadata.
-- `constants/index.ts` — socials, projects, experience, ambassador roles, internships, and footer links.
-- `public/projects/` — replace `project-1.svg` through `project-4.svg` with your project screenshots.
-- `public/logo.svg` & `app/icon.svg` — replace with your logo and favicon.
-- `public/resume.pdf` — add your resume and update the button handler in `components/sub/hero-content.tsx`.
-- `components/main/navbar.tsx` & `components/main/footer.tsx` — update display name.
-- `components/main/terminal.tsx` — update terminal name and `whoami` output.
-- `components/main/github-stats.tsx` — set `GITHUB_USERNAME`.
-- `components/main/realtime-feed.tsx` & `data/feed.json` — set `FEED_CONFIG` handles and feed items.
-- `components/sub/social-flip-button.tsx` — update social links and email.
-- `package.json`, `LICENSE`, `CONTRIBUTING.md`, and `.github/FUNDING.yml` — update repository metadata.
-
-## :car: Interactive Driving Experience
-
-Experience a unique way to explore a timeline! The `/explore` page features a fully interactive driving simulation:
-
-- **Manual Driving**: Take control with a virtual gas pedal, brake, and gearbox (Drive, Neutral, Reverse). The car features custom physics with acceleration, friction, and braking dynamics.
-- **Autopilot Mode**: Sit back and relax! The Autopilot will automatically drive you through the timeline, pausing at each checkpoint for 6 seconds to display detailed information before continuing.
-- **Dynamic Sound Engine**: Immersive audio that reacts to your driving! Hear the engine roar on startup, the RPMs climb as you accelerate, and brakes squeal when you stop.
-- **Checkpoint System**: As you drive along the track, passing checkpoints will unlock descriptions of roles, education, and achievements.
-- **Finish Line Fireworks**: A massive confetti explosion awaits you at the end of the journey!
-
-## :gear: Tech Stack
-
-[![React JS](https://skillicons.dev/icons?i=react "React JS")](https://react.dev/ "React JS") [![Next JS](https://skillicons.dev/icons?i=next "Next JS")](https://nextjs.org/ "Next JS") [![Typescript](https://skillicons.dev/icons?i=ts "Typescript")](https://www.typescriptlang.org/ "Typescript") [![Tailwind CSS](https://skillicons.dev/icons?i=tailwind "Tailwind CSS")](https://tailwindcss.com/ "Tailwind CSS") [![Netlify](https://skillicons.dev/icons?i=netlify "Netlify")](https://netlify.app/ "Netlify") [![Three.js](https://skillicons.dev/icons?i=threejs "Three.js")](https://threejs.org/ "Three.js")
-
-## :raised_hands: Contribute
-
-You might encounter some bugs while using this template. You are more than welcome to contribute via pull request. Make sure you follow community guidelines.
-
-## :gem: Acknowledgements
-
-Useful resources and dependencies that are used in Portfolio.
+<details>
+<summary><strong><img src=".github/assets/icons/package.svg" width="16" height="16" align="absmiddle" alt="" />&nbsp; Dependencies &amp; Acknowledgements</strong></summary>
 
 <!--- DEPENDENCIES_START --->
 - [@heroicons/react](https://www.npmjs.com/package/@heroicons/react): ^2.2.0
@@ -155,18 +234,57 @@ Useful resources and dependencies that are used in Portfolio.
 
 <!--- DEPENDENCIES_END --->
 
-## :books: Learn More
+</details>
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+<h2 id="deploy">
+  <img src=".github/assets/icons/cloud.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Deploy
+</h2>
 
-## :page_with_curl: Deploy on Vercel
+- **Vercel (Recommended):** Import your fork on the [Vercel Platform](https://vercel.com/new), configure `RESEND_API_KEY` and `RESEND_TO_EMAIL` if using the contact form, and deploy. See the [Next.js deployment docs](https://nextjs.org/docs/deployment) for details.
+- **Netlify:** Connect your fork to Netlify; `netlify.toml` is already included to skip rebuilds on documentation-only commits.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+<h2 id="support-this-project">
+  <img src=".github/assets/icons/heart.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Support This Project
+</h2>
+
+If this template saved you time or helped you ship your portfolio, consider sponsoring its maintenance on GitHub:
+
+<p>
+  <a href="https://github.com/sponsors/dr5t">
+    <img src="https://img.shields.io/badge/Sponsor_%40dr5t_on_GitHub-181717?style=for-the-badge&logo=githubsponsors&logoColor=ea4aaa" alt="Sponsor @dr5t on GitHub" height="40" />
+  </a>
+</p>
+
+---
+
+<h2 id="contributing">
+  <img src=".github/assets/icons/git-pull-request.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Contributing
+</h2>
+
+Contributions, bug reports, and feature ideas are welcome. Please review [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
+
+---
+
+<h2 id="learn-more">
+  <img src=".github/assets/icons/book.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;
+  Learn More
+</h2>
+
+- [Next.js Documentation](https://nextjs.org/docs) — features, App Router, and API reference
+- [Three.js Documentation](https://threejs.org/docs/) — WebGL scenes, cameras, and materials
+- [Framer Motion Documentation](https://www.framer.com/motion/) — layout animations and scroll choreography
 
 <br />
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<div align="center">
+  <a href="#readme-top">
+    <img src="https://img.shields.io/badge/Back_to_Top-030014?style=flat-square&logo=nextdotjs&logoColor=06b6d4" alt="Back to top" />
+  </a>
+</div>

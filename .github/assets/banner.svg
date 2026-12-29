@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07021c"/>
+      <stop offset="50%" stop-color="#030014"/>
+      <stop offset="100%" stop-color="#041826"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="25%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#030014" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="78%" cy="70%" r="42%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#030014" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="250" y1="0" x2="950" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="24" fill="url(#g1)"/>
+  <rect width="1200" height="280" rx="24" fill="url(#g2)"/>
+  <rect x="1" y="1" width="1198" height="278" rx="23" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Stars -->
+  <circle cx="110" cy="54" r="1.5" fill="#e2e8f0" opacity="0.7"/>
+  <circle cx="185" cy="210" r="1" fill="#c084fc" opacity="0.8"/>
+  <circle cx="290" cy="40" r="1.2" fill="#22d3ee" opacity="0.6"/>
+  <circle cx="940" cy="48" r="1.4" fill="#e2e8f0" opacity="0.7"/>
+  <circle cx="1050" cy="195" r="1.6" fill="#22d3ee" opacity="0.65"/>
+  <circle cx="1115" cy="78" r="1" fill="#c084fc" opacity="0.8"/>
+  <circle cx="72" cy="148" r="1.2" fill="#22d3ee" opacity="0.5"/>
+  <circle cx="1090" cy="238" r="1.2" fill="#e2e8f0" opacity="0.5"/>
+  <!-- Orbit Emblem -->
+  <g transform="translate(600 72)">
+    <circle cx="0" cy="0" r="20" stroke="url(#accent)" stroke-width="2" opacity="0.9"/>
+    <ellipse cx="0" cy="0" rx="30" ry="10" transform="rotate(-22)" stroke="url(#accent)" stroke-width="1.8" opacity="0.75"/>
+    <circle cx="0" cy="0" r="6.5" fill="url(#accent)"/>
+    <circle cx="24" cy="-9" r="2.2" fill="#22d3ee"/>
+  </g>
+  <!-- Title -->
+  <text x="600" y="148" text-anchor="middle" fill="url(#accent)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="800" letter-spacing="-0.5">Space Theme Portfolio</text>
+  <text x="600" y="186" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400" letter-spacing="0.4">A customizable 3D developer portfolio template built for speed, motion, and clarity</text>
+  <!-- Bottom pill bar -->
+  <rect x="330" y="214" width="540" height="32" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="url(#accent)" stroke-opacity="0.3"/>
+  <text x="600" y="235" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="0.8">Next.js 16  •  TypeScript  •  Three.js  •  Framer Motion  •  Tailwind CSS</text>
+</svg>
