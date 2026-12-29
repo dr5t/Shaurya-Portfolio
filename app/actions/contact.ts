@@ -14,11 +14,10 @@ const escapeHtml = (unsafe: string) => {
 export async function submitContactForm(formData: FormData) {
   try {
     const resendApiKey = process.env.RESEND_API_KEY;
-    // Fallback to the email you logged into Web3Forms with, or override via Vercel env var
-    const sendToEmail = process.env.RESEND_TO_EMAIL || "tiwarishaurya395@gmail.com"; 
+    const sendToEmail = process.env.RESEND_TO_EMAIL;
     
-    if (!resendApiKey) {
-      console.error("Missing RESEND_API_KEY on server");
+    if (!resendApiKey || !sendToEmail) {
+      console.error("Missing RESEND_API_KEY or RESEND_TO_EMAIL on server");
       return { success: false, message: "Server configuration error" };
     }
 

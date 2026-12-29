@@ -6,10 +6,20 @@ import Parser from "rss-parser";
 
 const parser = new Parser();
 
+// Replace these placeholders with your own handles to enable live feeds
+const FEED_CONFIG = {
+  githubUsername: "your-username",
+  mediumUsername: "your-username",
+  mastodonUsername: "your-username",
+  codepenUsername: "your-username",
+  blueskyHandle: "your-username.bsky.social",
+};
+
 // Fetch GitHub events directly from the API
 async function getGithubFeed(): Promise<FeedItem[]> {
+  if (FEED_CONFIG.githubUsername === "your-username") return [];
   try {
-    const res = await fetch("https://api.github.com/users/dr5t/events/public", {
+    const res = await fetch(`https://api.github.com/users/${FEED_CONFIG.githubUsername}/events/public`, {
       next: { revalidate: 3600 }, // revalidate every hour
       headers: {
         Accept: "application/vnd.github.v3+json",
@@ -61,8 +71,9 @@ async function getRssFeed(url: string, platform: PlatformType): Promise<FeedItem
 
 // Fetch Bluesky feed via their public API
 async function getBlueskyFeed(): Promise<FeedItem[]> {
+  if (FEED_CONFIG.blueskyHandle === "your-username.bsky.social") return [];
   try {
-    const res = await fetch("https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=dr5t.bsky.social&limit=3", {
+    const res = await fetch(`https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${FEED_CONFIG.blueskyHandle}&limit=3`, {
       next: { revalidate: 3600 }
     });
     
@@ -115,9 +126,9 @@ export const RealtimeFeed = async () => {
     blueskyFeed
   ] = await Promise.all([
     getGithubFeed(),
-    getRssFeed("https://medium.com/feed/@dr5t", "Medium"),
-    getRssFeed("https://mastodon.social/@dr5t.rss", "Mastodon"),
-    getRssFeed("https://codepen.io/dr5t/public/feed", "CodePen"),
+    FEED_CONFIG.mediumUsername === "your-username" ? Promise.resolve([]) : getRssFeed(`https://medium.com/feed/@${FEED_CONFIG.mediumUsername}`, "Medium"),
+    FEED_CONFIG.mastodonUsername === "your-username" ? Promise.resolve([]) : getRssFeed(`https://mastodon.social/@${FEED_CONFIG.mastodonUsername}.rss`, "Mastodon"),
+    FEED_CONFIG.codepenUsername === "your-username" ? Promise.resolve([]) : getRssFeed(`https://codepen.io/${FEED_CONFIG.codepenUsername}/public/feed`, "CodePen"),
     getBlueskyFeed()
   ]);
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="675" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14042a" />
+      <stop offset="50%" stop-color="#030014" />
+      <stop offset="100%" stop-color="#04222e" />
+    </linearGradient>
+    <linearGradient id="accent" x1="250" y1="200" x2="950" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#030014" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <rect width="1200" height="675" fill="url(#glow)" />
+  <rect x="36" y="36" width="1128" height="603" rx="28" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 10" />
+  <polygon points="600,218 652,248 652,308 600,338 548,308 548,248" stroke="url(#accent)" stroke-width="3" fill="#030014" fill-opacity="0.6" />
+  <circle cx="600" cy="278" r="14" fill="url(#accent)" />
+  <text x="600" y="388" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="1">Project Three</text>
+  <text x="600" y="434" text-anchor="middle" fill="#9ca3af" font-family="system-ui, -apple-system, sans-serif" font-size="22">Replace with your screenshot in public/projects/</text>
+</svg>

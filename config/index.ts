@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const siteConfig: Metadata = {
-  title: "Shaurya Tiwari | Portfolio",
+  title: "Your Name | Portfolio",
   description: "AI-focused full-stack developer building modern tools, scalable systems, and experimental applications.",
   keywords: [
     "reactjs",
@@ -35,7 +35,7 @@ export const siteConfig: Metadata = {
     "css",
   ] as Array<string>,
   authors: {
-    name: "Shaurya Tiwari",
-    url: "https://github.com/dr5t",
+    name: "Your Name",
+    url: "https://github.com/your-username",
   },
 } as const;

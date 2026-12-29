@@ -176,7 +176,7 @@ const HeroContent = () => {
               
               <div>
                 <h2 className="text-3xl md:text-4xl font-black text-white mb-2 leading-tight pr-8">About Me</h2>
-                <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm uppercase tracking-wider">Shaurya Tiwari • Software Developer</p>
+                <p className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold text-sm uppercase tracking-wider">Your Name • Software Developer</p>
               </div>
 
               
@@ -196,7 +196,7 @@ const HeroContent = () => {
               <div className="flex pt-4 border-t border-[#7042f830] w-full">
                 <CornerButton
                   as="button"
-                  onClick={() => window.open("/resume.pdf", "_blank", "noopener,noreferrer")}
+                  onClick={() => alert("Add your resume PDF at /public/resume.pdf and update this handler.")}
                   className="w-full font-bold"
                   accentColor="#a855f7"
                   icon={

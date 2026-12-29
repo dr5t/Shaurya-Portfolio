@@ -92,22 +92,22 @@ export const SOCIALS = [
   {
     name: "Instagram",
     icon: RxInstagramLogo,
-    link: "https://instagram.com/dr.5_t",
+    link: "https://instagram.com/your-username",
   },
   {
     name: "Facebook",
     icon: FaFacebook,
-    link: "https://www.facebook.com/itzjoker99/",
+    link: "https://www.facebook.com/your-username",
   },
   {
     name: "Twitter",
     icon: RxTwitterLogo,
-    link: "https://x.com/harshu53206",
+    link: "https://x.com/your-username",
   },
   {
     name: "Linkedin",
     icon: RxLinkedinLogo,
-    link: "https://www.linkedin.com/in/dr5t",
+    link: "https://www.linkedin.com/in/your-username",
   },
 ] as const;
 
@@ -264,43 +264,32 @@ export const OTHER_SKILL = [
 
 export const PROJECTS = [
   {
-    title: "IT - UTSAV 4.0",
+    title: "Project One",
     description:
-      'A futuristic technical festival portal featuring an interactive "Launch Sequence" UI and a professional mission-control aesthetic.',
-    image: "/projects/it_utsav_official.png",
-    link: "https://it-utsav.vercel.app/",
+      "Replace this description with a short summary of your featured project, tech stack, and key highlights.",
+    image: "/projects/project-1.svg",
+    link: "https://github.com/your-username/project-one",
   },
   {
-    title: "VaultX",
+    title: "Project Two",
     description:
-      'A high-security, local-first password manager implementing zero-knowledge encryption and biometric-ready authentication for total privacy.',
-    image: "/projects/vaultx.png",
-    link: "https://vaultx-69534.web.app/",
+      "Replace this description with a short summary of your second project, architecture, and impact.",
+    image: "/projects/project-2.svg",
+    link: "https://github.com/your-username/project-two",
   },
   {
-    title: "Bed Management",
+    title: "Project Three",
     description:
-      'A professional healthcare platform optimizing facility workflows with real-time bed tracking and predictive occupancy analytics.',
-    image: "/projects/bed_management_new.png",
-    link: "https://bed-mgmt.web.app/",
+      "Replace this description with a short summary of your third project, features, and live demo link.",
+    image: "/projects/project-3.svg",
+    link: "https://github.com/your-username/project-three",
   },
   {
-    title: "AgileSpace",
-    description: "A comprehensive project management tool featuring intuitive kanban boards, real-time task tracking, and team analytics.",
-    image: "/agilespace_project.png",
-    link: "https://github.com/dr5t/AgileSpace-Project-management-tool",
-  },
-  {
-    title: "Vibe Social",
-    description: "A vibrant social media application connecting people with dynamic feeds, personalized profiles, and a beautifully designed interface.",
-    image: "/vibe_social_project.png",
-    link: "https://github.com/dr5t/Vibe--Social",
-  },
-  {
-    title: "Chronos Vault",
-    description: "A futuristic digital time capsule to secure your memories, encrypt personal artifacts, and unlock them at future milestones.",
-    image: "/digital_time_capsule_project.png",
-    link: "https://github.com/dr5t/Digital-Time-Capsule",
+    title: "Project Four",
+    description:
+      "Replace this description with a short summary of your fourth project or open-source contribution.",
+    image: "/projects/project-4.svg",
+    link: "https://github.com/your-username/project-four",
   },
 ] as const;
 
@@ -311,17 +300,17 @@ export const FOOTER_DATA = [
       {
         name: "YouTube",
         icon: FaYoutube,
-        link: "https://www.youtube.com/@dr.5t/videos",
+        link: "https://www.youtube.com/@your-username",
       },
       {
         name: "GitHub",
         icon: RxGithubLogo,
-        link: "https://github.com/dr5t",
+        link: "https://github.com/your-username",
       },
       {
         name: "Discord",
         icon: RxDiscordLogo,
-        link: "https://discord.gg/mQMcaJy2Xc",
+        link: "https://discord.gg/your-invite",
       },
     ],
   },
@@ -331,17 +320,17 @@ export const FOOTER_DATA = [
       {
         name: "Instagram",
         icon: RxInstagramLogo,
-        link: "https://instagram.com/dr.5_t",
+        link: "https://instagram.com/your-username",
       },
       {
         name: "Twitter",
         icon: RxTwitterLogo,
-        link: "https://x.com/harshu53206",
+        link: "https://x.com/your-username",
       },
       {
         name: "Linkedin",
         icon: RxLinkedinLogo,
-        link: "https://www.linkedin.com/in/dr5t",
+        link: "https://www.linkedin.com/in/your-username",
       },
     ],
   },
@@ -351,22 +340,22 @@ export const FOOTER_DATA = [
       {
         name: "Buy me a coffee",
         icon: null,
-        link: "https://buymeacoffee.com/tiwarishau9",
+        link: "https://buymeacoffee.com/your-username",
       },
       {
         name: "Sponsor in GitHub",
         icon: null,
-        link: "https://github.com/sponsors/dr5t",
+        link: "https://github.com/sponsors/your-username",
       },
       {
         name: "Learning about me",
         icon: null,
-        link: "https://github.com/dr5t",
+        link: "https://github.com/your-username",
       },
       {
         name: "Contact Me",
         icon: null,
-        link: "mailto:tiwarishaurya395@gmail.com",
+        link: "mailto:your-email@example.com",
       },
     ],
   },
@@ -389,125 +378,77 @@ export const NAV_LINKS = [
 
 export const EXPERIENCE = [
   {
-    title: "EduChain Hackathon",
-    company: "NIT Jamshedpur",
-    date: "August 2024",
-    description: "Participated in a rigorous team hackathon developing prototype solutions addressing real-world problems under strict time constraints.",
+    title: "Role or Hackathon Title",
+    company: "Organization / Location",
+    date: "Month Year",
+    description: "Replace with a brief description of your achievement, event, or key contribution.",
     icon: "https://img.icons8.com/color/256/code.png"
   },
   {
-    title: "Google Lakecity Hackathon",
-    company: "Udaipur",
-    date: "January 2026",
-    description: "Built and presented a working prototype along with a structured pitch deck and elevator pitch in a competitive environment.",
-    icon: "https://img.icons8.com/color/256/google-logo.png"
+    title: "Project or Event Milestone",
+    company: "Organization / City",
+    date: "Month Year",
+    description: "Replace with details about what you built, presented, or collaborated on.",
+    icon: "https://img.icons8.com/color/256/rocket.png"
   },
   {
-    title: "Mockup:Design Hackathon",
-    company: "IIT Roorkee",
-    date: "Recent",
-    description: "Participated in a design-focused hackathon by Comet, organizing and architecting modern UI/UX workflows.",
+    title: "Design or Engineering Role",
+    company: "Company / Community",
+    date: "Month Year",
+    description: "Replace with responsibilities, technologies used, and outcomes delivered.",
     icon: "https://img.icons8.com/color/256/figma.png"
   },
   {
-    title: "Bachelor of Science in Information Technology",
-    company: "Uttaranchal University, Dehradun",
-    date: "2026 - Present",
-    description: "Currently pursuing B.Sc IT, focusing on software engineering, web development, and modern system architectures.",
+    title: "Your Degree Title",
+    company: "Your University, Location",
+    date: "Start Year - Present",
+    description: "Replace with your degree program, specialization, and relevant coursework.",
     icon: "https://img.icons8.com/color/256/graduation-cap.png"
   }
 ] as const;
 
 export const LINKS = {
-  sourceCode: "https://github.com/dr5t/portfolio",
+  sourceCode: "https://github.com/your-username/portfolio",
 };
 
 export const AMBASSADOR_ROLES = [
   {
-    title: "Google Gemini Campus Ambassador",
-    company: "Google",
-    icon: "/google_student_ambassadors_india_official_logo-modified.png",
-    description: "Represented the Google Gemini program within the university by promoting AI technologies, encouraging student participation in AI initiatives, organizing awareness activities, and helping peers explore Google's latest AI tools and resources.",
+    title: "Community Role Title",
+    company: "Organization Name",
+    icon: "https://img.icons8.com/color/256/conference-call.png",
+    description: "Replace with details about your community leadership, outreach activities, or ambassador program.",
   },
   {
-    title: "Microsoft Student Ambassador",
-    company: "Microsoft",
-    icon: "https://img.icons8.com/color/256/microsoft.png",
-    description: "Promoted Microsoft technologies and learning resources among students. Participated in technical events, workshops, and community initiatives while encouraging students to enhance their technical skills through Microsoft's developer ecosystem.",
+    title: "Student Leadership Role",
+    company: "Organization Name",
+    icon: "https://img.icons8.com/color/256/megaphone.png",
+    description: "Replace with workshops organized, student engagement efforts, or technical events supported.",
   },
   {
-    title: "Paytm Campus Ambassador",
-    company: "Paytm",
-    icon: "https://img.icons8.com/color/256/paytm.png",
-    description: "Worked as a student representative to promote Paytm's digital payment ecosystem. Conducted awareness campaigns, engaged with students, and assisted in increasing adoption of digital financial solutions on campus.",
-  },
-  {
-    title: "BGMI Campus Ambassador",
-    company: "BGMI",
-    icon: "/bgmi-modified.png",
-    description: "Represented the BGMI community by promoting esports activities, organizing gaming-related engagement, encouraging participation in tournaments, and connecting students with official BGMI campaigns.",
-  },
-  {
-    title: "OnePlus Campus Ambassador",
-    company: "OnePlus",
-    icon: "/oneplus-modified.png",
-    description: "Promoted OnePlus products and community initiatives through campus engagement, marketing campaigns, and social media activities while collecting user feedback and increasing brand awareness.",
-  },
-  {
-    title: "GeeksforGeeks Campus Ambassador",
-    company: "GeeksforGeeks",
-    icon: "/gfg.png",
-    description: "Promoted coding culture by encouraging students to participate in technical workshops, coding contests, and learning programs offered by GeeksforGeeks while helping peers access educational resources.",
-  },
-  {
-    title: "AWS Builder Group Lead",
-    company: "AWS",
-    icon: "/aws builder-modified.png",
-    description: "Led AWS-focused community initiatives by organizing cloud computing sessions, guiding students in learning AWS services, promoting hands-on cloud projects, and fostering an active cloud developer community.",
-  },
-  {
-    title: "Google Developer Student Club (GDSC) Member",
-    company: "GDSC",
-    icon: "/google devs-modified.png",
-    description: "Actively participated in developer-focused events, technical workshops, hackathons, and collaborative projects while expanding knowledge of Google technologies and software development practices.",
-  },
-  {
-    title: "Google School Club Member",
-    company: "Google",
-    icon: "/google club-modified.png",
-    description: "Participated in educational initiatives and technology-focused activities organized through Google's student community, promoting innovation, collaboration, and continuous learning.",
-  },
-  {
-    title: "E-Cell IIT Bombay Campus Ambassador",
-    company: "IIT Bombay",
-    icon: "/ecell-modified.png",
-    description: "Represented IIT Bombay's Entrepreneurship Cell by promoting entrepreneurship programs, startup events, innovation challenges, and encouraging students to participate in entrepreneurial initiatives.",
-  },
-  {
-    title: "Techfest IIT Bombay Campus Ambassador",
-    company: "IIT Bombay",
-    icon: "/techfest-modified.png",
-    description: "Promoted Techfest IIT Bombay, one of Asia's largest science and technology festivals, by increasing student participation, organizing outreach activities, and spreading awareness about technical competitions and workshops.",
+    title: "Developer Club Member",
+    company: "Community Name",
+    icon: "https://img.icons8.com/color/256/developer.png",
+    description: "Replace with collaborative projects, hackathons, or peer mentoring initiatives you contributed to.",
   },
 ] as const;
 
 export const INTERNSHIPS = [
   {
-    title: "AWS Cloud Computing Intern",
-    company: "AWS",
-    icon: "/aws cloud-modified.png",
-    description: "Worked on cloud computing concepts including AWS services, cloud infrastructure, deployment models, networking, storage solutions, and security fundamentals while gaining practical experience with cloud technologies.",
+    title: "Cloud Engineering Intern",
+    company: "Company Name",
+    icon: "https://img.icons8.com/color/256/cloud.png",
+    description: "Replace with your internship responsibilities, tools, infrastructure work, and key outcomes.",
   },
   {
     title: "Web Developer Intern",
-    company: "Oasis Infobyte",
-    icon: "/oasis.png",
-    description: "Developed responsive web applications using modern frontend and backend technologies. Worked on real-world projects involving UI development, database integration, authentication, API integration, and debugging while improving software development best practices.",
+    company: "Company Name",
+    icon: "https://img.icons8.com/color/256/code.png",
+    description: "Replace with frontend/backend features, APIs, databases, and projects you shipped during this role.",
   },
   {
     title: "Full Stack Development Intern",
-    company: "CodeAlpha",
-    icon: "/code alpha-modified.png",
-    description: "Built and maintained web applications using modern web technologies. Worked on frontend interfaces, backend logic, database management, REST APIs, and version control while delivering practical software development solutions.",
+    company: "Company Name",
+    icon: "https://img.icons8.com/color/256/source-code.png",
+    description: "Replace with end-to-end applications built, technologies used, and engineering practices followed.",
   },
 ] as const;

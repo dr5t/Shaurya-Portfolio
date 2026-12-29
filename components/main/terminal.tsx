@@ -14,7 +14,7 @@ export const Terminal = () => {
   const [history, setHistory] = useState<CommandItem[]>([
     {
       command: "",
-      output: "Welcome to ShauryaOS v1.0.0\nType 'help' to see available commands.",
+      output: "Welcome to PortfolioOS v1.0.0\nType 'help' to see available commands.",
     }
   ]);
   const [isTyping, setIsTyping] = useState(false);
@@ -48,7 +48,7 @@ export const Terminal = () => {
       case "help":
         return "Available commands:\n  whoami     - Display information about me\n  skills     - List my technical skills\n  projects   - View top projects\n  experience - View latest experience\n  clear      - Clear the terminal";
       case "whoami":
-        return "Shaurya Tiwari.\nFull Stack Developer bridging the gap between complex architecture and seamless user interfaces.";
+        return "Your Name.\nFull Stack Developer bridging the gap between complex architecture and seamless user interfaces.";
       case "skills":
         return `Frontend: ${FRONTEND_SKILL.map(s => s.skill_name).join(", ")}\nBackend: ${BACKEND_SKILL.map(s => s.skill_name).join(", ")}`;
       case "projects":
@@ -131,7 +131,7 @@ export const Terminal = () => {
               <div className="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_5px_rgba(34,197,94,0.5)]" />
             </div>
             <div className="mx-auto text-gray-400 text-xs font-semibold tracking-widest uppercase">
-              visitor@shaurya ~ bash
+              visitor@portfolio ~ bash
             </div>
           </div>
 
@@ -146,7 +146,7 @@ export const Terminal = () => {
                 <div key={i} className="flex flex-col gap-2">
                   {item.command !== "" && (
                     <div className="flex gap-2 text-gray-300">
-                      <span className="text-green-400 font-bold shrink-0">visitor@shaurya:~$</span>
+                      <span className="text-green-400 font-bold shrink-0">visitor@portfolio:~$</span>
                       <span>{item.command}</span>
                     </div>
                   )}
@@ -167,7 +167,7 @@ export const Terminal = () => {
             
             {!isTyping && (
               <form onSubmit={handleCommand} className="flex gap-2 items-center mt-2 pb-4">
-                <span className="text-green-400 font-bold shrink-0">visitor@shaurya:~$</span>
+                <span className="text-green-400 font-bold shrink-0">visitor@portfolio:~$</span>
                 <input
                   ref={inputRef}
                   type="text"

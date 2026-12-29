@@ -25,7 +25,7 @@ export const Projects = () => {
 
       <div className="flex justify-center mt-8">
         <a 
-          href="https://github.com/dr5t"
+          href="https://github.com/your-username"
           target="_blank"
           rel="noreferrer noopener"
           className="moving-border-container rounded-full px-[1px] py-[1px] overflow-hidden group cursor-pointer"

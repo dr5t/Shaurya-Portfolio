@@ -30,13 +30,13 @@ interface SocialFlipButtonProps {
 }
 
 const defaultItems: SocialItem[] = [
-    { letter: "C", icon: <FaGithub />, label: "Github", href: "https://github.com/dr5t" },
-    { letter: "O", icon: <FaTwitter />, label: "Twitter", href: "https://x.com/harshu53206" },
-    { letter: "N", icon: <FaLinkedin />, label: "LinkedIn", href: "https://www.linkedin.com/in/dr5t" },
-    { letter: "T", icon: <FaInstagram />, label: "Instagram", href: "https://instagram.com/dr.5_t" },
-    { letter: "A", icon: <FaFacebook />, label: "Facebook", href: "https://www.facebook.com/itzjoker99/" },
-    { letter: "C", icon: <FaEnvelope />, label: "Email", href: "mailto:tiwarishaurya395@gmail.com" },
-    { letter: "T", icon: <FaDiscord />, label: "Discord", href: "https://discord.gg/mQMcaJy2Xc" },
+    { letter: "C", icon: <FaGithub />, label: "Github", href: "https://github.com/your-username" },
+    { letter: "O", icon: <FaTwitter />, label: "Twitter", href: "https://x.com/your-username" },
+    { letter: "N", icon: <FaLinkedin />, label: "LinkedIn", href: "https://www.linkedin.com/in/your-username" },
+    { letter: "T", icon: <FaInstagram />, label: "Instagram", href: "https://instagram.com/your-username" },
+    { letter: "A", icon: <FaFacebook />, label: "Facebook", href: "https://www.facebook.com/your-username" },
+    { letter: "C", icon: <FaEnvelope />, label: "Email", href: "mailto:your-email@example.com" },
+    { letter: "T", icon: <FaDiscord />, label: "Discord", href: "https://discord.gg/your-invite" },
 ];
 
 const SocialFlipNode = ({

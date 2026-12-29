@@ -3,6 +3,9 @@
 import React, { useEffect, useState, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 
+// Replace with your GitHub username to fetch live stats and contribution graph
+const GITHUB_USERNAME = "your-username";
+
 export const GithubStats = () => {
   const [stats, setStats] = useState({ stars: 0, repos: 0, followers: 0, following: 0 });
   const [langs, setLangs] = useState<{name: string, count: number, color: string, percentage: string}[]>([]);
@@ -15,17 +18,33 @@ export const GithubStats = () => {
   useEffect(() => {
     if (!isInView) return;
 
+    const setPlaceholderStats = () => {
+      setStats({ stars: 0, repos: 0, followers: 0, following: 0 });
+      setLangs([
+        { name: "TypeScript", count: 12, color: "#3178c6", percentage: "45.0" },
+        { name: "JavaScript", count: 8, color: "#f1e05a", percentage: "30.0" },
+        { name: "CSS", count: 4, color: "#563d7c", percentage: "15.0" },
+        { name: "HTML", count: 3, color: "#e34c26", percentage: "10.0" },
+      ]);
+      setLoading(false);
+    };
+
+    if (GITHUB_USERNAME === "your-username") {
+      setPlaceholderStats();
+      return;
+    }
+
     const fetchData = async () => {
       try {
         
         const minWait = new Promise(resolve => setTimeout(resolve, 3000));
         
         const fetchGithub = async () => {
-          const userRes = await fetch("https://api.github.com/users/dr5t");
+          const userRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
           if (!userRes.ok) throw new Error("Failed");
           const userData = await userRes.json();
           
-          const reposRes = await fetch("https://api.github.com/users/dr5t/repos?per_page=100");
+          const reposRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`);
           if (!reposRes.ok) throw new Error("Failed");
           const reposData = await reposRes.json();
           
@@ -79,14 +98,7 @@ export const GithubStats = () => {
         setLangs(data.sortedLangs);
       } catch (err) {
         console.error("Error fetching github data");
-        
-        setStats({ stars: 45, repos: 34, followers: 14, following: 4 });
-        setLangs([
-          { name: "TypeScript", count: 12, color: "#3178c6", percentage: "45.0" },
-          { name: "JavaScript", count: 8, color: "#f1e05a", percentage: "30.0" },
-          { name: "CSS", count: 4, color: "#563d7c", percentage: "15.0" },
-          { name: "HTML", count: 3, color: "#e34c26", percentage: "10.0" },
-        ]);
+        setPlaceholderStats();
       } finally {
         setLoading(false);
       }
@@ -182,12 +194,17 @@ export const GithubStats = () => {
                   </div>
                   
                   <div className="w-full bg-[#030014]/50 rounded-xl p-2 border border-white/10 overflow-hidden flex items-center justify-center flex-1">
-                    
-                    <img 
-                      src="https://ghchart.rshah.org/7042f8/dr5t" 
-                      alt="dr5t's Github chart" 
-                      className="w-full h-auto object-contain drop-shadow-[0_0_5px_rgba(112,66,248,0.5)] brightness-125 saturate-150 mix-blend-screen"
-                    />
+                    {GITHUB_USERNAME === "your-username" ? (
+                      <p className="text-sm text-gray-400 text-center px-4 py-8">
+                        Set <code className="text-cyan-400">GITHUB_USERNAME</code> in <code className="text-purple-400">components/main/github-stats.tsx</code> to display your live contribution chart.
+                      </p>
+                    ) : (
+                      <img 
+                        src={`https://ghchart.rshah.org/7042f8/${GITHUB_USERNAME}`}
+                        alt={`${GITHUB_USERNAME}'s Github chart`}
+                        className="w-full h-auto object-contain drop-shadow-[0_0_5px_rgba(112,66,248,0.5)] brightness-125 saturate-150 mix-blend-screen"
+                      />
+                    )}
                   </div>
                   <p className="text-xs text-gray-400 mt-2 text-center">Showing live contribution matrix from GitHub</p>
                 </motion.div>
