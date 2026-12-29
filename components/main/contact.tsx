@@ -136,7 +136,7 @@ export const Contact = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/60 backdrop-blur-xs"
             />
             
             <motion.div
@@ -147,7 +147,7 @@ export const Contact = () => {
             >
               <div className="moving-border-container rounded-[20px] overflow-hidden w-full">
                 <div className="moving-border-gradient opacity-50" />
-                <div className="moving-border-content !flex-col !items-stretch !justify-start bg-[#030014]/95 backdrop-blur-xl p-8 rounded-[20px] w-full shadow-[0_0_30px_rgba(112,66,248,0.15)] max-h-[85vh] overflow-y-auto scrollbar-hidden">
+                <div className="moving-border-content flex-col! items-stretch! justify-start! bg-[#030014]/95 backdrop-blur-xl p-8 rounded-[20px] w-full shadow-[0_0_30px_rgba(112,66,248,0.15)] max-h-[85vh] overflow-y-auto scrollbar-hidden">
                   
                   <div className="flex justify-between items-center mb-6 w-full">
                     <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
@@ -185,7 +185,7 @@ export const Contact = () => {
                           name="name"
                           required
                           placeholder="Rahul Kumar"
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-hidden focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                         />
                       </div>
 
@@ -197,7 +197,7 @@ export const Contact = () => {
                           name="email"
                           required
                           placeholder="rahul@example.com"
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-hidden focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                         />
                       </div>
 
@@ -207,7 +207,7 @@ export const Contact = () => {
                           <select
                             name="countryCode"
                             defaultValue="+91"
-                            className="bg-white/5 border border-white/10 rounded-lg px-2 py-3 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all w-[120px]"
+                            className="bg-white/5 border border-white/10 rounded-lg px-2 py-3 text-white focus:outline-hidden focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all w-[120px]"
                           >
                             {countryCodes.map((c, i) => (
                               <option key={i} value={c.code} className="bg-[#0f0b29] text-white">
@@ -223,7 +223,7 @@ export const Contact = () => {
                             pattern="^[0-9\s]{5,15}$"
                             title="Please enter a valid phone number (digits only)"
                             placeholder="98765 43210"
-                            className="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+                            className="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-hidden focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                           />
                         </div>
                       </div>
@@ -236,7 +236,7 @@ export const Contact = () => {
                           name="subject"
                           required
                           placeholder="Project Inquiry"
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-hidden focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                         />
                       </div>
 
@@ -249,7 +249,7 @@ export const Contact = () => {
                           maxLength={100}
                           rows={4}
                           placeholder="Tell me about your project... (max 100 characters)"
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-hidden focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"
                         />
                       </div>
 

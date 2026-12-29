@@ -937,7 +937,7 @@ export default function ExplorePage() {
           <motion.div 
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black/80 backdrop-blur-xs"
           >
             <div className="flex gap-6 p-8 bg-gray-900 rounded-[40px] border-8 border-gray-800 shadow-[0_0_100px_rgba(0,0,0,1)]">
               {[3, 2, 1].map((num) => (

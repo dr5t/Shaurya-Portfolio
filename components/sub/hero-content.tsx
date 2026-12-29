@@ -64,7 +64,7 @@ const HeroContent = () => {
 
           <motion.div
             variants={slideInFromLeft(0.5)}
-            className="max-w-[600px] w-auto h-[96px] md:h-[160px] flex items-center text-start"
+            className="max-w-[600px] w-auto min-h-[96px] md:min-h-[225px] flex items-center text-start"
           >
             <FlipText
               key={phraseIndex}
