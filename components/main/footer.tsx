@@ -30,7 +30,7 @@ export const Footer = () => {
         </div>
 
         <div className="mb-[20px] mt-[15px] text-[12px] md:text-[15px] text-center text-gray-500">
-          &copy; Your Name {new Date().getFullYear()}. All rights reserved.
+          &copy; Shaurya Tiwari {new Date().getFullYear()}. All rights reserved.
         </div>
       </div>
     </div>
